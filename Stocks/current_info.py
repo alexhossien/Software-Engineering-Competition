@@ -4,7 +4,7 @@ class current_info:
     """Class for obtaining current stock information."""
 
     # TODO: Change key to real key in production code
-    __api_key = 'demo'
+    __api_key = 'I1ZPGZT3TBFALW8H'
     __data = {}
 
     def update(self, symbol):
