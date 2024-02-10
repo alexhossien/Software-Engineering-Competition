@@ -44,20 +44,20 @@ class current_info:
     
     def getCurrentVolume(self, symbol) -> int:
         """Get the current trading volume for the specified ticker symbol."""
-        return int(self.__data()[symbol]['06. volume'])
+        return int(self.__data[symbol]['06. volume'])
     
     def getCurrentLatestTradingDay(self, symbol) -> str:
         """Get the current latest trading day for the specified ticker symbol."""
-        return self.__data()[symbol]['07. latest trading day']
+        return self.__data[symbol]['07. latest trading day']
     
     def getCurrentPreviousClose(self, symbol) -> float:
         """Get the current previous closing price for the specified ticker symbol."""
-        return float(self.__data()[symbol]['08. previous close'])
+        return float(self.__data[symbol]['08. previous close'])
     
     def getCurrentChange(self, symbol) -> float:
         """Get the current nominal change from previous close for the specified ticker symbol."""
-        return float(self.__data()[symbol]['09. change'])
+        return float(self.__data[symbol]['09. change'])
     
     def getCurrentChangePercent(self, symbol) -> float:
         """Get the current percentage change from previous close for the specified ticker symbol."""
-        return float(self.__data()[symbol]['10. change percent'])
+        return float(self.__data[symbol]['10. change percent'])
