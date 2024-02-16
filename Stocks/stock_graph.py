@@ -28,7 +28,7 @@ class graph:
                         prices.append(float(r['Time Series (5min)'][date]['4. close']))
                     prices = np.array(prices)
                     fig, ax = plt.subplots()
-                    colour = 'g' if float(r['Time Series (5min)'][dates[-1]]['4. close']) > float(r['Time Series (5min)'][dates[-2]]['4. close']) else 'r'
+                    colour = 'g' if float(r['Time Series (5min)'][dates[-1]]['4. close']) > float(r['Time Series (5min)'][dates[0]]['4. close']) else 'r'
                     ax.plot(dates, prices, color=colour)
                     ax.xaxis.set_visible(False)
                     self.__cache[symbol] = {'figure': fig, 'timestamp': time.time()}
