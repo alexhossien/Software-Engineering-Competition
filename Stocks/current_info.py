@@ -1,6 +1,7 @@
 import aiohttp
 import asyncio
 import time
+import cProfile
 class current_info:
     """Class for obtaining current stock information."""
 
@@ -78,8 +79,6 @@ class current_info:
     
 # TODO Remove from production code
 
-import asyncio
-
 async def test_current_info():
     # Create an instance of the current_info class
     stock_info = current_info()
@@ -91,7 +90,7 @@ async def test_current_info():
     asyncio.create_task(stock_info.update_loop(symbols))
 
     # Sleep to allow initial data retrieval
-    await asyncio.sleep(1)
+    await asyncio.sleep(2)
 
     # Test getting various data points
     for symbol in symbols:
@@ -108,4 +107,17 @@ async def test_current_info():
         print()
 
 if __name__ == "__main__":
+    # Create a profile object
+    profiler = cProfile.Profile()
+
+    # Enable profiling
+    profiler.enable()
+
+    # Run the code
     asyncio.run(test_current_info())
+
+    # Disable profiling
+    profiler.disable()
+
+    # Print the profiling results
+    profiler.print_stats()

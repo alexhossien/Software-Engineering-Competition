@@ -3,6 +3,7 @@ import asyncio
 import matplotlib.pyplot as plt
 import numpy as np
 import time
+import cProfile
 
 class graph:
     """Class for creating graphs for stock prices."""
@@ -62,24 +63,20 @@ async def test_graph():
     # Sleep to allow initial data retrieval
     await asyncio.sleep(10)
 
-    # Continuously update and display graphs
-    while True:
-        try:
-            for symbol in symbols:
-                # Update the graph for the symbol
-                fig = await graph_instance.update(symbol)
+    #update and display graphs
+    try:
+        for symbol in symbols:
+            # Update the graph for the symbol
+            fig = await graph_instance.update(symbol)
 
-                # Display the graph
-                if fig:
-                    plt.show()
-                else:
-                    print(f"No data available for {symbol}")
+            # Display the graph
+            if fig:
+                plt.show(block=False)
+            else:
+                print(f"No data available for {symbol}")
+    except Exception as e:
+        print(f"An error occurred: {e}")
 
-            # Sleep before the next update
-            await asyncio.sleep(300)  # 5 minutes
-        except Exception as e:
-            print(f"An error occurred: {e}")
 
 if __name__ == "__main__":
-    asyncio.run(test_graph())
-
+    cProfile.run('asyncio.run(test_graph())', sort='cumulative')
