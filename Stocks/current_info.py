@@ -5,8 +5,7 @@ class current_info:
     """Class for obtaining current stock information."""
 
     # TODO Change key to real key in production code
-    # __api_key = 'I1ZPGZT3TBFALW8H'
-    __api_key = 'demo'
+    __api_key = 'I1ZPGZT3TBFALW8H'
     __cache = {}
     __cache_expiry = __interval = 60 * 5
 
@@ -75,20 +74,38 @@ class current_info:
     
     def getChangePercent(self, symbol: str) -> float:
         """Get the current percentage change from previous close for the specified ticker symbol."""
-        return float(self.__cache[symbol]['data']['10. change percent'])
+        return float(self.__cache[symbol]['data']['10. change percent'][:-1])
     
 # TODO Remove from production code
 
-async def test(symbol: str):
-    currentInfo = current_info()
-    asyncio.create_task(currentInfo.update_loop([symbol]))
-    while True:
-        await asyncio.sleep(1)
-        data = currentInfo.getPrice(symbol)
-        if data:
-            print(f"Current price for {symbol}: {data}")
-        else:
-            print(f"No data available for {symbol}")
-        await(asyncio.sleep(299))
-if __name__ == '__main__':
-    asyncio.run(test('IBM'))
+import asyncio
+
+async def test_current_info():
+    # Create an instance of the current_info class
+    stock_info = current_info()
+    
+    # Add symbols you want to test
+    symbols = ['AAPL', 'GOOGL', 'MSFT']
+
+    # Run the update loop for the given symbols
+    asyncio.create_task(stock_info.update_loop(symbols))
+
+    # Sleep to allow initial data retrieval
+    await asyncio.sleep(1)
+
+    # Test getting various data points
+    for symbol in symbols:
+        print(f"Symbol: {symbol}")
+        print(f"Open: {stock_info.getOpen(symbol)}")
+        print(f"High: {stock_info.getHigh(symbol)}")
+        print(f"Low: {stock_info.getLow(symbol)}")
+        print(f"Price: {stock_info.getPrice(symbol)}")
+        print(f"Volume: {stock_info.getVolume(symbol)}")
+        print(f"Latest Trading Day: {stock_info.getLatestTradingDay(symbol)}")
+        print(f"Previous Close: {stock_info.getPreviousClose(symbol)}")
+        print(f"Change: {stock_info.getChange(symbol)}")
+        print(f"Change Percent: {stock_info.getChangePercent(symbol)}")
+        print()
+
+if __name__ == "__main__":
+    asyncio.run(test_current_info())

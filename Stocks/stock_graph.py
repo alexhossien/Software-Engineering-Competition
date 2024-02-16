@@ -7,9 +7,7 @@ import time
 class graph:
     """Class for creating graphs for stock prices."""
 
-    # TODO Change key to real key in production code
-    # __api_key = 'I1ZPGZT3TBFALW8H'
-    __api_key = 'demo'
+    __api_key = 'I1ZPGZT3TBFALW8H'
     __cache = {}
     __cache_expiry = __interval =  60 * 5
 
@@ -51,22 +49,37 @@ class graph:
 
 # TODO Remove code below from production code
 
-async def test(symbol: str):
-    graphtest = graph()
-    updatedgraph = await graphtest.update(symbol)
-    plt.show()
+async def test_graph():
+    # Create an instance of the graph class
+    graph_instance = graph()
 
-async def test(symbol: str):
-    graphtest = graph()
-    asyncio.create_task(graphtest.update_loop([symbol]))
+    # Define symbols you want to test
+    symbols = ['AAPL', 'GOOGL', 'MSFT']
+
+    # Run the update loop for the given symbols
+    asyncio.create_task(graph_instance.update_loop(symbols))
+
+    # Sleep to allow initial data retrieval
+    await asyncio.sleep(10)
+
+    # Continuously update and display graphs
     while True:
-        await asyncio.sleep(1)
-        plot = graphtest.update_loop([symbol])
-        if plot:
-            plt.show(block=False)
-        else:
-            print(f"No data available for {symbol}")
-        await asyncio.sleep(299)
+        try:
+            for symbol in symbols:
+                # Update the graph for the symbol
+                fig = await graph_instance.update(symbol)
+
+                # Display the graph
+                if fig:
+                    plt.show()
+                else:
+                    print(f"No data available for {symbol}")
+
+            # Sleep before the next update
+            await asyncio.sleep(300)  # 5 minutes
+        except Exception as e:
+            print(f"An error occurred: {e}")
 
 if __name__ == "__main__":
-    asyncio.run(test('IBM'))
+    asyncio.run(test_graph())
+
