@@ -1,5 +1,6 @@
-import RootFrame as Rf
-import Login as login
+from Views import RootFrame as Rf
+from Views import Login as login
+from Views import MainScreen as mainScreen
 #from .Login import loginFrame
 from tkinter import *
 class View:
@@ -8,7 +9,7 @@ class View:
         self.frameList = {} #All of our frames to switch between go in this dictionary
         
         self.addFrame(login.loginFrame, "Login")
-
+        self.addFrame(mainScreen.mainScreenFrame, "mainScreen")
     def addFrame(self, Frame, name): #This is a helper method to add frames to the list
         self.frameList[name] = Frame(self.rootFrame)
         self.frameList[name].grid(row=0, column = 0, sticky = "new")
@@ -20,7 +21,3 @@ class View:
     def startMainLoop(self):
         self.rootFrame.mainloop()
     
-
-view = View()
-view.startMainLoop()
-view.switchFrame("Login")

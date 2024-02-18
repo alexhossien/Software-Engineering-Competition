@@ -1,6 +1,6 @@
 from tkinter import Tk
-
-class rootFrame(Tk):
+import customtkinter as ctk
+class rootFrame(ctk.CTk):
     def __init__(self):
         super().__init__()
         
