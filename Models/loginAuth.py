@@ -11,4 +11,5 @@ class loginAuth(viewedModel):  #Model for login authentication
         self.loggedIn = True
         self.current_user = username
         self.trigger("loginAuth")
+        return True
     
