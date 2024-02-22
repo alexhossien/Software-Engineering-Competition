@@ -7,9 +7,11 @@ class loginController: #defining all view events
 
     def bindEvents(self): #This binds the functions to buttons on the login form
         self.frame.loginBtn.configure(command=self.signIn) #The button to have a function assigned
+    
     def signIn(self): #The function itself
         username = self.frame.loginUser.get()
         password = self.frame.loginPass.get()
         data = {"username": username, "password": password} #prepares the data to pass to the model
 
-        self.model.loginAuth.login(data)
+        if self.model.loginAuth.login(data):
+            self.view.switchFrame("mainScreen")

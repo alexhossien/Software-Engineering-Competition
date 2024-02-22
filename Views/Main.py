@@ -15,8 +15,13 @@ class View:
         self.frameList[name].grid(row=0, column = 0, sticky = "new")
 
     def switchFrame(self, name):
-        frame = self.frameList[name]
-        frame.tkraise()
+        for frame_name, frame in self.frameList.items():
+            if frame_name == name:
+                frame.grid() 
+            else:
+                frame.grid_remove()  # Hide other frames
+
+        self.frameList[name].tkraise()
     
     def startMainLoop(self):
         self.rootFrame.mainloop()
