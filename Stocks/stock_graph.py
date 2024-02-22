@@ -1,6 +1,7 @@
 import aiohttp
 import asyncio
 import matplotlib.pyplot as plt
+import matplotlib.dates as mpl_dates
 import numpy as np
 import time
 import cProfile
@@ -13,27 +14,39 @@ class graph:
     __cache_expiry = __interval =  60 * 5
 
     async def update(self, symbol: str) -> plt.Figure:
-        """Update graph for specified ticker symbol."""
         try:
             if symbol in self.__cache and self.__cache[symbol]['timestamp'] + self.__cache_expiry > time.time():
                 return self.__cache[symbol]['figure']
+
             url = f'https://www.alphavantage.co/query?function=TIME_SERIES_INTRADAY&symbol={symbol}&interval=5min&apikey={self.__api_key}'
             async with aiohttp.ClientSession() as session:
                 async with session.get(url) as response:
                     r = await response.json()
-                    dates = [date for date in r['Time Series (5min)']]
-                    dates.reverse()
-                    dates = np.array(dates)
-                    prices = []
-                    for date in dates:
-                        prices.append(float(r['Time Series (5min)'][date]['4. close']))
-                    prices = np.array(prices)
-                    fig, ax = plt.subplots()
-                    colour = 'g' if float(r['Time Series (5min)'][dates[-1]]['4. close']) > float(r['Time Series (5min)'][dates[0]]['4. close']) else 'r'
-                    ax.plot(dates, prices, color=colour)
-                    ax.xaxis.set_visible(False)
-                    self.__cache[symbol] = {'figure': fig, 'timestamp': time.time()}
-                    return fig
+
+            data = r['Time Series (5min)']
+
+            dates = [mpl_dates.datestr2num(date) for date in data.keys()]
+            open_prices = [float(data[date]['1. open']) for date in data.keys()]
+            close_prices = [float(data[date]['4. close']) for date in data.keys()]
+            high_prices = [float(data[date]['2. high']) for date in data.keys()]
+            low_prices = [float(data[date]['3. low']) for date in data.keys()]
+
+            fig, ax = plt.subplots()
+
+            for i in range(30):
+                if close_prices[i] >= open_prices[i]:
+                    ax.plot([dates[i], dates[i]], [low_prices[i], high_prices[i]], color='green', linewidth=0.5)
+                    ax.plot([dates[i], dates[i]], [open_prices[i], close_prices[i]], color='green', linewidth=5)
+                else:
+                    ax.plot([dates[i], dates[i]], [low_prices[i], high_prices[i]], color='red', linewidth=0.5)
+                    ax.plot([dates[i], dates[i]], [open_prices[i], close_prices[i]], color='red', linewidth=5)
+
+            # Hide the x-axis
+            ax.xaxis.set_visible(False)
+
+            self.__cache[symbol] = {'figure': fig, 'timestamp': time.time()}
+            return fig
+
         except aiohttp.ClientError as e:
             print(f"Aiohttp client error: {e}")
         except asyncio.TimeoutError as e:
@@ -71,7 +84,7 @@ async def test_graph():
 
             # Display the graph
             if fig:
-                plt.show(block=False)
+                plt.show()
             else:
                 print(f"No data available for {symbol}")
     except Exception as e:
