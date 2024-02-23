@@ -1,46 +1,39 @@
 import tkinter
-from tkinter import Frame, Label, Entry, Checkbutton, Button, BooleanVar
+from tkinter import Frame, Label, Entry, Checkbutton, Button, BooleanVar, PhotoImage
+
 import customtkinter as ctk
 
 class loginFrame(ctk.CTkFrame):
     def __init__(self, *args, **kwargs): #Initialize the frame
         super().__init__(*args, **kwargs) #Initialize the root
+        self.configure()
         #initializing the grid
-        self.grid_columnconfigure(0, weight=0)
-        self.grid_columnconfigure(1, weight=1)
-        self.grid_columnconfigure(6, weight=2)
-        #Login Section
-        self.loginLab = ctk.CTkLabel(master = self, text = "Login", font=("Ariel", 23), text_color='black')
-        self.loginLab.grid(row=0, column=0, columnspan=2, padx=10, pady=10)
-
-        self.loginBtn = ctk.CTkButton(master = self, text = "Login")
-        self.loginBtn.grid(row=3, column=0, columnspan=2, padx=10, pady=10)
-
-        self.loginUser = ctk.CTkEntry(master=self, placeholder_text="Username")
-        self.loginUser.grid(row=1, column=0, columnspan=2, padx=10, pady=10)
-         
-        self.loginPass = ctk.CTkEntry(master=self, placeholder_text="Password")
-        self.loginPass.grid(row=2, column=0, columnspan=2, padx=10, pady=10)
-        #Register Section
-
-        self.registerLab = ctk.CTkLabel(master = self, text = "Register", font=("Ariel", 23), text_color='black')
-        self.registerLab.grid(row=0, column=2, columnspan=10, padx=10, pady=10)
+        self.displayLogin()
+    
+    def displayLogin(self):
+        fontTitle = ("yu gothic ui Regular", 25, "bold")
+        fontLbl = ("yu gothic ui Regular", 15)
+        self.loginLab = ctk.CTkLabel(master=self, text="Login To Continue", font=fontTitle)
+        self.loginLab.pack(pady=(10, 20))
         
-        self.registerLab = ctk.CTkButton(master = self, text = "Register")
-        self.registerLab.grid(row=5, column=2, columnspan=2, padx=10, pady=10)
+        self.emailLbl = ctk.CTkLabel(master=self, text="Email", font=fontLbl)
+        self.emailLbl.pack(pady=(10, 5))
+        self.loginEmail = ctk.CTkEntry(master=self, width=250, placeholder_text="Email")
+        self.loginEmail.pack()
+
+        self.passLbl = ctk.CTkLabel(master=self,text="Password", font=fontLbl)
+        self.passLbl.pack()
+        self.loginPass = ctk.CTkEntry(master=self, width = 250,show="*", placeholder_text="Password")
+        self.loginPass.pack()
+
+        self.loginBtn = ctk.CTkButton(master=self, text="Login")
+        self.loginBtn.pack(pady=(20, 160))
         
-        self.registerUserFname = ctk.CTkEntry(master=self, placeholder_text="Firstname")
-        self.registerUserFname.grid(row=1, column=2, columnspan=2, padx=10, pady=10)
+        self.createAccLbl = ctk.CTkLabel(master=self, text="Don't have an account? Create one here")
+        self.createAccLbl.pack()
+        self.createAccBtn = ctk.CTkButton(master=self, text="Create Account", height=10,width = 10, font=("yu gothic ui Regular", 10))
+        self.createAccBtn.pack()
         
-        self.registerUserLname= ctk.CTkEntry(master=self, placeholder_text="Lastname")
-        self.registerUserLname.grid(row=2, column=2, columnspan=2, padx=10, pady=10)
-         
-        self.registerPass = ctk.CTkEntry(master=self, placeholder_text="Password")
-        self.registerPass.grid(row=3, column=2, columnspan=2, padx=10, pady=10)
-
-        self.confirmPass = ctk.CTkEntry(master=self, placeholder_text="Confrirm Password")
-        self.confirmPass.grid(row =4, column=2, columnspan=2, padx=10, pady=10)
 
 
-
-
+    #

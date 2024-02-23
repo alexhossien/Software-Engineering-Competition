@@ -1,10 +1,12 @@
 from Controllers.loginController import loginController
+from Controllers.regController import regController
 
 class Controller:   #This is the lead controller, it initialises the others
     def __init__(self, view, model):
         self.view = view
         self.model = model
         self.loginController=loginController(view, model)
+        self.regController=regController(view, model)
         self.model.loginAuth.add_event_listener( #Add an event listener for the login system
             "loginAuth", self.auth_state
         )
