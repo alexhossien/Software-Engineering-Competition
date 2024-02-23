@@ -2,10 +2,8 @@ import aiohttp
 import asyncio
 import time
 import cProfile
-
 from viewedModel import viewedModel
-
-class CurrentInfo(viewedModel):
+class current_info(viewedModel):
     """Class for obtaining current stock information."""
 
     # TODO Change key to real key in production code
@@ -87,7 +85,7 @@ class CurrentInfo(viewedModel):
 
 async def test_current_info():
     # Create an instance of the current_info class
-    stock_info = CurrentInfo()
+    stock_info = current_info()
     
     # Add symbols you want to test
     symbols = ['AAPL', 'GOOGL', 'MSFT']

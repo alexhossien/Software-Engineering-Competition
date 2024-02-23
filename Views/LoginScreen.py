@@ -19,7 +19,7 @@ class loginFrame(ctk.CTkFrame):
         self.loginUser = ctk.CTkEntry(master=self, placeholder_text="Username")
         self.loginUser.grid(row=1, column=0, columnspan=2, padx=10, pady=10)
          
-        self.loginPass = ctk.CTkEntry(master=self, placeholder_text="Password")
+        self.loginPass = ctk.CTkEntry(master=self, show='*', placeholder_text="Password")
         self.loginPass.grid(row=2, column=0, columnspan=2, padx=10, pady=10)
         #Register Section
 
@@ -35,10 +35,10 @@ class loginFrame(ctk.CTkFrame):
         self.registerUserLname= ctk.CTkEntry(master=self, placeholder_text="Lastname")
         self.registerUserLname.grid(row=2, column=2, columnspan=2, padx=10, pady=10)
          
-        self.registerPass = ctk.CTkEntry(master=self, placeholder_text="Password")
+        self.registerPass = ctk.CTkEntry(master=self, show='*', placeholder_text="Password")
         self.registerPass.grid(row=3, column=2, columnspan=2, padx=10, pady=10)
 
-        self.confirmPass = ctk.CTkEntry(master=self, placeholder_text="Confrirm Password")
+        self.confirmPass = ctk.CTkEntry(master=self, show='*', placeholder_text="Confirm Password")
         self.confirmPass.grid(row =4, column=2, columnspan=2, padx=10, pady=10)
 
 

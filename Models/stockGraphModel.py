@@ -2,10 +2,8 @@ import aiohttp
 import asyncio
 import matplotlib.pyplot as plt
 import matplotlib.dates as mpl_dates
-import numpy as np
 import time
 import cProfile
-
 from viewedModel import viewedModel
 
 class StockGraph(viewedModel):
@@ -23,12 +21,12 @@ class StockGraph(viewedModel):
             if symbol in self.__cache and self.__cache[symbol]['timestamp'] + self.__cache_expiry > time.time():
                 return self.__cache[symbol]['figure']
 
-            url = f'https://www.alphavantage.co/query?function=TIME_SERIES_INTRADAY&symbol={symbol}&interval=5min&apikey={self.__api_key}'
+            url = f'https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol={symbol}&apikey={self.__api_key}'
             async with aiohttp.ClientSession() as session:
                 async with session.get(url) as response:
                     r = await response.json()
 
-            data = r['Time Series (5min)']
+            data = r['Time Series (Daily)']
 
             dates = [mpl_dates.datestr2num(date) for date in data.keys()]
             open_prices = [float(data[date]['1. open']) for date in data.keys()]
@@ -46,6 +44,7 @@ class StockGraph(viewedModel):
                     ax.plot([dates[i], dates[i]], [low_prices[i], high_prices[i]], color='red', linewidth=0.5)
                     ax.plot([dates[i], dates[i]], [open_prices[i], close_prices[i]], color='red', linewidth=5)
 
+            # Hide the x-axis
             ax.xaxis.set_visible(False)
 
             self.__cache[symbol] = {'figure': fig, 'timestamp': time.time()}
@@ -57,7 +56,6 @@ class StockGraph(viewedModel):
             print(f"Timeout error: {e}")
         except Exception as e:
             print(f"An error occurred: {e}")
-
 
     async def update_loop(self, symbols: list[str]):
         """Periodically update the cached data for the specified list of symbols."""
@@ -79,7 +77,7 @@ async def test_graph():
     asyncio.create_task(graph_instance.update_loop(symbols))
 
     # Sleep to allow initial data retrieval
-    await asyncio.sleep(2)
+    await asyncio.sleep(10)
 
     #update and display graphs
     try:
