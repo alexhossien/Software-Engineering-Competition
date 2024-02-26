@@ -1,0 +1,3 @@
+Files in this folder are using to call functions for buttons in the ui. They also pass data from and to users. 
+loginController.py is the controller for the login frame. it passes user login details to check if it is valid and also displays error messages if authentication fails 
+regController is the controller for the register frame. It passes data from the user to the regAuth file in order to save the user details. it also check the data entered by the user is valid 

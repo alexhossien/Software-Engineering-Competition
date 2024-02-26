@@ -1,27 +1,32 @@
 from Views import RootFrame as Rf
 from Views import LoginScreen as login
 from Views import MainScreen as mainScreen
+from Views import Register as register
 #from .Login import loginFrame
 from tkinter import *
 class View:
     def __init__(self):
         self.rootFrame = Rf.rootFrame()
-        self.frameList = {} #All of our frames to switch between go in this dictionary
+        self.frameList = {} 
         
         self.addFrame(login.loginFrame, "Login")
         self.addFrame(mainScreen.mainScreenFrame, "mainScreen")
-    def addFrame(self, Frame, name): #This is a helper method to add frames to the list
+        self.addFrame(register.RegisterFrame, "register")
+
+    def addFrame(self, Frame, name, controller=None): #This is a helper method to add frames to the list
         self.frameList[name] = Frame(self.rootFrame)
-        self.frameList[name].grid(row=0, column = 0, sticky = "new")
+        # self.frameList[name].pack( fill="both", expand=True, padx=20, pady=20)
+
 
     def switchFrame(self, name):
         for frame_name, frame in self.frameList.items():
             if frame_name == name:
-                frame.grid() 
+                frame=self.frameList[name]
+                frame.grid(row=0, column=0, sticky="nsew", padx=20, pady=20)
             else:
-                frame.grid_remove()  # Hide other frames
-
+                frame.pack_forget()  # Hide other frames
         self.frameList[name].tkraise()
+
     
     def startMainLoop(self):
         self.rootFrame.mainloop()
