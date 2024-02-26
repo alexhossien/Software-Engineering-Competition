@@ -14,7 +14,7 @@ class regController: #defining all view events
         self.frame.loginBtn.configure(command=lambda: self.view.switchFrame("Login"))
     
 
-    def register(self):
+    def register(self): #get the data from the form and pass it to the model
         email = self.frame.registerEmail.get()
         fname = self.frame.registerUserFname.get()
         lname = self.frame.registerUserLname.get()
