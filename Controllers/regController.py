@@ -21,7 +21,7 @@ class regController: #defining all view events
         password = self.frame.registerPass.get()
         confirm = self.frame.confirmPass.get()
         data = {"email": email, "firstname": fname, "lastname": lname, "password": password, "confirm": confirm}
-        succesful,errorMessage = self.model.loginAuth.createAcc(data)
+        succesful,errorMessage = self.model.regAuth.createAcc(data)
         if succesful:
             self.view.switchFrame("mainScreen")
         else:

@@ -17,9 +17,12 @@ class loginController: #defining all view events
         email = self.frame.loginEmail.get()
         password = self.frame.loginPass.get()
         data = {"email": email, "password": password} #prepares the data to pass to the model
-
-        if self.model.loginAuth.login(data):
+        succesful, errorMessage = self.model.loginAuth.login(data)
+        if succesful:
             self.view.switchFrame("mainScreen")
+        else:
+            messagebox.showerror("Error", errorMessage )
+        
     
     def register(self):
         email = self.frame.registerEmail.get()

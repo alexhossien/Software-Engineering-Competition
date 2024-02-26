@@ -3,6 +3,7 @@ import json
 import os
 import hashlib
 
+
 class loginAuth(viewedModel):  #Model for login authentication
     def __init__(self):
         super().__init__()
@@ -12,53 +13,34 @@ class loginAuth(viewedModel):  #Model for login authentication
         self.filename = filename
         self.users = self.loadUsers()
     
-    def loadUsers(self):
+    def loadUsers(self): #Load users from file
         if os.path.exists(self.filename):
             with open(self.filename, 'r') as f:
                 return json.load(f)
         else:
             return []
     
-    def login(self, data): #No authentication is done yet, just placeholder
+    def login(self, data): #Login user and check if user exists
         email = data["email"]
         password = data["password"]
-        self.loggedIn = True
-        self.current_user = email
-        self.trigger("loginAuth")
-        return True
-    
-    
-    def saveUsers(self):
-        with open(self.filename, 'w') as f:
-            json.dump(self.users, f, indent=4)
-    
-    
-    def createAcc(self, data):
-        if not all(data.values()):
-            print("All fields are required")
+        if not email or not password:
             return False, "All fields are required"
-        
-        if data["password"] != data["confirm"]:
-            print("Passwords do not match")
-            return False, "Passwords do not match"
-        for user in self.users:
-            if user.get("email") == data["email"]:
-                return False, "Email already exists"
-        
-        self.users.append({
-            "email": data["email"], #Changed "username" to "email" to match the form
-            "firstname": data["firstname"],
-            "lastname": data["lastname"],
-            "password": self.hash_passwrd(data["password"])
-        })
-        self.saveUsers()
-        self.loggedIn = True
-        self.current_user = data["firstname"]
-        return True,None
-        
+        user = next((user for user in self.users if user["email"] == email), None)
+        if user:
+            salt = user.get("salt")
+            hashedPasswrd = self.hash_passwrd(password, salt)
+            if hashedPasswrd == user.get("password"):
+                self.loggedIn = True
+                self.current_user = email
+                return True, None
+        else:
+            return False, "Invalid email or password. Please try again."
     
-    def hash_passwrd(self, password):
-        hashPasswrd = hashlib.sha256(password.encode()).hexdigest()
+    def hash_passwrd(self, password, salt): #Hash password
+        saltedPasswrd = (password + salt).encode()
+        hashPasswrd = hashlib.sha256(saltedPasswrd).hexdigest()
         return hashPasswrd
+    
+    
     
 
