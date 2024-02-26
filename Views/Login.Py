@@ -30,7 +30,6 @@ class loginFrame(ctk.CTkFrame):
         self.loginEmail = ctk.CTkEntry(master=self, width=250, placeholder_text="Email")
         self.loginEmail.grid(row=1, column=1)
 
-
         self.passLbl = ctk.CTkLabel(master=self,text="Password", font=fontLbl)
         self.passLbl.grid(row=2, column=0, sticky="e", pady=(10, 5))
         self.loginPass = ctk.CTkEntry(master=self, width = 250,show="*", placeholder_text="Password")
