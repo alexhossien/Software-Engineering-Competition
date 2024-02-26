@@ -1,5 +1,6 @@
 import customtkinter as ctk
 import tkinter as tk
+import asyncio
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
 class StockFrame(ctk.CTkFrame):
@@ -17,6 +18,7 @@ class StockFrame(ctk.CTkFrame):
         self.header_label.grid(row=0, column=0, sticky='w', padx=5, pady=5)
 
         # Get stock info from the controller
+        self.fig = asyncio.run(self.controller.update_stock_data())
         stock_info = self.controller.get_stock_info()
 
         # Price and Change
@@ -28,7 +30,6 @@ class StockFrame(ctk.CTkFrame):
         self.change_label.grid(row=2, column=0, sticky='w', padx=5, pady=5)
 
         # Graph
-        self.fig = asyncio.run(self.controller.update_stock_data())
         self.graph_canvas = FigureCanvasTkAgg(self.fig, master=self)
         self.graph_canvas.get_tk_widget().grid(row=3, column=0, columnspan=3)
 
