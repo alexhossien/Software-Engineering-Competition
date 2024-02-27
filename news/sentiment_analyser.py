@@ -14,7 +14,7 @@ class sentiment_analyser:
     @staticmethod
     def download_nltk_resources():
         try:
-            nltk.data.find('sentiment/vader_lexicon')
+            nltk.data.find('sentiment/vader_lexicon') # Using vader
         except LookupError:
             #print("Downloading NLTK vader_lexicon.")
             nltk.download('vader_lexicon')
