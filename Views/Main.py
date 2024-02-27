@@ -1,5 +1,5 @@
 from Views import RootFrame as Rf
-from Views import LoginScreen as login
+from Views import Login as login
 from Views import MainScreen as mainScreen
 from Views import Register as register
 #from .Login import loginFrame
