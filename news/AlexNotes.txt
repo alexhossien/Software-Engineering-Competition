@@ -19,7 +19,7 @@ the webscraping was bad befaus it included articles, on the first artciel i test
 # Im starting to think this is not the same option as it was a pain in the ass to setup
 # Also im not sure how you  guys are gonna run it because it needs my gmail by the looks of things
 # maybe i can add you lot to the project who knows
-
+asd
 # Call this function at the start of your application
 # download_nltk_resources()
 # TODO:
