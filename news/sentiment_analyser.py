@@ -41,7 +41,7 @@ class sentiment_analyser:
         empty_cache = {}  # empty
         with open(sentiment_analyser.cache_file, "w") as file:
             json.dump(empty_cache, file)
-        print("Cache cleared.")
+        #print("Cache cleared.")
 
     @staticmethod
     def process_article(url):
@@ -51,7 +51,7 @@ class sentiment_analyser:
         
         # This is unreachable after I refactored.
         if url in cache:
-            print("URL sentiment already processed.")
+           #print("URL sentiment already processed.")
             return None  # No need to process the article
 
         # Get article content
@@ -79,7 +79,7 @@ class sentiment_analyser:
         cache = sentiment_analyser.load_cache()
 
         if url in cache:
-            print("Fetching sentiment from file cache")
+            #print("Fetching sentiment from file cache")
             return cache[url]
 
         article_text = sentiment_analyser.process_article(url)
