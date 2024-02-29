@@ -23,3 +23,5 @@ We need to also initialize the new model, in the main Model File.
 Its a lot of effort to learn, but it does make managing a system with many differnt windows and functions very easy.
 
 This currently initializes all of the different frames at once and places them atop eachother, this will be changed in the future if it causes performance issues(we can just blame the fact that its a prototype.)
+
+Run the outer Main.py to start the system

@@ -33,6 +33,9 @@ class loginAuth(viewedModel):  #Model for login authentication
                 self.loggedIn = True
                 self.current_user = email
                 return True, None
+            else:
+                return False, "Invalid email or password. Please try again."
+
         else:
             return False, "Invalid email or password. Please try again."
     
