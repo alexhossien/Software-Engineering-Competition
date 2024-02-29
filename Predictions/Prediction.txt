@@ -1,0 +1,23 @@
+It uses historical stock data to train a linear regression model for predicting the next day's stock price. It also provides a 
+visualization of the historical and predicted stock prices.
+
+It is comosed of two classes:
+- StockData: responsible for fetching historical stock data from the Alpha Vantage API
+   The functions used are:
+      - __init__: initializes the class with the Alpha Vantage API key
+      - get_historical_data: retrieves historical stock data for a specified symbol
+      - preprocess_data: preprocesses the retrieved data, selecting relevant columns and converting index to datetime. We chose the 
+      column "close" since it represents the closing price of the stock for each day. It reflects the final price at which a stock is 
+      traded during a particular day.
+- PredictedGraph: create a graph to visualize historical and predicted stock prices
+   The function used is:
+      - update: updates the graph with predicted stock prices
+
+Linear Regression Model: train a linear regression model using historical stock prices to predict the next day's stock price.
+   Steps:
+      1. Fetch historical data for a given symbol
+      2. Preprocess the data, extracting the 'close' price and converting indices to datetime
+      3. Split the data into features (X) and target variable (y)
+      4. Train a linear regression model on the historical data
+      5. Make predictions for the next day's stock price
+      6. Visualize historical and predicted prices using the PredictedGraph class
