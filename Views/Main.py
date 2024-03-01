@@ -2,6 +2,7 @@ from Views import RootFrame as Rf
 from Views import Login as login
 from Views import MainScreen as mainScreen
 from Views import Register as register
+from Views import Following as following
 #from .Login import loginFrame
 from tkinter import *
 class View:

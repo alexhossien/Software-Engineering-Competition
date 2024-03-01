@@ -31,13 +31,23 @@ class CompanyData:
             {"ticker": "C", "name": "Citigroup", "sector": "Financials"},
             {"ticker": "V", "name": "Visa", "sector": "Financials"}
         ]
-        self.save_to_json()
+        self.saveToJson()
 
-    def save_to_json(self, filename='companyData.json'):
+    def saveToJson(self, filename='companyData.json'):
         with open(filename, 'w') as file:
             json.dump({"companies": self.companies}, file, indent=4)
-        print(f"Data saved to {filename}")
+    
 
-# Usage
-data = CompanyData()
-data.save_to_json()
+    def loadCompTick(self, filename='companyData.json'):
+        """Load company data from json file and return it as a dictionary with company name as key and ticker as value"""
+        with open(filename, 'r') as file:
+            data = json.load(file)['companies']
+        return {company['name']: company['ticker'] for company in data}
+    
+    def convTickersToName(self, tickers):
+        """Convert a list of tickers to a list of company names"""
+        with open('companyData.json', 'r') as file:
+            data = json.load(file)['companies']
+        names= [company['name'] for company in data if company['ticker'] in tickers]
+        print(names)
+        return names

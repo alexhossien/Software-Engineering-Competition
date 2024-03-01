@@ -1,6 +1,7 @@
 import tkinter
 from tkinter import Frame, Label, Entry, Checkbutton, Button, BooleanVar
 import customtkinter as ctk
+from Models.loginAuth import loginAuth
 #NOT YET STARTED JUST A COPY OF LOGIN FOR TESTING PURPOSES!!!
 
 
@@ -11,29 +12,25 @@ class mainScreenFrame(ctk.CTkFrame):
         self.grid_columnconfigure(0, weight=0)
         self.grid_columnconfigure(1, weight=1)
         self.grid_columnconfigure(2, weight=2)
+        self.companyWidgets = {}
+
         #Login Section
-        self.loginLab = ctk.CTkLabel(master = self, text = "HOME", font=("Ariel", 23), text_color='black')
-        self.loginLab.grid(row=0, column=0, columnspan=2, padx=10, pady=10)
 
-        self.loginBtn = ctk.CTkButton(master = self, text = "HOME")
-        self.loginBtn.grid(row=3, column=0, columnspan=2, padx=10, pady=10)
+    def placeWidgets(self,companies_followed):
+        column = 0
+        for company in companies_followed:
+            
+            companyLab = ctk.CTkLabel(master = self, text = company, font=("Ariel", 23))
+            companyLab.grid(row=0, column=column, columnspan=2, padx=10, pady=10)
 
-        self.loginUser = ctk.CTkEntry(master=self, placeholder_text="Username")
-        self.loginUser.grid(row=1, column=0, columnspan=2, padx=10, pady=10)
-         
-        self.loginPass = ctk.CTkEntry(master=self, placeholder_text="Password")
-        self.loginPass.grid(row=2, column=0, columnspan=2, padx=10, pady=10)
-        #Register Section
+            followBtn = ctk.CTkButton(master = self, text = "Follow")
+            followBtn.grid(row=1, column=column, columnspan=2, padx=10, pady=10)
 
-        self.registerLab = ctk.CTkLabel(master = self, text = "HOME", font=("Ariel", 23), text_color='black')
-        self.registerLab.grid(row=0, column=2, columnspan=10, padx=10, pady=10)
-        
-        self.registerLab = ctk.CTkButton(master = self, text = "HOME")
-        self.registerLab.grid(row=3, column=2, columnspan=2, padx=10, pady=10)
-        
-        self.registerUser = ctk.CTkEntry(master=self, placeholder_text="Username")
-        self.registerUser.grid(row=1, column=2, columnspan=2, padx=10, pady=10)
-         
-        self.registerPass = ctk.CTkEntry(master=self, placeholder_text="Password")
-        self.registerPass.grid(row=2, column=2, columnspan=2, padx=10, pady=10)
-
+            unfollowBtn = ctk.CTkButton(master = self, text = "Unfollow")
+            unfollowBtn.grid(row=2, column=column, columnspan=2, padx=10, pady=10)
+            column += 1
+            self.companyWidgets[company] = {
+                "label": companyLab,
+                "followBtn": followBtn,
+                "unfollowBtn": unfollowBtn
+            }
