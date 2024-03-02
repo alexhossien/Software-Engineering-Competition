@@ -14,7 +14,6 @@ class Controller:   #This is the lead controller, it initialises the others
         )
 
     def auth_state(self, data): #Checks if logged in or not
-        print(self.model.loginAuth.loggedIn)
         if data.loggedIn:
             self.mainScreenController.updateCompanies()
             self.view.switchFrame("mainScreen")
@@ -22,15 +21,10 @@ class Controller:   #This is the lead controller, it initialises the others
             self.view.switchFrame("Login")
             
     def start(self):
-        print(self.model.loginAuth.loggedIn)
         if self.model.loginAuth.loggedIn:
             self.view.switchFrame("mainScreen")
             self.mainScreenController.updateCompanies()
         else:
             self.view.switchFrame("Login")
-            # self.mainScreenController.updateCompanies()
         self.view.startMainLoop()
     
-    # def getCompFollowed(self):
-    #     if self.model.loginAuth.loggedIn:
-    #        print('yes')

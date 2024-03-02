@@ -20,6 +20,11 @@ class loginAuth(viewedModel):  #Model for login authentication
                 return json.load(f)
         else:
             return []
+    def logout(self): #Logout user
+        self.loggedIn = False
+        self.currentUser = None
+        self.trigger("loginAuth")
+
     
     def login(self, data): #Login user and check if user exists
         email = data["email"]

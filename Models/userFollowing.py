@@ -12,11 +12,12 @@ class UserFollowing:
             self.getUserFollowing()
     
     def followCompany(self, ticker):
-        print('yes')
         if ticker not in self.companiesFollowed:
-            print()
             self.companiesFollowed.append(ticker)
             self.addToJson()
+            return True
+        return False
+        
     
     def unfollowCompany(self,ticker):
         if ticker in self.companiesFollowed:

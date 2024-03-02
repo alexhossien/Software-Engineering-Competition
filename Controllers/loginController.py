@@ -11,6 +11,7 @@ class loginController: #defining all view events
     def bindEvents(self): #This binds the functions to buttons on the login form
         self.frame.loginBtn.configure(command=self.signIn) 
         self.frame.createAccBtn.configure(command=lambda: self.view.switchFrame("register"))
+        
     
     def signIn(self): #get the data from the form and pass it to the model
         email = self.frame.loginEmail.get()

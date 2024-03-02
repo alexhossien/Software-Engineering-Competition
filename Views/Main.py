@@ -3,6 +3,7 @@ from Views import Login as login
 from Views import MainScreen as mainScreen
 from Views import Register as register
 from Views import Following as following
+import customtkinter as ctk
 #from .Login import loginFrame
 from tkinter import *
 class View:
@@ -23,9 +24,15 @@ class View:
         for frame_name, frame in self.frameList.items():
             if frame_name == name:
                 frame=self.frameList[name]
+                 # Clear all widgets in the current frame before displaying it
+                
+                for widget in frame.winfo_children():
+                    if isinstance(widget, ctk.CTkEntry):  # Clear text in Entry widgets
+                       if widget.get() != "":
+                           widget.delete(0, len(widget.get()))
                 frame.grid(row=0, column=0, sticky="nsew", padx=20, pady=20)
             else:
-                frame.pack_forget()  # Hide other frames
+                frame.grid_forget()  # Hide other frames
         self.frameList[name].tkraise()
 
     

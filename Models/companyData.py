@@ -49,5 +49,13 @@ class CompanyData:
         with open('companyData.json', 'r') as file:
             data = json.load(file)['companies']
         names= [company['name'] for company in data if company['ticker'] in tickers]
-        print(names)
         return names
+    
+    def searchCompany(self, keyword):
+        with open('companyData.json', 'r') as file:
+            data = json.load(file)['companies']
+        keyword = keyword.lower().strip()
+        if keyword == "":
+            return []
+        results = [company for company in data if keyword in company['name'].lower() or keyword in company['ticker'].lower()]
+        return results
