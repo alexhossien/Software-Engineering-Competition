@@ -1,0 +1,19 @@
+[
+    {
+        "email": "sf",
+        "companiesFollowing": [
+            "MSFT"
+        ]
+    },
+    {
+        "email": "veg",
+        "companiesFollowing": [
+            "FB",
+            "DIS",
+            "GOOGL",
+            "WBD",
+            "TTD",
+            "AAPL"
+        ]
+    }
+]

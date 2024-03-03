@@ -10,7 +10,6 @@ class regController: #defining all view events
     
     def bindEvents(self):
         self.frame.registerBtn.configure(command=self.register)
-        print('swgg')
         self.frame.loginBtn.configure(command=lambda: self.view.switchFrame("Login"))
     
 
@@ -21,7 +20,7 @@ class regController: #defining all view events
         password = self.frame.registerPass.get()
         confirm = self.frame.confirmPass.get()
         data = {"email": email, "firstname": fname, "lastname": lname, "password": password, "confirm": confirm}
-        succesful,errorMessage = self.model.regAuth.createAcc(data)
+        succesful,errorMessage = self.model.loginAuth.createAcc(data)
         if succesful:
             self.view.switchFrame("mainScreen")
         else:
