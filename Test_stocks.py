@@ -1,39 +1,54 @@
 import unittest
 import asyncio
-from Models.currentInfoModel import CurrentInfo as info
+import aiohttp
+from Models.current_info_model import CurrentInfo as info
+from Models.current_news_model import CurrentNews as news
 class unitTests(unittest.TestCase):
     
     def setUp(self): #unittest auto runs this method when performing tests
         self.info_model = info()
+        #self.news_model = news()
+
         asyncio.run(self.setUp2())
+        self.assertCount = 0
     async def setUp2(self): #set up for the unit tests
-        ticker_symbol = 'TSLA'
-        await self.info_model.update(ticker_symbol)
+        async with aiohttp.ClientSession() as session:
+            ticker_symbol = 'TSLA'
+            await self.info_model.update(session, ticker_symbol)
+            #await self.news_model.update(session, ticker_symbol)
 
         self.vars = {
-            'price': self.info_model.getPrice(ticker_symbol),
-            'change': self.info_model.getChange(ticker_symbol),
-            'percent_change': self.info_model.getChangePercent(ticker_symbol),
-            'open_price': self.info_model.getOpen(ticker_symbol),
-            'close_price': self.info_model.getPreviousClose(ticker_symbol),
-            'high_price': self.info_model.getHigh(ticker_symbol),
-            'low_price': self.info_model.getLow(ticker_symbol),
-            'volume':float(self.info_model.getVolume(ticker_symbol))
+            'price': self.info_model.get_price(ticker_symbol),
+            'change': self.info_model.get_change(ticker_symbol),
+            'percent_change': self.info_model.get_change_percent(ticker_symbol),
+            'open_price': self.info_model.get_open(ticker_symbol),
+            'close_price': self.info_model.get_previous_close(ticker_symbol),
+            'high_price': self.info_model.get_high(ticker_symbol),
+            'low_price': self.info_model.get_low(ticker_symbol),
+            'volume': float(self.info_model.get_volume(ticker_symbol))
         }
-    def test_vals(self): #Since we cant test the values against any flat numbers(since they constantly change), we can check certain facts to make sure that all the values are of the correct format
-        assertCount =0
+
+        '''self.newsVars = {
+            'titles': self.news_model.get_titles(ticker_symbol),
+            'summaries': self.news_model.get_summaries(ticker_symbol),
+            'urls': self.news_model.get_urls(ticker_symbol),
+            'sources': self.news_model.get_sources(ticker_symbol),
+            'times published': self.news_model.get_times_published(ticker_symbol)
+        }'''
+    def test_stock_vals(self): #Since we cant test the values against any flat numbers(since they constantly change), we can check certain facts to make sure that all the values are of the correct format
         self.assertTrue(self.vars.get('high_price')>=self.vars.get('low_price')) #low price can never be higher than high price
-        assertCount += 1
-        keys = self.vars.keys()
+        self.assertCount += 1
         for i in self.vars:
             self.assertIsInstance(self.vars[i], float) #All values should be floats
-            assertCount += 1
+            self.assertCount += 1
 
         expChange  = (self.vars.get('change')/self.vars.get('price'))*100
 
         self.assertAlmostEqual(self.vars.get('percent_change'), expChange, 1) #Checks to see if the percent change collected matches the expected value
-        assertCount += 1
-        print("\nSuccessful assertions: "+ str(assertCount))
+        self.assertCount += 1
+    #def test_news_vals(self):
+     #   self.assertIsInstance(self.newsVars['titles'], list)
+      #  ("\nSuccessful assertions: "+ str(self.assertCount))
 
 
 if __name__ == '__main__':

@@ -6,7 +6,7 @@ import aiohttp
 import matplotlib.pyplot as plt
 import matplotlib.dates as mpl_dates
 
-from viewedModel import viewedModel
+from Models.viewedModel import viewedModel
 
 
 class StockGraph(viewedModel):

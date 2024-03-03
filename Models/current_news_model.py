@@ -3,7 +3,7 @@ import time
 import asyncio
 import aiohttp
 
-from viewedModel import viewedModel
+from Models.viewedModel import viewedModel
 
 
 class CurrentNews(viewedModel):
