@@ -2,6 +2,8 @@ from Views import RootFrame as Rf
 from Views import Login as login
 from Views import MainScreen as mainScreen
 from Views import Register as register
+from Views import Following as following
+import customtkinter as ctk
 #from .Login import loginFrame
 from tkinter import *
 class View:
@@ -14,19 +16,21 @@ class View:
         self.addFrame(register.RegisterFrame, "register")
 
     def addFrame(self, Frame, name, controller=None): #This is a helper method to add frames to the list
-        self.frameList[name] = Frame(self.rootFrame)
-        # self.frameList[name].pack( fill="both", expand=True, padx=20, pady=20)
+        self.frameList[name] = Frame(self.rootFrame, fg_color="#444444")
 
 
     def switchFrame(self, name):
         for frame_name, frame in self.frameList.items():
-            if frame_name == name:
-                frame=self.frameList[name]
-                frame.grid(row=0, column=0, sticky="nsew", padx=20, pady=20)
-            else:
-                frame.pack_forget()  # Hide other frames
-        self.frameList[name].tkraise()
-
+            frame.grid_forget()
+        frame_to_show = self.frameList.get(name)
+        if frame_to_show:
+            for widget in frame_to_show.winfo_children():
+                if isinstance(widget, ctk.CTkEntry) and widget.get() != "":
+                    widget.delete(0, 'end')
+            frame_to_show.grid(row=0, column=0, sticky="nsew", padx=20, pady=20)
+            frame_to_show.tkraise()
+        else:
+            print(f"No frame with name {name} found.")
     
     def startMainLoop(self):
         self.rootFrame.mainloop()

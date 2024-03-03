@@ -62,7 +62,7 @@ class RegisterFrame(ctk.CTkFrame):
         # self.registerBtn.pack(pady=(0, 25))
 
         self.loginBtn = ctk.CTkButton(master=self, text="Login")
-        self.loginBtn.grid(row=9, column=2, pady=(120, 5),padx=(0,50), sticky="e")
+        self.loginBtn.grid(row=12, column=2, pady=(120, 5),padx=(0,50), sticky="e")
 
         for col in range(3):
             self.columnconfigure(col, weight=1)
