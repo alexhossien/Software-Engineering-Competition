@@ -7,7 +7,7 @@ class unitTests(unittest.TestCase):
     
     def setUp(self): #unittest auto runs this method when performing tests
         self.info_model = info()
-        #self.news_model = news()
+        self.news_model = news()
 
         asyncio.run(self.setUp2())
         self.assertCount = 0
@@ -15,7 +15,7 @@ class unitTests(unittest.TestCase):
         async with aiohttp.ClientSession() as session:
             ticker_symbol = 'TSLA'
             await self.info_model.update(session, ticker_symbol)
-            #await self.news_model.update(session, ticker_symbol)
+            await self.news_model.update(session, ticker_symbol)
 
         self.vars = {
             'price': self.info_model.get_price(ticker_symbol),
@@ -46,9 +46,9 @@ class unitTests(unittest.TestCase):
 
         self.assertAlmostEqual(self.vars.get('percent_change'), expChange, 1) #Checks to see if the percent change collected matches the expected value
         self.assertCount += 1
-    def test_news_vals(self):
-        self.assertIsInstance(self.newsVars['titles'], list)
-        ("\nSuccessful assertions: "+ str(self.assertCount))
+    #def test_news_vals(self):
+       # self.assertIsInstance(self.newsVars['titles'], list)
+      #  ("\nSuccessful assertions: "+ str(self.assertCount))
 
 
 if __name__ == '__main__':

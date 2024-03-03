@@ -19,11 +19,12 @@ class CurrentNews(viewedModel):
             if (symbol in self.__cache and
             self.__cache_expiry + self.__cache[symbol]['timestamp'] > time.time()):
                 return
-            async with session.get('https://www.alphavanta4 ge.co/'
+            async with session.get('https://www.alphavantage.co/'
                                    + 'query?function=NEWS_SENTIMENT'
                                    + f'&tickers={symbol}&apikey={self.__api_key}') as response:
+                rsJson = await response.json()
                 if response.status == 200:
-                    self.__cache[symbol] = {'data': (await response.json().get('feed',[]))[:10],
+                    self.__cache[symbol] = {'data': (rsJson.get('feed',[]))[:10],
                                             'timestamp': time.time()}
                 elif response.status == 429:
                     print('API request limit reached')
