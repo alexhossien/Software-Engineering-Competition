@@ -28,13 +28,13 @@ class unitTests(unittest.TestCase):
             'volume': float(self.info_model.get_volume(ticker_symbol))
         }
 
-        '''self.newsVars = {
+        self.newsVars = {
             'titles': self.news_model.get_titles(ticker_symbol),
             'summaries': self.news_model.get_summaries(ticker_symbol),
             'urls': self.news_model.get_urls(ticker_symbol),
             'sources': self.news_model.get_sources(ticker_symbol),
             'times published': self.news_model.get_times_published(ticker_symbol)
-        }'''
+        }
     def test_stock_vals(self): #Since we cant test the values against any flat numbers(since they constantly change), we can check certain facts to make sure that all the values are of the correct format
         self.assertTrue(self.vars.get('high_price')>=self.vars.get('low_price')) #low price can never be higher than high price
         self.assertCount += 1
@@ -46,9 +46,15 @@ class unitTests(unittest.TestCase):
 
         self.assertAlmostEqual(self.vars.get('percent_change'), expChange, 1) #Checks to see if the percent change collected matches the expected value
         self.assertCount += 1
-    #def test_news_vals(self):
-       # self.assertIsInstance(self.newsVars['titles'], list)
-      #  ("\nSuccessful assertions: "+ str(self.assertCount))
+        ("\nSuccessful assertions: "+ str(self.assertCount))
+
+    def test_news_vals(self):
+        for i in self.newsVars:
+            self.assertIsInstance(self.newsVars[i], list) #everything should be a list
+            self.assertFalse(not(self.newsVars[i])) #No empty lists should be returned
+            self.assertCount += 1
+
+
 
 
 if __name__ == '__main__':
