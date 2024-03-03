@@ -3,6 +3,7 @@ import asyncio
 import aiohttp
 from Models.current_info_model import CurrentInfo as info
 from Models.current_news_model import CurrentNews as news
+from Models.userFollowing import UserFollowing as follows
 class unitTests(unittest.TestCase):
     
     def setUp(self): #unittest auto runs this method when performing tests
@@ -11,6 +12,7 @@ class unitTests(unittest.TestCase):
 
         asyncio.run(self.setUp2())
         self.assertCount = 0
+        self.userFollowing = follows()
     async def setUp2(self): #set up for the unit tests
         async with aiohttp.ClientSession() as session:
             ticker_symbol = 'TSLA'
@@ -48,15 +50,21 @@ class unitTests(unittest.TestCase):
         self.assertCount += 1
         ("\nSuccessful assertions: "+ str(self.assertCount))
 
-    def test_news_vals(self):
+    def test_news_vals(self): #Tests for news articles
         for i in self.newsVars:
             self.assertIsInstance(self.newsVars[i], list) #everything should be a list
             self.assertFalse(not(self.newsVars[i])) #No empty lists should be returned
             self.assertCount += 1
-
-
-
-
+    def test_following(self): #Tests for stock following system  
+        ticker_symbol = 'TSLA'
+   
+        companies = self.userFollowing.getUserFollowing('testemail17@mail.com') #Collects all current companies followed by the test user
+        self.assertTrue(not(companies)) #The list should initially be empty
+        self.userFollowing.followCompany(ticker_symbol)
+        self.assertTrue(len(companies) == 1) #Now after following a company it should be a singleton list
+        self.userFollowing.unfollowCompany(ticker_symbol)
+        self.assertTrue(not(companies)) #After removing a company the list should be empty
+        
 if __name__ == '__main__':
     unittest.main() 
     
