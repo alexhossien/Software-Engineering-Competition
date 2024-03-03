@@ -8,7 +8,12 @@
     {
         "email": "veg",
         "companiesFollowing": [
-            "FB"
+            "FB",
+            "DIS",
+            "GOOGL",
+            "WBD",
+            "TTD",
+            "AAPL"
         ]
     }
 ]

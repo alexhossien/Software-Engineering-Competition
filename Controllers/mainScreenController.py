@@ -11,6 +11,7 @@ class mainScreenController: #defining all view events
         self.compTickers =self.model.companyData.loadCompTick()
         self.compFollowedTkrs = self.model.userFollowing.getUserFollowing(self.model.loginAuth.currentUser)
         self.compFollowedNames = None
+        self.recCompanies = None
 
         if self.compFollowedTkrs is None:
             self.compFollowedNames = self.model.companyData.convTickersToName(self.compFollowedTkrs)
@@ -21,51 +22,59 @@ class mainScreenController: #defining all view events
         # self.bindCompanyEvents()
     
     def bindCompanyEvents(self):
+        """Binds the followOrUnfollow function to the buttons of the companies followed and recommended companies."""
         widgets = self.frame.companyWidgets
         for company, widget in widgets.items():
-            widget["followBtn"].configure(command=lambda company=company: self.follow(company))
-            widget["unfollowBtn"].configure(command=lambda company=company: self.unfollow(company))
+            widget["Btn"].configure(command=lambda company=company: self.followOrUnfollow(company))
 
-    def bindEvents(self): #This binds the functions to buttons on the login form
+    def bindEvents(self): 
+        """Binds the logout function to the logout button and the search function to the search bar."""
         self.frame.logoutBtn.configure(command=self.logout)
         self.frame.searchEntry.configure(textvariable=self.frame.searchVar)
 
-    def follow(self, compName):
-        ticker = self.compTickers[compName]
-        followed = self.model.userFollowing.followCompany(ticker)
-        if followed:
-            messagebox.showinfo("Success", f"You are now following {compName}")
-            self.updateCompanies()
-        else:
-            messagebox.showerror("Error", f"You are already following {compName}")
     
     def logout(self):
+        """Logs out the user and returns to the login screen."""
         confirm = messagebox.askokcancel("Logout", "Are you sure you want to logout?")
         if confirm:
             self.model.loginAuth.logout()
 
-    def unfollow(self, compName):
+    def followOrUnfollow(self, compName):
+        """Follows or unfollows a company based on the button clicked."""
         ticker = self.compTickers[compName]
-        confirm = messagebox.askokcancel("Unfollow", f"Are you sure you want to unfollow {compName}?" )
-        if confirm:
-            self.model.userFollowing.unfollowCompany(ticker)
-            self.updateCompanies()
-        
+        if ticker in self.compFollowedTkrs:
+            confirm = messagebox.askokcancel("Unfollow", f"Are you sure you want to unfollow {compName}?" )
+            if confirm:
+                self.model.userFollowing.unfollowCompany(ticker)
+        else:
+            ticker = self.compTickers[compName]
+            self.model.userFollowing.followCompany(ticker)
+            messagebox.showinfo("Success", f"You are now following {compName}")
+        self.updateCompanies()
+
     def updateCompanies(self):
+        """Updates the companies followed and recommended companies on the main screen."""
         for widget in self.frame.companyWidgets.values():
             widget['label'].grid_forget()
-            widget['followBtn'].grid_forget()
-            widget['unfollowBtn'].grid_forget()
-        self.companiesFollowedTkrs = self.model.userFollowing.getUserFollowing(self.model.loginAuth.currentUser)
-        if self.companiesFollowedTkrs is not None:
-            self.companiesFollowedNames = self.model.companyData.convTickersToName(self.companiesFollowedTkrs)
+            widget['Btn'].grid_forget()
+        self.compFollowedTkrs = self.model.userFollowing.getUserFollowing(self.model.loginAuth.currentUser)
+        if self.compFollowedTkrs is not None:
+            self.companiesFollowedNames = self.model.companyData.convTickersToName(self.compFollowedTkrs)
         self.frame.placeWidgets(self.companiesFollowedNames)
+        self.recCompanies = self.model.companyData.getRecCompanies(self.compFollowedTkrs)
+        self.frame.placeRecWidgets(self.recCompanies)
         self.bindCompanyEvents()
     
     def search(self, keyword):
-        results = self.model.companyData.searchCompany(keyword)
-        if results:
-            self.frame.dispSearchResults(self.model.companyData.convTickersToName([result['ticker'] for result in results]))
+        """Searches for companies based on the keyword entered in the search bar.
+        if the keyword is empty, the search results frame is hidden."""
+        if keyword.strip() == "":
+            if hasattr(self.frame, 'searchResFrame'):
+                self.frame.searchResFrame.grid_forget()
         else:
-            self.frame.dispSearchResults([])
-        self.bindCompanyEvents()
+            results = self.model.companyData.searchCompany(keyword)
+            if results:
+                self.frame.dispSearchResults(self.model.companyData.convTickersToName([result['ticker'] for result in results]))
+            elif keyword!= "":
+                self.frame.dispSearchResults([])
+            self.bindCompanyEvents()

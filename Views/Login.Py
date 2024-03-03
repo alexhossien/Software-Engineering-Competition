@@ -39,9 +39,9 @@ class loginFrame(ctk.CTkFrame):
         self.loginBtn.grid(row=3, column=0, columnspan=2, pady=(20, 230))
         
         self.createAccLbl = ctk.CTkLabel(master=self, text="Don't have an account? Create one here")
-        self.createAccLbl.grid(row=4, column=1, columnspan=2, pady=(60, 0), padx=(0, 60), sticky="e")
+        self.createAccLbl.grid(row=6, column=1, columnspan=2, pady=(60, 0), padx=(0, 60), sticky="e")
         self.createAccBtn = ctk.CTkButton(master=self, text="Create Account")
-        self.createAccBtn.grid(row=5, column=2,sticky="w", pady=(0, 5),padx=(0,80))
+        self.createAccBtn.grid(row=7, column=2,sticky="w", pady=(0, 5),padx=(0,80))
 
         for col in range(3):
             self.columnconfigure(col, weight=1)

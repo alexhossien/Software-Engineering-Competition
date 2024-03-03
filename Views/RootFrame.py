@@ -5,9 +5,9 @@ import customtkinter as ctk
 class rootFrame(ctk.CTk):
     def __init__(self):
         super().__init__()
-        start_width = 800
+        start_width = 900
         min_width = 300
-        start_height = 600
+        start_height = 700
         min_height = 250
         self.geometry(f"{start_width}x{start_height}")
         self.minsize(width=min_width, height=min_height)

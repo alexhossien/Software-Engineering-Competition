@@ -1,4 +1,5 @@
 import json
+import random
 
 class CompanyData:
     def __init__(self):
@@ -19,7 +20,7 @@ class CompanyData:
             {"ticker": "TSLA", "name": "Tesla, Inc.", "sector": "Consumer Discretionary"},
             {"ticker": "NFLX", "name": "Netflix", "sector": "Communication Services"},
             {"ticker": "DIS", "name": "Walt Disney", "sector": "Communication Services"},
-            {"ticker": "WBD", "name": "Warner Bros Discovery", "sector": "Communication Services"},
+            {"ticker": "WBD", "name": "Warner Bros ", "sector": "Communication Services"},
             {"ticker": "GOOGL", "name": "Alphabet Inc.", "sector": "Communication Services"},
             {"ticker": "FB", "name": "Facebook", "sector": "Communication Services"},
             {"ticker": "TTD", "name": "The Trade Desk", "sector": "Communication Services"},
@@ -52,6 +53,7 @@ class CompanyData:
         return names
     
     def searchCompany(self, keyword):
+        """Search for a company by name or ticker"""
         with open('companyData.json', 'r') as file:
             data = json.load(file)['companies']
         keyword = keyword.lower().strip()
@@ -59,3 +61,50 @@ class CompanyData:
             return []
         results = [company for company in data if keyword in company['name'].lower() or keyword in company['ticker'].lower()]
         return results
+    
+    def getSectors(self):
+        """Return a set of all sectors"""
+        with open('companyData.json', 'r') as file:
+            data = json.load(file)['companies']
+        sectors = set([company['sector'] for company in data])
+        return sectors
+    
+    def getCompaniesInSector(self, sector, exclude=[]):
+        """Return a list of companies in a sector"""
+        recCompanies = []
+        with open('companyData.json', 'r') as file:
+            data = json.load(file)['companies']
+            for company in data:
+                if company['sector'] == sector and (not exclude or company['ticker'] not in exclude) :
+                    recCompanies.append(company['name'])
+        random.shuffle(recCompanies)
+        return recCompanies[:8]
+    
+    def getSecFollowed(self, compTickers):
+        """Return a tuple of sets of sectors followed and not followed by the user"""
+        followedSectors = set()
+        allsec = set()
+        with open('companyData.json', 'r') as file:
+            data = json.load(file)['companies']
+        for comp in data:
+            allsec.add(comp['sector'])
+            if comp['ticker'] in compTickers:
+                followedSectors.add(comp['sector'])
+        unfollowedSectors = allsec - followedSectors
+        return followedSectors, unfollowedSectors
+
+    
+    def getRecCompanies(self, compTickers):
+        """Return a list of recommended companies based on the sectors followed by the user"""
+        followedSectors,unfollowedSectors = self.getSecFollowed(compTickers)
+        recCompanies = []
+        if followedSectors:
+            for sector in followedSectors:
+                recCompanies.extend(self.getCompaniesInSector(sector, exclude=compTickers))
+        if recCompanies:
+            return recCompanies[:8]
+        else:
+            for sector in unfollowedSectors:
+                recCompanies.extend(self.getCompaniesInSector(sector))
+                random.shuffle(recCompanies)
+        return recCompanies[:8]
