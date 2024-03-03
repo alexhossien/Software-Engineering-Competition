@@ -46,9 +46,9 @@ class unitTests(unittest.TestCase):
 
         self.assertAlmostEqual(self.vars.get('percent_change'), expChange, 1) #Checks to see if the percent change collected matches the expected value
         self.assertCount += 1
-    #def test_news_vals(self):
-     #   self.assertIsInstance(self.newsVars['titles'], list)
-      #  ("\nSuccessful assertions: "+ str(self.assertCount))
+    def test_news_vals(self):
+        self.assertIsInstance(self.newsVars['titles'], list)
+        ("\nSuccessful assertions: "+ str(self.assertCount))
 
 
 if __name__ == '__main__':

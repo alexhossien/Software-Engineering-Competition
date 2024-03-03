@@ -15,5 +15,13 @@
             "TTD",
             "AAPL"
         ]
+    },
+    {
+        "email": "testemail17@mail.com",
+        "companiesFollowing": [
+            "AMZN",
+            "EBAY",
+            "TSLA"
+        ]
     }
 ]

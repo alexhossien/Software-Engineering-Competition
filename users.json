@@ -33,5 +33,12 @@
         "lastname": "swd",
         "password": "240a7b934a9eef0d11218e7cd97ff07595a1a6e1bc1ddb3074840977e089fe6b",
         "salt": "6ff64b6dc9fdbc684d0dc45ff58fbbe0"
+    },
+    {
+        "email": "testemail17@mail.com",
+        "firstname": "test",
+        "lastname": "test",
+        "password": "d3f6167df1a4b2304aae806a46b9465bdac8e94883cecdec99fe7e972f3252c1",
+        "salt": "124657156440b70b4d61549a1b4b0116"
     }
 ]

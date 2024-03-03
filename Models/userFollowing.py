@@ -53,7 +53,7 @@ class UserFollowing:
         else:
             data.append({
                 "email": self.email,
-                "companiesFollowed": self.companiesFollowed,
+                "companiesFollowing": self.companiesFollowed,
             })
         with open('userCompanyFollowing.json', 'w') as f:
             json.dump(data, f, indent=4)
