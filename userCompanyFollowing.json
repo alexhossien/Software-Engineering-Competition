@@ -17,7 +17,16 @@
         ]
     },
     {
-        "email": "testemail17@mail.com",
-        "companiesFollowing": [] 
+        "email": "testemail@test.com",
+        "companiesFollowing": [
+            "UBER",
+            "NKE",
+            "ABNB",
+            "MCD"
+        ]
+    },
+    {
+        "email": "testemailFORUNITTESTS@mail.com",
+        "companiesFollowing": []
     }
 ]

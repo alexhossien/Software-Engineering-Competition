@@ -22,6 +22,6 @@ class regController: #defining all view events
         data = {"email": email, "firstname": fname, "lastname": lname, "password": password, "confirm": confirm}
         succesful,errorMessage = self.model.loginAuth.createAcc(data)
         if succesful:
-            self.view.switchFrame("mainScreen")
+            self.view.switchFrame("Login")
         else:
             messagebox.showerror("Error", errorMessage)

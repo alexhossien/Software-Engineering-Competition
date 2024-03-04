@@ -4,11 +4,13 @@ import aiohttp
 from Models.current_info_model import CurrentInfo as info
 from Models.current_news_model import CurrentNews as news
 from Models.userFollowing import UserFollowing as follows
+from Models.companyData import CompanyData as company
 class unitTests(unittest.TestCase):
     
     def setUp(self): #unittest auto runs this method when performing tests
         self.info_model = info()
         self.news_model = news()
+        self.company_data = company()
 
         asyncio.run(self.setUp2())
         self.assertCount = 0
@@ -37,6 +39,10 @@ class unitTests(unittest.TestCase):
             'sources': self.news_model.get_sources(ticker_symbol),
             'times published': self.news_model.get_times_published(ticker_symbol)
         }
+        self.companyVars = {
+            'companies': self.company_data.companies,
+            'sectors': self.company_data.getSectors()
+        }
     def test_stock_vals(self): #Since we cant test the values against any flat numbers(since they constantly change), we can check certain facts to make sure that all the values are of the correct format
         self.assertTrue(self.vars.get('high_price')>=self.vars.get('low_price')) #low price can never be higher than high price
         self.assertCount += 1
@@ -57,12 +63,30 @@ class unitTests(unittest.TestCase):
             self.assertCount += 1
     def test_following(self): #Tests for stock following system  
         ticker_symbol = 'TSLA'
-        companies = self.userFollowing.getUserFollowing('testemail17@mail.com') #Collects all current companies followed by the test user
+        companies = self.userFollowing.getUserFollowing('testemailFORUNITTESTS@mail.com') #Collects all current companies followed by the test user
         self.assertTrue(not(companies)) #The list should initially be empty
         self.userFollowing.followCompany(ticker_symbol)
         self.assertTrue(len(companies) == 1) #Now after following a company it should be a singleton list
         self.userFollowing.unfollowCompany(ticker_symbol)
         self.assertTrue(not(companies)) #After removing a company the list should be empty
+    def test_company_data(self):
+        searchItem = 'TSLA'
+        self.assertFalse(not(self.companyVars.get('companies'))) 
+        self.assertFalse(not(self.companyVars.get('sectors')))
+
+        #This section follows three different companies for recommendation testing
+        compFollowedTkrs = self.userFollowing.getUserFollowing('testemailFORUNITTESTS@mail.com') #Collects all current companies followed by the test user
+        self.userFollowing.followCompany('TSLA')
+        self.userFollowing.followCompany('GOOGL') #Generic stocks for recommendation
+        self.userFollowing.followCompany('MCD')
+        
+        recoCompanies = self.company_data.getRecCompanies(compFollowedTkrs)
+        print(recoCompanies) #For manual Testing
+        self.assertFalse(not(recoCompanies))
+
+        self.userFollowing.unfollowCompany('TSLA')
+        self.userFollowing.unfollowCompany('GOOGL')
+        self.userFollowing.unfollowCompany('MCD')
         
 if __name__ == '__main__':
     unittest.main() 

@@ -40,5 +40,12 @@
         "lastname": "test",
         "password": "d3f6167df1a4b2304aae806a46b9465bdac8e94883cecdec99fe7e972f3252c1",
         "salt": "124657156440b70b4d61549a1b4b0116"
+    },
+    {
+        "email": "testemail@test.com",
+        "firstname": "test",
+        "lastname": "test",
+        "password": "db9cba998c1976b3228e673123b569e5f272d22811386c7d29f08bf59e23276a",
+        "salt": "86a8603e1099906e3f5b25b32b83c7d7"
     }
 ]
