@@ -57,7 +57,6 @@ class unitTests(unittest.TestCase):
             self.assertCount += 1
     def test_following(self): #Tests for stock following system  
         ticker_symbol = 'TSLA'
-   
         companies = self.userFollowing.getUserFollowing('testemail17@mail.com') #Collects all current companies followed by the test user
         self.assertTrue(not(companies)) #The list should initially be empty
         self.userFollowing.followCompany(ticker_symbol)
