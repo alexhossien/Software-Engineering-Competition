@@ -87,7 +87,9 @@ class unitTests(unittest.TestCase):
         self.userFollowing.unfollowCompany('TSLA')
         self.userFollowing.unfollowCompany('GOOGL')
         self.userFollowing.unfollowCompany('MCD')
-        
+
+        searched = self.company_data.searchCompany('TSLA')
+        self.assertEqual(searched[0].get('ticker'), 'TSLA')
 if __name__ == '__main__':
     unittest.main() 
     
