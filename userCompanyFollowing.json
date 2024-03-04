@@ -28,5 +28,11 @@
     {
         "email": "testemailFORUNITTESTS@mail.com",
         "companiesFollowing": []
+    },
+    {
+        "email": "tester@mail.com",
+        "companiesFollowing": [
+            "UBER"
+        ]
     }
 ]
