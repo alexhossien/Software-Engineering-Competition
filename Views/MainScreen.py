@@ -6,7 +6,6 @@ from Models.loginAuth import loginAuth
 from Models.current_info_model import CurrentInfo
 from Models.current_news_model import CurrentNews
 from Models.companyData import CompanyData
-#NOT YET STARTED JUST A COPY OF LOGIN FOR TESTING PURPOSES!!!
 
 
 class mainScreenFrame(ctk.CTkFrame):
@@ -34,7 +33,7 @@ class mainScreenFrame(ctk.CTkFrame):
         
         self.recommendedFrame = ctk.CTkScrollableFrame(master=self, corner_radius=0, fg_color="#747474", width=70, height=200, orientation="horizontal")
        
-    async def placeWidgets(self,tickers_followed,):
+    async def placeWidgets(self,tickers_followed):
         """Places the followed company widgets on the main screen."""
         if hasattr(self, 'followingFrame'):
             self.followingFrame.grid_forget()
@@ -55,11 +54,11 @@ class mainScreenFrame(ctk.CTkFrame):
                 companyFrame.grid(row=1, column=column, padx=10, pady=5, columnspan=1)
                 companyFrame.grid_propagate(False)  # Prevent the frame from resizing to fit its contents
                 companyFrame.configure(width=230, height=130)  # Set a fixed size for each company frame
-                companyLab = ctk.CTkLabel(master=companyFrame, text=company_data.convTickersToName([ticker])[0], font=self.fontLbl, text_color="black")
+                companyLab = ctk.CTkLabel(master=companyFrame, text=(company_data.convTickersToName([ticker]))[0], font=self.fontLbl, text_color="black")
                 companyLab.place(relx=0.05, rely=0.1, anchor="w")
-                curentPrice = ctk.CTkLabel(master=companyFrame, text="Stock Price: " + current_info.get_price(ticker), font=self.fontText, text_color="black")
+                curentPrice = ctk.CTkLabel(master=companyFrame, text="Stock Price: " + str(current_info.get_price(ticker)), font=self.fontText, text_color="black")
                 curentPrice.place(relx=0.5, rely=0.3, anchor="center")
-                latestNews = ctk.CTkLabel(master=companyFrame, text="Latest News: " + current_news.get_urls(ticker)[0], font=self.fontText, text_color="black")
+                latestNews = ctk.CTkLabel(master=companyFrame, text="Latest News: " + str(current_news.get_urls(ticker)), font=self.fontText, text_color="black")
                 latestNews.place(relx=0.5, rely=0.5, anchor="center")
                 viewMoreBtn = ctk.CTkButton(master=companyFrame, text="view more", text_color="black", corner_radius=5, fg_color="#E9EAEC", width =10)
                 viewMoreBtn.place(relx=0.5, rely=0.7, anchor="center")
@@ -91,11 +90,11 @@ class mainScreenFrame(ctk.CTkFrame):
             companyFrame.grid(row=1, column=column, padx=10, pady=5, columnspan=1)
             companyFrame.grid_propagate(False)  # Prevent the frame from resizing to fit its contents
             companyFrame.configure(width=230, height=130)
-            companyLab = ctk.CTkLabel(master=companyFrame, text=company_data.convTickersToName([ticker])[0], font=self.fontLbl, text_color="black")
+            companyLab = ctk.CTkLabel(master=companyFrame, text=(company_data.convTickersToName([ticker]))[0], font=self.fontLbl, text_color="black")
             companyLab.place(relx=0.05, rely=0.1, anchor="w")
-            curentPrice = ctk.CTkLabel(master=companyFrame, text="Price: " + current_info.get_price(ticker), font=self.fontText, text_color="black")
+            curentPrice = ctk.CTkLabel(master=companyFrame, text="Price: " + str(current_info.get_price(ticker)), font=self.fontText, text_color="black")
             curentPrice.place(relx=0.5, rely=0.3, anchor="center")
-            latestNews = ctk.CTkLabel(master=companyFrame, text="Latest News: " + current_news.get_urls(ticker)[0], font=self.fontText, text_color="black")
+            latestNews = ctk.CTkLabel(master=companyFrame, text="Latest News: " + str(current_news.get_urls(ticker)), font=self.fontText, text_color="black")
             latestNews.place(relx=0.5, rely=0.5, anchor="center")
             viewMoreBtn = ctk.CTkButton(master=companyFrame, text="view more", text_color="black", corner_radius=5, fg_color="#E9EAEC", width =10)
             viewMoreBtn.place(relx=0.5, rely=0.7, anchor="center")

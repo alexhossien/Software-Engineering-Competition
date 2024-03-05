@@ -50,7 +50,7 @@ class unitTests(unittest.TestCase):
             self.assertIsInstance(self.vars[i], float) #All values should be floats
             self.assertCount += 1
 
-        expChange  = (self.vars.get('change')/self.vars.get('price'))*100
+        expChange  = ((self.vars.get('price')/self.vars.get('close_price'))*100)-100
 
         self.assertAlmostEqual(self.vars.get('percent_change'), expChange, 1) #Checks to see if the percent change collected matches the expected value
         self.assertCount += 1

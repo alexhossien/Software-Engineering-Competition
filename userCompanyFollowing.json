@@ -34,5 +34,12 @@
         "companiesFollowing": [
             "UBER"
         ]
+    },
+    {
+        "email": "test@test.com",
+        "companiesFollowing": [
+            "C",
+            "BAC"
+        ]
     }
 ]

@@ -1,7 +1,7 @@
 
 from tkinter import messagebox
 import customtkinter as ctk
-
+import asyncio
 
 class mainScreenController: #defining all view events
     def __init__(self, view, model):
@@ -39,17 +39,17 @@ class mainScreenController: #defining all view events
         if confirm:
             self.model.loginAuth.logout()
 
-    def followOrUnfollow(self, compName):
+    def followOrUnfollow(self, ticker):
         """Follows or unfollows a company based on the button clicked."""
-        ticker = self.compTickers[compName]
+        #ticker = self.compTickers[compName]
         if ticker in self.compFollowedTkrs:
-            confirm = messagebox.askokcancel("Unfollow", f"Are you sure you want to unfollow {compName}?" )
+            confirm = messagebox.askokcancel("Unfollow", f"Are you sure you want to unfollow {ticker}?" )
             if confirm:
                 self.model.userFollowing.unfollowCompany(ticker)
         else:
-            ticker = self.compTickers[compName]
+            #ticker = self.compTickers[compName]
             self.model.userFollowing.followCompany(ticker)
-            messagebox.showinfo("Success", f"You are now following {compName}")
+            messagebox.showinfo("Success", f"You are now following {ticker}")
         self.updateCompanies()
 
     def updateCompanies(self):
@@ -60,9 +60,9 @@ class mainScreenController: #defining all view events
         self.compFollowedTkrs = self.model.userFollowing.getUserFollowing(self.model.loginAuth.currentUser)
         if self.compFollowedTkrs is not None:
             self.companiesFollowedNames = self.model.companyData.convTickersToName(self.compFollowedTkrs)
-        self.frame.placeWidgets(self.companiesFollowedNames)
+        asyncio.run(self.frame.placeWidgets(self.compFollowedTkrs))
         self.recCompanies = self.model.companyData.getRecCompanies(self.compFollowedTkrs)
-        self.frame.placeRecWidgets(self.recCompanies)
+        asyncio.run(self.frame.placeRecWidgets(self.recCompanies))
         self.bindCompanyEvents()
     
     def search(self, keyword):
