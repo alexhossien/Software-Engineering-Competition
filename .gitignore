@@ -1,1 +1,3 @@
 *.pyc
+Views/__pycache__/MainScreen.cpython-312.pyc
+Views/__pycache__/RootFrame.cpython-312.pyc
