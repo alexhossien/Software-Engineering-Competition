@@ -32,7 +32,6 @@ class mainScreenFrame(ctk.CTkFrame):
         self.searchResFrame = ctk.CTkScrollableFrame(master=self,orientation="horizontal", width=10)
         self.followingFrame = ctk.CTkScrollableFrame(master=self, corner_radius=5, fg_color = "#edf2fb", width=70, height=200, 
                                                      orientation="horizontal")
-        
         self.recommendedFrame = ctk.CTkScrollableFrame(master=self, corner_radius=0, fg_color="#edf2fb", width=70, height=200, orientation="horizontal")
        
     async def placeWidgets(self,tickers_followed):
@@ -62,7 +61,7 @@ class mainScreenFrame(ctk.CTkFrame):
                 curentPrice.place(relx=0.5, rely=0.3, anchor="center")
                 latestNews = ctk.CTkLabel(master=companyFrame, text="Latest News: " + str(current_news.get_titles(ticker)[0]) if len(current_news.get_titles(ticker)) > 0 else '', font=self.fontText, text_color="blue")
                 if len(current_news.get_titles(ticker)) > 0:
-                    latestNews.bind("<Button-1>", lambda e: webbrowser.open_new(str(current_news.get_urls(ticker)[0])))
+                    latestNews.bind("<1>", lambda e, ticker=ticker: webbrowser.open_new(str(current_news.get_urls(ticker)[0])))
                 latestNews.place(relx=0.5, rely=0.5, anchor="center")
                 viewMoreBtn = ctk.CTkButton(master=companyFrame, text="view more", 
                                             corner_radius=5, width =10)
@@ -101,7 +100,7 @@ class mainScreenFrame(ctk.CTkFrame):
             curentPrice.place(relx=0.5, rely=0.3, anchor="center")
             latestNews = ctk.CTkLabel(master=companyFrame, text="Latest News: " + str(current_news.get_titles(ticker)[0]) if len(current_news.get_titles(ticker)) > 0 else '', font=self.fontText, text_color="blue")
             if len(current_news.get_titles(ticker)) > 0:
-                latestNews.bind("<Button-1>", lambda e: webbrowser.open_new(str(current_news.get_urls(ticker)[0])))
+                latestNews.bind("<1>", lambda e, ticker=ticker: webbrowser.open_new(str(current_news.get_urls(ticker)[0])))
             latestNews.place(relx=0.5, rely=0.5, anchor="center")
             viewMoreBtn = ctk.CTkButton(master=companyFrame, text="view more", corner_radius=5, width =10)
             viewMoreBtn.place(relx=0.5, rely=0.7, anchor="center")
