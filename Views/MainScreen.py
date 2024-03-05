@@ -7,6 +7,7 @@ from Models.loginAuth import loginAuth
 from Models.current_info_model import CurrentInfo
 from Models.current_news_model import CurrentNews
 from Models.companyData import CompanyData
+#NOT YET STARTED JUST A COPY OF LOGIN FOR TESTING PURPOSES!!!
 
 
 class mainScreenFrame(ctk.CTkFrame):
@@ -16,11 +17,11 @@ class mainScreenFrame(ctk.CTkFrame):
         self.grid_columnconfigure(0, weight=0)
         self.grid_columnconfigure(1, weight=1)
         self.grid_columnconfigure(2, weight=2)
-        self.fontTitle = ("yu gothic ui Regular", 25, "bold")
-        self.fontLbl = ("yu gothic ui Regular", 20)
-        self.fontText= ("yu gothic ui Regular", 12)
+        self.fontTitle = ("Open Sans", 25, "bold")
+        self.fontLbl = ("Open Sans", 20)
+        self.fontText= ("Open sans", 12)
         self.companyWidgets = {}
-        self.logoutBtn = ctk.CTkButton(master = self, text = "Logout")
+        self.logoutBtn = ctk.CTkButton(master = self, text = "Logout", fg_color="red")
         self.logoutBtn.grid(row=0, column=0, columnspan=3, padx=10, pady=10, sticky='e')
         self.searchbTn = ctk.CTkButton(master = self, text = "Search")
         self.searchVar = ctk.StringVar()
@@ -29,10 +30,10 @@ class mainScreenFrame(ctk.CTkFrame):
                                         text_color="black", textvariable=self.searchVar)
         self.searchEntry.grid(row=1, column=0, padx=10, pady=10, sticky='we', columnspan=4)
         self.searchResFrame = ctk.CTkScrollableFrame(master=self,orientation="horizontal", width=10)
-        self.followingFrame = ctk.CTkScrollableFrame(master=self, corner_radius=5, fg_color = "#747474", width=70, height=200, 
+        self.followingFrame = ctk.CTkScrollableFrame(master=self, corner_radius=5, fg_color = "#edf2fb", width=70, height=200, 
                                                      orientation="horizontal")
         
-        self.recommendedFrame = ctk.CTkScrollableFrame(master=self, corner_radius=0, fg_color="#747474", width=70, height=200, orientation="horizontal")
+        self.recommendedFrame = ctk.CTkScrollableFrame(master=self, corner_radius=0, fg_color="#edf2fb", width=70, height=200, orientation="horizontal")
        
     async def placeWidgets(self,tickers_followed):
         """Places the followed company widgets on the main screen."""
@@ -55,7 +56,7 @@ class mainScreenFrame(ctk.CTkFrame):
                 companyFrame.grid(row=1, column=column, padx=10, pady=5, columnspan=1)
                 companyFrame.grid_propagate(False)  # Prevent the frame from resizing to fit its contents
                 companyFrame.configure(width=230, height=130)  # Set a fixed size for each company frame
-                companyLab = ctk.CTkLabel(master=companyFrame, text=(company_data.convTickersToName([ticker]))[0], font=self.fontLbl, text_color="black")
+                companyLab = ctk.CTkLabel(master=companyFrame, text=company_data.convTickersToName([ticker])[0], font=self.fontLbl, text_color="black")
                 companyLab.place(relx=0.05, rely=0.1, anchor="w")
                 curentPrice = ctk.CTkLabel(master=companyFrame, text="Stock Price: " + str(current_info.get_price(ticker)), font=self.fontText, text_color="black")
                 curentPrice.place(relx=0.5, rely=0.3, anchor="center")
@@ -63,10 +64,10 @@ class mainScreenFrame(ctk.CTkFrame):
                 if len(current_news.get_titles(ticker)) > 0:
                     latestNews.bind("<Button-1>", lambda e: webbrowser.open_new(str(current_news.get_urls(ticker)[0])))
                 latestNews.place(relx=0.5, rely=0.5, anchor="center")
-                viewMoreBtn = ctk.CTkButton(master=companyFrame, text="view more", text_color="black", corner_radius=5, fg_color="#E9EAEC", width =10)
+                viewMoreBtn = ctk.CTkButton(master=companyFrame, text="view more", 
+                                            corner_radius=5, width =10)
                 viewMoreBtn.place(relx=0.5, rely=0.7, anchor="center")
-                unfollowBtn = ctk.CTkButton(master=companyFrame, text="Unfollow", text_color="black", corner_radius=7, 
-                                            fg_color="#E9EAEC", width =8, height=8)
+                unfollowBtn = ctk.CTkButton(master=companyFrame, text="Unfollow",  corner_radius=15,fg_color="red", width =8, height=8)
                 unfollowBtn.place(relx=0.95, rely=0.1, anchor="e")
                 column += 1
                 self.companyWidgets[ticker] = {
@@ -76,7 +77,8 @@ class mainScreenFrame(ctk.CTkFrame):
     async def placeRecWidgets(self,tickers_followed):
         """Places the recommended company widgets on the main screen."""
         if hasattr(self, 'recommendedFrame'):
-            self.recommendedFrame.grid_forget()
+            self.recommendedFrame.destroy()
+        self.recommendedFrame = ctk.CTkScrollableFrame(master=self, corner_radius=0, fg_color="#edf2fb", width=70, height=200, orientation="horizontal")
         self.recommendedFrame.grid(row=4, column=0, padx=10, pady=10, sticky='nsew', columnspan=4, rowspan=1)
 
         self.recLabel = ctk.CTkLabel(master = self.recommendedFrame, text = "Recommended Companies", font=self.fontTitle)
@@ -93,7 +95,7 @@ class mainScreenFrame(ctk.CTkFrame):
             companyFrame.grid(row=1, column=column, padx=10, pady=5, columnspan=1)
             companyFrame.grid_propagate(False)  # Prevent the frame from resizing to fit its contents
             companyFrame.configure(width=230, height=130)
-            companyLab = ctk.CTkLabel(master=companyFrame, text=(company_data.convTickersToName([ticker]))[0], font=self.fontLbl, text_color="black")
+            companyLab = ctk.CTkLabel(master=companyFrame, text=company_data.convTickersToName([ticker])[0], font=self.fontLbl, text_color="black")
             companyLab.place(relx=0.05, rely=0.1, anchor="w")
             curentPrice = ctk.CTkLabel(master=companyFrame, text="Price: " + str(current_info.get_price(ticker)), font=self.fontText, text_color="black")
             curentPrice.place(relx=0.5, rely=0.3, anchor="center")
@@ -101,15 +103,15 @@ class mainScreenFrame(ctk.CTkFrame):
             if len(current_news.get_titles(ticker)) > 0:
                 latestNews.bind("<Button-1>", lambda e: webbrowser.open_new(str(current_news.get_urls(ticker)[0])))
             latestNews.place(relx=0.5, rely=0.5, anchor="center")
-            viewMoreBtn = ctk.CTkButton(master=companyFrame, text="view more", text_color="black", corner_radius=5, fg_color="#E9EAEC", width =10)
+            viewMoreBtn = ctk.CTkButton(master=companyFrame, text="view more", corner_radius=5, width =10)
             viewMoreBtn.place(relx=0.5, rely=0.7, anchor="center")
-            unfollowBtn = ctk.CTkButton(master=companyFrame, text="Follow", text_color="black", corner_radius=7, 
-                                        fg_color="#E9EAEC", width =8, height=8)
-            unfollowBtn.place(relx=0.95, rely=0.1, anchor="e")
+            followBtn = ctk.CTkButton(master=companyFrame, text="Follow",  corner_radius=15,text_color="#0dabf0", width =8, height=8,
+                                     fg_color="transparent", border_color="#0dabf0", border_width=2)
+            followBtn.place(relx=0.95, rely=0.1, anchor="e")
             column += 1
             self.companyWidgets[ticker] = {
                 "label": companyLab,
-                "Btn": unfollowBtn
+                "Btn": followBtn
             }
     def dispSearchResults(self, results):
         """Displays the search results on the main screen."""

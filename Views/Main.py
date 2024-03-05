@@ -16,7 +16,7 @@ class View:
         self.addFrame(register.RegisterFrame, "register")
 
     def addFrame(self, Frame, name, controller=None): #This is a helper method to add frames to the list
-        self.frameList[name] = Frame(self.rootFrame, fg_color="#444444")
+        self.frameList[name] = Frame(self.rootFrame, fg_color="#A2A3AA")
 
 
     def switchFrame(self, name):
