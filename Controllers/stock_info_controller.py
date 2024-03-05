@@ -1,7 +1,6 @@
 """Controller for stock info page"""
 import aiohttp
 
-
 class StockController:
     """Class for stock info page controller"""
     def __init__(self, view, model):
@@ -10,11 +9,14 @@ class StockController:
         self.model = model
         self.frame = self.view.frameList['stockScreen']
         self.session = aiohttp.ClientSession()
+        #self.prediction = model.predicted_graph
+        self.stock_data = model.stock_data
 
-    async def update_stock_data(self, symbol):
+    async def update_stock_data(self, symbol, predicted_price):
         """Update current information"""
+        predicted_price = self.stock_data.predict(symbol)
         await self.model.info_model.update(self.session, symbol)
-        await self.model.graph_model.update(symbol)
+        await self.model.graph_model.update(symbol, predicted_price)
         await self.model.news_model.update(symbol)
 
     def get_stock_info(self, symbol):
@@ -30,9 +32,9 @@ class StockController:
             'volume': self.model.info_model.get_volume(symbol)
         }
 
-    def get_graph(self, symbol):
+    def get_graph(self, symbol, predicted_price):
         """Get graph from cache"""
-        return self.model.graph_model.get_graph(symbol)
+        return self.model.graph_model.get_graph(symbol, predicted_price)
 
     def get_news_info(self, symbol):
         """Get news info from cache"""
