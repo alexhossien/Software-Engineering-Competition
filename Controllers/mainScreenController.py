@@ -62,6 +62,7 @@ class mainScreenController: #defining all view events
             self.companiesFollowedNames = self.model.companyData.convTickersToName(self.compFollowedTkrs)
         self.frame.placeWidgets(self.companiesFollowedNames)
         self.recCompanies = self.model.companyData.getRecCompanies(self.compFollowedTkrs)
+        print(self.recCompanies), "rec companies"
         self.frame.placeRecWidgets(self.recCompanies)
         self.bindCompanyEvents()
     

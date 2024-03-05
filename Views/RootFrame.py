@@ -14,5 +14,5 @@ class rootFrame(ctk.CTk):
         self.title("TKinter MVC Multi-frame GUI")
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(0, weight=1)
-        ctk.set_appearance_mode("dark")
+        ctk.set_appearance_mode("light")
 
