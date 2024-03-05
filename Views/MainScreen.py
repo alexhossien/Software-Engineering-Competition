@@ -1,6 +1,7 @@
 import tkinter
 from tkinter import Frame, Label, Entry, Checkbutton, Button, BooleanVar
 import aiohttp
+import webbrowser
 import customtkinter as ctk
 from Models.loginAuth import loginAuth
 from Models.current_info_model import CurrentInfo
@@ -58,7 +59,9 @@ class mainScreenFrame(ctk.CTkFrame):
                 companyLab.place(relx=0.05, rely=0.1, anchor="w")
                 curentPrice = ctk.CTkLabel(master=companyFrame, text="Stock Price: " + str(current_info.get_price(ticker)), font=self.fontText, text_color="black")
                 curentPrice.place(relx=0.5, rely=0.3, anchor="center")
-                latestNews = ctk.CTkLabel(master=companyFrame, text="Latest News: " + str(current_news.get_urls(ticker)), font=self.fontText, text_color="black")
+                latestNews = ctk.CTkLabel(master=companyFrame, text="Latest News: " + str(current_news.get_titles(ticker)[0]) if len(current_news.get_titles(ticker)) > 0 else '', font=self.fontText, text_color="blue")
+                if len(current_news.get_titles(ticker)) > 0:
+                    latestNews.bind("<Button-1>", lambda e: webbrowser.open_new(str(current_news.get_urls(ticker)[0])))
                 latestNews.place(relx=0.5, rely=0.5, anchor="center")
                 viewMoreBtn = ctk.CTkButton(master=companyFrame, text="view more", text_color="black", corner_radius=5, fg_color="#E9EAEC", width =10)
                 viewMoreBtn.place(relx=0.5, rely=0.7, anchor="center")
@@ -94,7 +97,9 @@ class mainScreenFrame(ctk.CTkFrame):
             companyLab.place(relx=0.05, rely=0.1, anchor="w")
             curentPrice = ctk.CTkLabel(master=companyFrame, text="Price: " + str(current_info.get_price(ticker)), font=self.fontText, text_color="black")
             curentPrice.place(relx=0.5, rely=0.3, anchor="center")
-            latestNews = ctk.CTkLabel(master=companyFrame, text="Latest News: " + str(current_news.get_urls(ticker)), font=self.fontText, text_color="black")
+            latestNews = ctk.CTkLabel(master=companyFrame, text="Latest News: " + str(current_news.get_titles(ticker)[0]) if len(current_news.get_titles(ticker)) > 0 else '', font=self.fontText, text_color="blue")
+            if len(current_news.get_titles(ticker)) > 0:
+                latestNews.bind("<Button-1>", lambda e: webbrowser.open_new(str(current_news.get_urls(ticker)[0])))
             latestNews.place(relx=0.5, rely=0.5, anchor="center")
             viewMoreBtn = ctk.CTkButton(master=companyFrame, text="view more", text_color="black", corner_radius=5, fg_color="#E9EAEC", width =10)
             viewMoreBtn.place(relx=0.5, rely=0.7, anchor="center")
