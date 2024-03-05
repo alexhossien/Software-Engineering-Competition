@@ -63,7 +63,7 @@ class mainScreenController: #defining all view events
         asyncio.run(self.frame.placeWidgets(self.compFollowedTkrs))
         self.recCompanies = self.model.companyData.getRecCompanies(self.compFollowedTkrs)
         print(self.recCompanies), "rec companies"
-        self.frame.placeRecWidgets(self.recCompanies)
+        asyncio.run(self.frame.placeRecWidgets(self.recCompanies))
         self.bindCompanyEvents()
     
     def search(self, keyword):
