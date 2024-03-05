@@ -43,6 +43,9 @@ class unitTests(unittest.TestCase):
             'companies': self.company_data.companies,
             'sectors': self.company_data.getSectors()
         }
+
+    '''Testing Methods, anything methods beginning with "test" will be auto run by the tester'''
+    
     def test_stock_vals(self): #Since we cant test the values against any flat numbers(since they constantly change), we can check certain facts to make sure that all the values are of the correct format
         self.assertTrue(self.vars.get('high_price')>=self.vars.get('low_price')) #low price can never be higher than high price
         self.assertCount += 1
@@ -69,7 +72,7 @@ class unitTests(unittest.TestCase):
         self.assertTrue(len(companies) == 1) #Now after following a company it should be a singleton list
         self.userFollowing.unfollowCompany(ticker_symbol)
         self.assertTrue(not(companies)) #After removing a company the list should be empty
-    def test_company_data(self):
+    def test_company_data(self): #Tests for all company data related methods (retrieving, recommending and searching)
         searchItem = 'TSLA'
         self.assertFalse(not(self.companyVars.get('companies'))) 
         self.assertFalse(not(self.companyVars.get('sectors')))

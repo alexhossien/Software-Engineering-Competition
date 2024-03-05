@@ -35,7 +35,7 @@
         "salt": "6ff64b6dc9fdbc684d0dc45ff58fbbe0"
     },
     {
-        "email": "testemail17@mail.com",
+        "email": "testemailFORUNITTESTS@mail.com",
         "firstname": "test",
         "lastname": "test",
         "password": "d3f6167df1a4b2304aae806a46b9465bdac8e94883cecdec99fe7e972f3252c1",
@@ -47,5 +47,12 @@
         "lastname": "test",
         "password": "db9cba998c1976b3228e673123b569e5f272d22811386c7d29f08bf59e23276a",
         "salt": "86a8603e1099906e3f5b25b32b83c7d7"
+    },
+    {
+        "email": "tester@test.com",
+        "firstname": "ads",
+        "lastname": "das",
+        "password": "2afdce2cfd1e8105adda224feabfb006e8a5f3e4d837dba3c7dc4791c1b3a005",
+        "salt": "cf504b11fa44aed739d6b997c6371055"
     }
 ]

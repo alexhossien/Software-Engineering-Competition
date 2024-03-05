@@ -17,22 +17,11 @@
         ]
     },
     {
-        "email": "testemail@test.com",
+        "email": "tester@test.com",
         "companiesFollowing": [
-            "UBER",
-            "NKE",
-            "ABNB",
-            "MCD"
-        ]
-    },
-    {
-        "email": "testemailFORUNITTESTS@mail.com",
-        "companiesFollowing": []
-    },
-    {
-        "email": "tester@mail.com",
-        "companiesFollowing": [
-            "UBER"
+            "IBM",
+            "HPQ",
+            "MSFT"
         ]
     }
 ]
