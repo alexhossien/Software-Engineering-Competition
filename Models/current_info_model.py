@@ -2,11 +2,7 @@
 import time
 import asyncio
 import aiohttp
-<<<<<<< Updated upstream
-from Models.viewedModel import viewedModel
-=======
 from viewedModel import viewedModel
->>>>>>> Stashed changes
 
 class CurrentInfo(viewedModel):
     """Class for obtaining current stock information."""
