@@ -2,11 +2,7 @@
 import time
 import asyncio
 import aiohttp
-<<<<<<< Updated upstream
 from Models.viewedModel import viewedModel
-=======
-from viewedModel import viewedModel
->>>>>>> Stashed changes
 
 class CurrentInfo(viewedModel):
     """Class for obtaining current stock information."""
@@ -26,9 +22,8 @@ class CurrentInfo(viewedModel):
             async with session.get('https://www.alphavantage.co/'
                                     + 'query?function=GLOBAL_QUOTE'
                                     + f'&symbol={symbol}&apikey={self.__api_key}') as response:
-                Resjs = await response.json()
                 if response.status == 200:
-                    self.__cache[symbol] = {'data':Resjs.get('Global Quote',{}),
+                    self.__cache[symbol] = {'data':await response.json().get('Global Quote',{}),
                                         'timestamp':time.time()} # data + timestamp added to cache 
                     return
                 if response.status == 429:
@@ -72,4 +67,4 @@ class CurrentInfo(viewedModel):
 
     def get_change_percent(self, symbol: str) -> float:
         """Get the current percentage change from previous close for the specified ticker symbol."""
-        return float(self.__cache.get(symbol, {}).get('data', {}).get('10. change percent', 0.0).rstrip('%'))
+        return float(self.__cache.get(symbol, {}).get('data', {}).get('10. change percent', 0.0))
