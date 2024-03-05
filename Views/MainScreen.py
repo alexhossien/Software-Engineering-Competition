@@ -1,7 +1,11 @@
 import tkinter
 from tkinter import Frame, Label, Entry, Checkbutton, Button, BooleanVar
+import aiohttp
 import customtkinter as ctk
 from Models.loginAuth import loginAuth
+from Models.current_info_model import CurrentInfo
+from Models.current_news_model import CurrentNews
+from Models.companyData import CompanyData
 #NOT YET STARTED JUST A COPY OF LOGIN FOR TESTING PURPOSES!!!
 
 
@@ -30,27 +34,32 @@ class mainScreenFrame(ctk.CTkFrame):
         
         self.recommendedFrame = ctk.CTkScrollableFrame(master=self, corner_radius=0, fg_color="#747474", width=70, height=200, orientation="horizontal")
        
-    def placeWidgets(self,companies_followed,):
+    async def placeWidgets(self,tickers_followed,):
         """Places the followed company widgets on the main screen."""
         if hasattr(self, 'followingFrame'):
             self.followingFrame.grid_forget()
-        if companies_followed:
+        if tickers_followed:
             self.followingFrame.grid(row=3, column=0, padx=10, pady=10, sticky='nsew', columnspan=4, rowspan=1)
             self.followingLabel = ctk.CTkLabel(master = self.followingFrame, text = "Companies Followed", 
                                                font=self.fontTitle)
             self.followingLabel.grid(row=0, column=0, columnspan=4, padx=10, pady=10, sticky='w')
             column = 0
-            for company in companies_followed:
+            company_data = CompanyData()
+            current_info = CurrentInfo()
+            current_news = CurrentNews()
+            for ticker in tickers_followed:
+                async with aiohttp.ClientSession() as session:
+                    await current_info.update(session, ticker)
+                    await current_news.update(session, ticker)
                 companyFrame = ctk.CTkFrame(master=self.followingFrame, corner_radius=10, fg_color="#B1B1B1")
                 companyFrame.grid(row=1, column=column, padx=10, pady=5, columnspan=1)
                 companyFrame.grid_propagate(False)  # Prevent the frame from resizing to fit its contents
                 companyFrame.configure(width=230, height=130)  # Set a fixed size for each company frame
-
-                companyLab = ctk.CTkLabel(master=companyFrame, text=company, font=self.fontLbl, text_color="black")
+                companyLab = ctk.CTkLabel(master=companyFrame, text=company_data.convTickersToName([ticker])[0], font=self.fontLbl, text_color="black")
                 companyLab.place(relx=0.05, rely=0.1, anchor="w")
-                curentPrice = ctk.CTkLabel(master=companyFrame, text="Stock Price: price", font=self.fontText, text_color="black")
+                curentPrice = ctk.CTkLabel(master=companyFrame, text="Stock Price: " + current_info.get_price(ticker), font=self.fontText, text_color="black")
                 curentPrice.place(relx=0.5, rely=0.3, anchor="center")
-                latestNews = ctk.CTkLabel(master=companyFrame, text="Latest News: url link", font=self.fontText, text_color="black")
+                latestNews = ctk.CTkLabel(master=companyFrame, text="Latest News: " + current_news.get_urls(ticker)[0], font=self.fontText, text_color="black")
                 latestNews.place(relx=0.5, rely=0.5, anchor="center")
                 viewMoreBtn = ctk.CTkButton(master=companyFrame, text="view more", text_color="black", corner_radius=5, fg_color="#E9EAEC", width =10)
                 viewMoreBtn.place(relx=0.5, rely=0.7, anchor="center")
@@ -58,11 +67,11 @@ class mainScreenFrame(ctk.CTkFrame):
                                             fg_color="#E9EAEC", width =8, height=8)
                 unfollowBtn.place(relx=0.95, rely=0.1, anchor="e")
                 column += 1
-                self.companyWidgets[company] = {
+                self.companyWidgets[ticker] = {
                     "label": companyLab,
                     "Btn": unfollowBtn
                 }
-    def placeRecWidgets(self,companies_followed):
+    async def placeRecWidgets(self,tickers_followed):
         """Places the recommended company widgets on the main screen."""
         if hasattr(self, 'recommendedFrame'):
             self.recommendedFrame.grid_forget()
@@ -71,16 +80,22 @@ class mainScreenFrame(ctk.CTkFrame):
         self.recLabel = ctk.CTkLabel(master = self.recommendedFrame, text = "Recommended Companies", font=self.fontTitle)
         self.recLabel.grid(row=0, column=0, columnspan=4, padx=10, pady=10, sticky='w')
         column = 1
-        for company in companies_followed:
+        company_data = CompanyData()
+        current_info = CurrentInfo()
+        current_news = CurrentNews()
+        for ticker in tickers_followed:
+            async with aiohttp.ClientSession() as session:
+                await current_info.update(session, ticker)
+                await current_news.update(session, ticker)
             companyFrame = ctk.CTkFrame(master=self.recommendedFrame, corner_radius=10, fg_color="#B1B1B1")
             companyFrame.grid(row=1, column=column, padx=10, pady=5, columnspan=1)
             companyFrame.grid_propagate(False)  # Prevent the frame from resizing to fit its contents
             companyFrame.configure(width=230, height=130)
-            companyLab = ctk.CTkLabel(master=companyFrame, text=company, font=self.fontLbl, text_color="black")
+            companyLab = ctk.CTkLabel(master=companyFrame, text=company_data.convTickersToName([ticker])[0], font=self.fontLbl, text_color="black")
             companyLab.place(relx=0.05, rely=0.1, anchor="w")
-            curentPrice = ctk.CTkLabel(master=companyFrame, text="Stock Price: price", font=self.fontText, text_color="black")
+            curentPrice = ctk.CTkLabel(master=companyFrame, text="Price: " + current_info.get_price(ticker), font=self.fontText, text_color="black")
             curentPrice.place(relx=0.5, rely=0.3, anchor="center")
-            latestNews = ctk.CTkLabel(master=companyFrame, text="Latest News: url link", font=self.fontText, text_color="black")
+            latestNews = ctk.CTkLabel(master=companyFrame, text="Latest News: " + current_news.get_urls(ticker)[0], font=self.fontText, text_color="black")
             latestNews.place(relx=0.5, rely=0.5, anchor="center")
             viewMoreBtn = ctk.CTkButton(master=companyFrame, text="view more", text_color="black", corner_radius=5, fg_color="#E9EAEC", width =10)
             viewMoreBtn.place(relx=0.5, rely=0.7, anchor="center")
@@ -88,7 +103,7 @@ class mainScreenFrame(ctk.CTkFrame):
                                         fg_color="#E9EAEC", width =8, height=8)
             unfollowBtn.place(relx=0.95, rely=0.1, anchor="e")
             column += 1
-            self.companyWidgets[company] = {
+            self.companyWidgets[ticker] = {
                 "label": companyLab,
                 "Btn": unfollowBtn
             }
