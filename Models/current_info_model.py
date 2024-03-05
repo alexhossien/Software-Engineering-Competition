@@ -2,7 +2,7 @@
 import time
 import asyncio
 import aiohttp
-from viewedModel import viewedModel
+from Models.viewedModel import viewedModel
 
 class CurrentInfo(viewedModel):
     """Class for obtaining current stock information."""
