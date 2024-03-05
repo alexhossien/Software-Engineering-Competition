@@ -4,9 +4,14 @@ import aiohttp
 import webbrowser
 import customtkinter as ctk
 from Models.loginAuth import loginAuth
+<<<<<<< Updated upstream
 from Models.current_info_model import CurrentInfo
 from Models.current_news_model import CurrentNews
 from Models.companyData import CompanyData
+=======
+from PIL import Image, ImageTk
+>>>>>>> Stashed changes
+#NOT YET STARTED JUST A COPY OF LOGIN FOR TESTING PURPOSES!!!
 
 
 class mainScreenFrame(ctk.CTkFrame):
@@ -44,6 +49,7 @@ class mainScreenFrame(ctk.CTkFrame):
                                                font=self.fontTitle)
             self.followingLabel.grid(row=0, column=0, columnspan=4, padx=10, pady=10, sticky='w')
             column = 0
+<<<<<<< Updated upstream
             company_data = CompanyData()
             current_info = CurrentInfo()
             current_news = CurrentNews()
@@ -55,7 +61,15 @@ class mainScreenFrame(ctk.CTkFrame):
                 companyFrame.grid(row=1, column=column, padx=10, pady=5, columnspan=1)
                 companyFrame.grid_propagate(False)  # Prevent the frame from resizing to fit its contents
                 companyFrame.configure(width=230, height=130)  # Set a fixed size for each company frame
-                companyLab = ctk.CTkLabel(master=companyFrame, text=(company_data.convTickersToName([ticker]))[0], font=self.fontLbl, text_color="black")
+                companyLab = ctk.CTkLabel(master=companyFrame, text=company_data.convTickersToName([ticker])[0], font=self.fontLbl, text_color="black")
+=======
+            for company in companies_followed:
+                companyFrame = ctk.CTkFrame(master=self.followingFrame, corner_radius=10, fg_color="#c9cad4")
+                companyFrame.grid(row=1, column=column, padx=10, pady=5, columnspan=1)
+                companyFrame.grid_propagate(False)  # Prevent the frame from resizing to fit its contents
+                companyFrame.configure(width=230, height=130)  # Set a fixed size for each company frame
+                companyLab = ctk.CTkLabel(master=companyFrame, text=company, font=self.fontLbl, text_color="black")
+>>>>>>> Stashed changes
                 companyLab.place(relx=0.05, rely=0.1, anchor="w")
                 curentPrice = ctk.CTkLabel(master=companyFrame, text="Stock Price: " + str(current_info.get_price(ticker)), font=self.fontText, text_color="black")
                 curentPrice.place(relx=0.5, rely=0.3, anchor="center")
@@ -83,6 +97,7 @@ class mainScreenFrame(ctk.CTkFrame):
         self.recLabel = ctk.CTkLabel(master = self.recommendedFrame, text = "Recommended Companies", font=self.fontTitle)
         self.recLabel.grid(row=0, column=0, columnspan=4, padx=10, pady=10, sticky='w')
         column = 1
+<<<<<<< Updated upstream
         company_data = CompanyData()
         current_info = CurrentInfo()
         current_news = CurrentNews()
@@ -94,7 +109,15 @@ class mainScreenFrame(ctk.CTkFrame):
             companyFrame.grid(row=1, column=column, padx=10, pady=5, columnspan=1)
             companyFrame.grid_propagate(False)  # Prevent the frame from resizing to fit its contents
             companyFrame.configure(width=230, height=130)
-            companyLab = ctk.CTkLabel(master=companyFrame, text=(company_data.convTickersToName([ticker]))[0], font=self.fontLbl, text_color="black")
+            companyLab = ctk.CTkLabel(master=companyFrame, text=company_data.convTickersToName([ticker])[0], font=self.fontLbl, text_color="black")
+=======
+        for company in companies_followed:
+            companyFrame = ctk.CTkFrame(master=self.recommendedFrame, corner_radius=10, fg_color="#c9cad4")
+            companyFrame.grid(row=1, column=column, padx=10, pady=5, columnspan=1)
+            companyFrame.grid_propagate(False)  # Prevent the frame from resizing to fit its contents
+            companyFrame.configure(width=230, height=130)
+            companyLab = ctk.CTkLabel(master=companyFrame, text=company, font=self.fontLbl)
+>>>>>>> Stashed changes
             companyLab.place(relx=0.05, rely=0.1, anchor="w")
             curentPrice = ctk.CTkLabel(master=companyFrame, text="Price: " + str(current_info.get_price(ticker)), font=self.fontText, text_color="black")
             curentPrice.place(relx=0.5, rely=0.3, anchor="center")
