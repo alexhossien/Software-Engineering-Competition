@@ -20,4 +20,4 @@ class Model: #Init all models here
         self.stock_graph_model = StockGraph()
         self.current_news_model = CurrentNews()
         #self.predicted_graph = PredictedGraph()
-        self.stock_data = StockData()
+        self.stock_data = StockData('I1ZPGZT3TBFALW8H')

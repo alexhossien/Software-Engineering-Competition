@@ -54,5 +54,12 @@
         "lastname": "dsa",
         "password": "e852c44242523600dd9d361d4b11c0fb4988f750e308f41c9a91681cc57c3120",
         "salt": "6d2d27a817bfa22e496c0120cf82c596"
+    },
+    {
+        "email": "tester1@test.com",
+        "firstname": "sda",
+        "lastname": "sda",
+        "password": "f73a986b31b28043e17e8df855a2b8b7296e43b5093d17bdb41080c46ea46bb2",
+        "salt": "760ee98a94374f0b60723e13c15fd9b6"
     }
 ]
