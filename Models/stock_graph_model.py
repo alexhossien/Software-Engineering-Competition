@@ -8,14 +8,13 @@ import matplotlib.dates as mpl_dates
 
 from Models.viewedModel import viewedModel
 
-
 class StockGraph(viewedModel):
     """Class for creating graphs for stock prices."""
     __api_key = 'I1ZPGZT3TBFALW8H'
     __cache = {}
     __cache_expiry = 60 * 60 * 24 # chose 1 day for graphs since the daily values are used
 
-    async def update(self, session: aiohttp.ClientSession,  symbol: str):
+    async def update(self, session: aiohttp.ClientSession,  symbol: str, predicted_price: dict):
         """Updates the graph for a given ticker symbol"""
         try:
             # if cache not expired, retrieve from cache
@@ -58,6 +57,30 @@ class StockGraph(viewedModel):
                             ax.plot([dates[i], dates[i]],
                                     [open_prices[i], close_prices[i]],
                                     color='red', linewidth=5)
+                    
+                    predicted_open = predicted_price['predicted_open']
+                    predicted_close = predicted_price['predicted_close']
+
+                    # Plot predicted prices
+                    last_date = mpl_dates.datestr2num(sorted(data.keys())[-1])  # Last available date
+                    next_day_date = last_date + 1  # Add one day to get the next day's date
+                    ax.plot([next_day_date, next_day_date],
+                            [predicted_open, predicted_close],  # Predicted open and close prices
+                            color='blue', linewidth=0.5)
+                    if predicted_close >= close_prices[-1]:
+                        prediction_color = 'green'
+                    else:
+                        prediction_color = 'red'
+
+                    ax.plot([next_day_date, next_day_date],
+                            [predicted_open, predicted_close],
+                            color=prediction_color, linewidth=5)
+
+                    # Add vertical label for the prediction
+                    label_x = next_day_date + 0.15  # Shift label slightly to the right of the predicted prices
+                    label_y = (predicted_open + predicted_close) / 2  # Y-coordinate for the label (average of open and close)
+                    ax.text(label_x, label_y, 'Prediction', color='black', fontsize=8, rotation=270, ha='left', va='center')
+
                     # Hide the x-axis
                     ax.xaxis.set_visible(False)
                     self.__cache[symbol] = {'figure': fig, 'timestamp': time.time()}

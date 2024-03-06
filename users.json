@@ -49,10 +49,17 @@
         "salt": "86a8603e1099906e3f5b25b32b83c7d7"
     },
     {
-        "email": "tester@test.com",
-        "firstname": "ads",
-        "lastname": "das",
-        "password": "2afdce2cfd1e8105adda224feabfb006e8a5f3e4d837dba3c7dc4791c1b3a005",
-        "salt": "cf504b11fa44aed739d6b997c6371055"
+        "email": "test@test.com",
+        "firstname": "sda",
+        "lastname": "dsa",
+        "password": "e852c44242523600dd9d361d4b11c0fb4988f750e308f41c9a91681cc57c3120",
+        "salt": "6d2d27a817bfa22e496c0120cf82c596"
+    },
+    {
+        "email": "tester1@test.com",
+        "firstname": "sda",
+        "lastname": "sda",
+        "password": "f73a986b31b28043e17e8df855a2b8b7296e43b5093d17bdb41080c46ea46bb2",
+        "salt": "760ee98a94374f0b60723e13c15fd9b6"
     }
 ]

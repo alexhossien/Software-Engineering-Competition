@@ -76,7 +76,7 @@ class CompanyData:
             data = json.load(file)['companies']
             for company in data:
                 if company['sector'] == sector and (not exclude or company['ticker'] not in exclude) :
-                    recCompanies.append(company['name'])
+                    recCompanies.append(company['ticker'])
         random.shuffle(recCompanies)
         return recCompanies[:8]
     

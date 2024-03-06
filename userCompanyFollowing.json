@@ -9,11 +9,9 @@
         "email": "veg",
         "companiesFollowing": [
             "FB",
-            "DIS",
             "GOOGL",
-            "WBD",
-            "TTD",
-            "AAPL"
+            "DIS",
+            "TTD"
         ]
     },
     {
@@ -22,6 +20,21 @@
             "IBM",
             "HPQ",
             "MSFT"
+        ]
+    },
+    {
+        "email": "test@test.com",
+        "companiesFollowing": [
+            "C",
+            "BAC",
+            "WFC",
+            "GS"
+        ]
+    },
+    {
+        "email": "tester1@test.com",
+        "companiesFollowing": [
+            "EBAY"
         ]
     }
 ]
