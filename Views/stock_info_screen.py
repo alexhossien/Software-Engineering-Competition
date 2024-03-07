@@ -30,7 +30,7 @@ class StockFrame(ctk.CTkFrame):
         print('Symbol = ' + str(self.symbol))
         print('price = ' + str(stock_info['price']))
         self.header_label = ctk.CTkLabel(master = self, 
-                                         text='f{self.symbol}',
+                                         text=f'{self.symbol})',
                                          font=("Arial", 23))
         self.header_label.grid(row=0, column=0, sticky='w', padx=5, pady=5)
 
@@ -73,7 +73,7 @@ class StockFrame(ctk.CTkFrame):
             self.info_label = ctk.CTkLabel(self, text=info_text, font=("Arial", 13))
             self.info_label.grid(row=row, column=col, sticky='w', padx=5, pady=5)
 
-        '''for i in range(10):
+        for i in range(len(news_info.get('titles'))):
             row = 7 + 4*i
             col = 0
 
@@ -91,4 +91,4 @@ class StockFrame(ctk.CTkFrame):
                                              + news_info.get('times_published')[i][9:11] + ':'
                                              + news_info.get('times_published')[i][11:13],
                                              font=("Arial",11))
-'''
+            self.header_label.grid(row = row, column = col, sticky = 'w', padx = 5, pady=5)
