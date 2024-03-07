@@ -10,7 +10,6 @@ class loginFrame(ctk.CTkFrame):
         #initializing the grid
         self.displayLogin()
 
-    
     def displayLogin(self):
         fontTitle = ("yu gothic ui Regular", 25, "bold")
         fontLbl = ("yu gothic ui Regular", 15)

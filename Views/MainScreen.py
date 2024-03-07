@@ -7,8 +7,6 @@ from Models.loginAuth import loginAuth
 from Models.current_info_model import CurrentInfo
 from Models.current_news_model import CurrentNews
 from Models.companyData import CompanyData
-#NOT YET STARTED JUST A COPY OF LOGIN FOR TESTING PURPOSES!!!
-
 
 class mainScreenFrame(ctk.CTkFrame):
     def __init__(self, *args, **kwargs): #Initialize the frame
@@ -70,8 +68,9 @@ class mainScreenFrame(ctk.CTkFrame):
                 unfollowBtn.place(relx=0.95, rely=0.1, anchor="e")
                 column += 1
                 self.companyWidgets[ticker] = {
-                    "label": companyLab,
-                    "Btn": unfollowBtn
+                    "ticker": companyLab,
+                    "Btn": unfollowBtn, 
+                    "viewMoreBtn": viewMoreBtn
                 }
     async def placeRecWidgets(self,tickers_followed):
         """Places the recommended company widgets on the main screen."""
@@ -110,7 +109,8 @@ class mainScreenFrame(ctk.CTkFrame):
             column += 1
             self.companyWidgets[ticker] = {
                 "label": companyLab,
-                "Btn": followBtn
+                "Btn": followBtn, 
+                "viewMoreBtn": viewMoreBtn
             }
     def dispSearchResults(self, results):
         """Displays the search results on the main screen."""

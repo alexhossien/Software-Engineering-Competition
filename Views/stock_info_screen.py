@@ -5,16 +5,19 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
 class StockFrame(ctk.CTkFrame):
     """Class for stock info page frame"""
-    def __init__(self, master=None, controller=None, *args, **kwargs):
+    def __init__(self, *args, **kwargs):
         """Initialise the class"""
-        super().__init__(master, *args, **kwargs)
-        self.master = master
-        self.controller = controller
+        super().__init__(*args, **kwargs)
+        self.configure()
+        self.grid_columnconfigure(0, weight=0)
+        self.grid_columnconfigure(1, weight=1)
+        self.grid_columnconfigure(2, weight=2)
 
         # Create widgets
-        self.create_widgets()
+        # self.create_widgets()
+    
 
-    def create_widgets(self):
+    def disp_widgets(self, stock_info, news_info):
         """Create widgets and layout for the frame"""
         # Header
         self.header_label = ctk.CTkLabel(self, 
@@ -23,9 +26,9 @@ class StockFrame(ctk.CTkFrame):
         self.header_label.grid(row=0, column=0, sticky='w', padx=5, pady=5)
 
         # Get stock info from the controller
-        fig = self.controller.update_stock_data()
-        stock_info = self.controller.get_stock_info()
-        news_info = self.controller.get_news_info()
+        # fig = self.controller.update_stock_data()
+        # stock_info = self.controller.get_stock_info()
+        # news_info = self.controller.get_news_info()
 
         # Price and Change
         self.price_label = ctk.CTkLabel(self,
@@ -42,8 +45,8 @@ class StockFrame(ctk.CTkFrame):
         self.change_label.grid(row=2, column=0, sticky='w', padx=5, pady=5)
 
         # Graph
-        self.graph_canvas = FigureCanvasTkAgg(fig, master=self)
-        self.graph_canvas.get_tk_widget().grid(row=3, column=0, columnspan=3)
+        # self.graph_canvas = FigureCanvasTkAgg(fig, master=self)
+        # self.graph_canvas.get_tk_widget().grid(row=3, column=0, columnspan=3)
 
         # Other Info
         other_info = [
