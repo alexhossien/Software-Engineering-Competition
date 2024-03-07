@@ -1,4 +1,6 @@
 """Main controller"""
+import asyncio
+import threading
 from Views import Login as login
 from Views import MainScreen as mainScreen
 from Views import Register as register
@@ -15,6 +17,7 @@ class Controller:   #This is the lead controller, it initialises the others
     def __init__(self, view, model):
         self.view = view
         self.model = model
+        self.async_loop = None
         self.loginController=loginController(view, model)
         self.regController=regController(view, model)
         self.mainScreenController=mainScreenController(view, model)
@@ -30,6 +33,7 @@ class Controller:   #This is the lead controller, it initialises the others
         self.model.loginAuth.add_event_listener( #Add an event listener for the login system
             "loginAuth", self.auth_state    
         )
+        self.start_loop()
 
     def auth_state(self, data): #Checks if logged in or not
         if data.loggedIn:
@@ -37,6 +41,15 @@ class Controller:   #This is the lead controller, it initialises the others
             self.view.switchFrame("mainScreen")
         else:
             self.view.switchFrame("Login")
+    
+    def start_loop(self):
+        def loop_thread():
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            self.async_loop = loop
+            loop.run_forever()
+        self.thread = threading.Thread(target=loop_thread, daemon=True)
+        self.thread.start()
             
     def start(self):
         if self.model.loginAuth.loggedIn:

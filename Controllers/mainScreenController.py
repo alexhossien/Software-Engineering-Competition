@@ -2,6 +2,7 @@
 from tkinter import messagebox
 import customtkinter as ctk
 import asyncio
+from asyncio import run_coroutine_threadsafe
 
 class mainScreenController: #defining all view events
     def __init__(self, view, model):
@@ -23,7 +24,9 @@ class mainScreenController: #defining all view events
         followWidgets = self.frame.followWidgets
         recWidgets = self.frame.RecWidgets
         for company, widget in followWidgets.items():
+            print("company", company)
             widget["Btn"].configure(command=lambda company=company: self.followOrUnfollow(company))
+            widget["viewMoreBtn"].configure(command=lambda  company=company: self.viewMoreClicked(company))
         for company, widget in recWidgets.items():
             widget["Btn"].configure(command=lambda company=company: self.followOrUnfollow(company))
             widget["viewMoreBtn"].configure(command=lambda  company=company: self.viewMoreClicked(company))
@@ -36,11 +39,6 @@ class mainScreenController: #defining all view events
     def viewMoreClicked(self, ticker):
         self.view.switchFrame("stockInfo")
         stockController = self.view.getStockInfoController()
-        asyncio.create_task(self.asycn_viewMoreClicked(stockController, ticker))
-        # await stockController.set_symbol(ticker)
-        # await stockController.disp_stock_info()
-    
-    async def asycn_viewMoreClicked(self, stockController, ticker):
         await stockController.set_symbol(ticker)
         await stockController.disp_stock_info()
    

@@ -74,7 +74,8 @@ class mainScreenFrame(ctk.CTkFrame):
                 column += 1
                 self.followWidgets[ticker] = {
                     "label": companyLab,
-                    "Btn": unfollowBtn
+                    "Btn": unfollowBtn,
+                    "viewMoreBtn": viewMoreBtn
                 }
     async def placeRecWidgets(self,tickers_followed):
         """Places the recommended company widgets on the main screen."""
