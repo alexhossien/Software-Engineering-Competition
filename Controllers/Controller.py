@@ -17,7 +17,7 @@ class Controller:   #This is the lead controller, it initialises the others
 
     def auth_state(self, data): #Checks if logged in or not
         if data.loggedIn:
-            asyncio.run(self.mainScreenController.updateCompanies())
+            self.mainScreenController.updateCompanies()
             self.view.switchFrame("mainScreen")
         else:
             self.view.switchFrame("Login")
@@ -25,7 +25,7 @@ class Controller:   #This is the lead controller, it initialises the others
     def start(self):
         if self.model.loginAuth.loggedIn:
             self.view.switchFrame("mainScreen")
-            asyncio.run(self.mainScreenController.updateCompanies())
+            self.mainScreenController.updateCompanies()
         else:
             self.view.switchFrame("Login")
         self.view.startMainLoop()

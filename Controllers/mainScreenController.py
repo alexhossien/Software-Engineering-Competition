@@ -18,7 +18,7 @@ class mainScreenController: #defining all view events
         self.bindEvents()
         # self.bindCompanyEvents()
     
-    async def bindCompanyEvents(self):
+    def bindCompanyEvents(self):
         """Binds the followOrUnfollow function to the buttons of the companies followed and recommended companies."""
         followWidgets = self.frame.followWidgets
         recWidgets = self.frame.RecWidgets
@@ -51,9 +51,9 @@ class mainScreenController: #defining all view events
             #ticker = self.compTickers[compName]
             self.model.userFollowing.followCompany(ticker)
             messagebox.showinfo("Success", f"You are now following {ticker}")
-        asyncio.run(self.updateCompanies())
+        self.updateCompanies()
 
-    async def updateCompanies(self):
+    def updateCompanies(self):
         """Updates the companies followed and recommended companies on the main screen."""
         for widget in self.frame.followWidgets.values():
             widget['label'].grid_forget()
@@ -63,11 +63,11 @@ class mainScreenController: #defining all view events
             widget['Btn'].grid_forget()
         self.ticks = self.model.userFollowing.getUserFollowing(self.model.loginAuth.currentUser)
         print(self.ticks)
-        await self.frame.placeWidgets(self.ticks)
+        asyncio.run(self.frame.placeWidgets(self.ticks))
         self.recCompanies = self.model.companyData.getRecCompanies(self.ticks)
-        await self.frame.placeRecWidgets(self.recCompanies)
+        asyncio.run(self.frame.placeRecWidgets(self.recCompanies))
 
-        await self.bindCompanyEvents()
+        self.bindCompanyEvents()
 
         
     

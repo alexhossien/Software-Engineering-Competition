@@ -39,7 +39,9 @@
     {
         "email": "t@t.com",
         "companiesFollowing": [
-            "MCD"
+            "AMZN",
+            "TSLA",
+            "EBAY"
         ]
     },
     {
@@ -72,6 +74,13 @@
             "AMZN",
             "TSLA",
             "MCD"
+        ]
+    },
+    {
+        "email": "c@c.com",
+        "companiesFollowing": [
+            "WBD",
+            "TTD"
         ]
     }
 ]
