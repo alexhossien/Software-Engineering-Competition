@@ -103,5 +103,12 @@
         "lastname": "saa",
         "password": "1b8583ab453fb0c00540026320980e6b627dd9893cd07a104705fad05cde8e58",
         "salt": "b0d7cf5eb930c983dde8c872013c763c"
+    },
+    {
+        "email": "jooto13@gmail.com",
+        "firstname": "J",
+        "lastname": "O",
+        "password": "c95fd46a5b6e4298e1a563a604a5d461d6832e86296e1f4e20b949d8595a739e",
+        "salt": "f4fd58de284996162fdc1857420b5c7f"
     }
 ]
