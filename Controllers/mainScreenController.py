@@ -2,7 +2,7 @@
 from tkinter import messagebox
 import customtkinter as ctk
 import asyncio
-
+from Controllers.stock_info_controller import StockController as controller
 class mainScreenController: #defining all view events
     def __init__(self, view, model):
         self.view = view
@@ -35,10 +35,11 @@ class mainScreenController: #defining all view events
 
     async def viewMoreClicked(self, ticker):
         print(ticker)
-        stockController = self.view.getStockInfoController()
+        #stockController = self.controller.getStockInfoController()
+        stockController = controller(self.view, self.model)
         stockController.set_symbol(ticker)
         await stockController.disp_stock_info()
-        self.view.switchFrame("stockInfo")
+        #self.view.switchFrame("stockInfo")
     
    
     def logout(self):

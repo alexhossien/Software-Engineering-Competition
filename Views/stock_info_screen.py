@@ -8,19 +8,27 @@ class StockFrame(ctk.CTkFrame):
     def __init__(self, *args, **kwargs):
         """Initialise the class"""
         super().__init__(*args, **kwargs)
-        self.configure()
+        #self.configure()
         self.grid_columnconfigure(0, weight=0)
         self.grid_columnconfigure(1, weight=1)
         self.grid_columnconfigure(2, weight=2)
         self.symbol = None
         # Create widgets
         # self.create_widgets()
-    
-
+        
+    def placew(self): #Testing
+        print('here')
+        self.mainFrame = ctk.CTkFrame(master = self)
+        self.mainFrame.grid(row=0, column=0, padx = 20, pady = 20, sticky = 'nsew')
+        self.header_label = ctk.CTkLabel(master = self.mainFrame, 
+                                         text='text',
+                                         font=("Arial", 23))
+        self.header_label.grid(row=0, column=0, sticky='w', padx=5, pady=5)
     def disp_widgets(self, stock_info, news_info):
         """Create widgets and layout for the frame"""
         # Header
-        print(self.symbol)
+        print('Symbol = ' + str(self.symbol))
+        print('price = ' + str(stock_info['price']))
         self.header_label = ctk.CTkLabel(master = self, 
                                          text='f{self.symbol}',
                                          font=("Arial", 23))
