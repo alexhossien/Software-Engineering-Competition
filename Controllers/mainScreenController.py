@@ -26,13 +26,28 @@ class mainScreenController: #defining all view events
             widget["Btn"].configure(command=lambda company=company: self.followOrUnfollow(company))
         for company, widget in recWidgets.items():
             widget["Btn"].configure(command=lambda company=company: self.followOrUnfollow(company))
+<<<<<<< Updated upstream
+=======
+            widget["viewMoreBtn"].configure(command=lambda company=company: asyncio.run(self.viewMoreClicked(company)))
+>>>>>>> Stashed changes
 
     def bindEvents(self): 
         """Binds the logout function to the logout button and the search function to the search bar."""
         self.frame.logoutBtn.configure(command=self.logout)
         self.frame.searchEntry.configure(textvariable=self.frame.searchVar)
 
+<<<<<<< Updated upstream
     
+=======
+    async def viewMoreClicked(self, ticker):
+        print(ticker)
+        stockController = self.view.getStockInfoController()
+        stockController.set_symbol(ticker)
+        await stockController.disp_stock_info()
+        self.view.switchFrame("stockInfo")
+    
+   
+>>>>>>> Stashed changes
     def logout(self):
         """Logs out the user and returns to the login screen."""
         confirm = messagebox.askokcancel("Logout", "Are you sure you want to logout?")
