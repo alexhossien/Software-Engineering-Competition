@@ -39,6 +39,7 @@ class mainScreenFrame(ctk.CTkFrame):
         """Places the followed company widgets on the main screen."""
         self.followWidgets = {}
         if hasattr(self, 'followingFrame'):
+            self.followingFrame.grid_forget()
             self.followingFrame.destroy()
         if tickers_followed:
             self.followingFrame = ctk.CTkScrollableFrame(master=self, corner_radius=5, fg_color = "#edf2fb", width=70, height=200, 

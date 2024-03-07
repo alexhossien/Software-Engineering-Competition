@@ -63,9 +63,11 @@ class mainScreenController: #defining all view events
             widget['Btn'].grid_forget()
         self.ticks = self.model.userFollowing.getUserFollowing(self.model.loginAuth.currentUser)
         print(self.ticks)
-        asyncio.run(self.frame.placeWidgets(self.ticks))
         self.recCompanies = self.model.companyData.getRecCompanies(self.ticks)
+
         asyncio.run(self.frame.placeRecWidgets(self.recCompanies))
+
+        asyncio.run(self.frame.placeWidgets(self.ticks))
 
         self.bindCompanyEvents()
 
