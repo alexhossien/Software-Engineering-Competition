@@ -9,6 +9,7 @@ from Controllers.regController import regController
 from Controllers.mainScreenController import mainScreenController
 from Controllers.stock_info_controller import StockController
 
+import asyncio
 class Controller:   #This is the lead controller, it initialises the others
     """Class for main controller"""
     def __init__(self, view, model):

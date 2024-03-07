@@ -35,7 +35,7 @@
         "salt": "6ff64b6dc9fdbc684d0dc45ff58fbbe0"
     },
     {
-        "email": "testemail17@mail.com",
+        "email": "testemailFORUNITTESTS@mail.com",
         "firstname": "test",
         "lastname": "test",
         "password": "d3f6167df1a4b2304aae806a46b9465bdac8e94883cecdec99fe7e972f3252c1",
@@ -61,6 +61,48 @@
         "lastname": "sda",
         "password": "f73a986b31b28043e17e8df855a2b8b7296e43b5093d17bdb41080c46ea46bb2",
         "salt": "760ee98a94374f0b60723e13c15fd9b6"
+    },
+    {
+        "email": "t@t.com",
+        "firstname": "sd",
+        "lastname": "ds",
+        "password": "6b54dd84a1c19af4e5653c3cc963e0fdbe86cb13965b59522d84959f5008f164",
+        "salt": "34e5e75db68a149e28bce17937d9d4ad"
+    },
+    {
+        "email": "r@r.com",
+        "firstname": "r",
+        "lastname": "r",
+        "password": "9dcdfe7b7cbc917d28f6a3ff71c77024d099cb2dd9bfc2baeea233cb98057648",
+        "salt": "47dca4c940d40e542446a95ecac4d6f5"
+    },
+    {
+        "email": "l@l.com",
+        "firstname": "s",
+        "lastname": "d",
+        "password": "893a2579dba2835cc989aca509a208b1011b6c4bf19be8f50177eb62db4b1689",
+        "salt": "adb3347e90126098357d409e71995b83"
+    },
+    {
+        "email": "y@y.com",
+        "firstname": "s",
+        "lastname": "s",
+        "password": "15dfe6ca2f9a5be9c06a74a09a65ffd1e484f9a37575208138185e1a9e13f32f",
+        "salt": "ca360398606c364e1ec4c194b45b13c0"
+    },
+    {
+        "email": "m@m.com",
+        "firstname": "as",
+        "lastname": "as",
+        "password": "ddc3ca9d8cba3354453f2c212b9ad6b7a91998115f92af2de6a9d93beb1d3545",
+        "salt": "6d67075eb1c11cc2aff0d328d161fbd4"
+    },
+    {
+        "email": "c@c.com",
+        "firstname": "sa",
+        "lastname": "saa",
+        "password": "1b8583ab453fb0c00540026320980e6b627dd9893cd07a104705fad05cde8e58",
+        "salt": "b0d7cf5eb930c983dde8c872013c763c"
     },
     {
         "email": "jooto13@gmail.com",

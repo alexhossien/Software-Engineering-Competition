@@ -102,9 +102,9 @@ class CompanyData:
             for sector in followedSectors:
                 recCompanies.extend(self.getCompaniesInSector(sector, exclude=compTickers))
         if recCompanies:
-            return recCompanies[:8]
+            return recCompanies[:3]
         else:
             for sector in unfollowedSectors:
                 recCompanies.extend(self.getCompaniesInSector(sector))
                 random.shuffle(recCompanies)
-        return recCompanies[:8]
+        return recCompanies[:3]

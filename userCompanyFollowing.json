@@ -14,12 +14,33 @@
         ]
     },
     {
-        "email": "testemail@test.com",
+        "email": "tester@test.com",
         "companiesFollowing": [
-            "UBER",
-            "NKE",
-            "ABNB",
-            "MCD"
+            "IBM",
+            "HPQ",
+            "MSFT"
+        ]
+    },
+    {
+        "email": "test@test.com",
+        "companiesFollowing": [
+            "BLK",
+            "WFC",
+            "JPM"
+        ]
+    },
+    {
+        "email": "tester1@test.com",
+        "companiesFollowing": [
+            "EBAY"
+        ]
+    },
+    {
+        "email": "t@t.com",
+        "companiesFollowing": [
+            "AMZN",
+            "TSLA",
+            "EBAY"
         ]
     },
     {
@@ -27,24 +48,37 @@
         "companiesFollowing": []
     },
     {
-        "email": "tester@mail.com",
+        "email": "r@r.com",
         "companiesFollowing": [
-            "UBER"
+            "NFLX"
         ]
     },
     {
-        "email": "test@test.com",
+        "email": "l@l.com",
         "companiesFollowing": [
-            "C",
-            "BAC",
-            "WFC",
-            "GS"
+            "C"
         ]
     },
     {
-        "email": "tester1@test.com",
+        "email": "y@y.com",
         "companiesFollowing": [
-            "EBAY"
+            "HPQ",
+            "WFC"
+        ]
+    },
+    {
+        "email": "m@m.com",
+        "companiesFollowing": [
+            "ABNB",
+            "AMZN",
+            "TSLA",
+            "MCD"
+        ]
+    },
+    {
+        "email": "c@c.com",
+        "companiesFollowing": [
+            "BAC"
         ]
     }
 ]
