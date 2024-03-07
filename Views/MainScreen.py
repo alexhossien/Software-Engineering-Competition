@@ -20,7 +20,8 @@ class mainScreenFrame(ctk.CTkFrame):
         self.fontTitle = ("Open Sans", 25, "bold")
         self.fontLbl = ("Open Sans", 20)
         self.fontText= ("Open sans", 12)
-        self.companyWidgets = {}
+        self.followWidgets = {}
+        self.RecWidgets = {}
         self.logoutBtn = ctk.CTkButton(master = self, text = "Logout", fg_color="red")
         self.logoutBtn.grid(row=0, column=0, columnspan=3, padx=10, pady=10, sticky='e')
         self.searchbTn = ctk.CTkButton(master = self, text = "Search")
@@ -36,9 +37,12 @@ class mainScreenFrame(ctk.CTkFrame):
        
     async def placeWidgets(self,tickers_followed):
         """Places the followed company widgets on the main screen."""
+        self.followWidgets = {}
         if hasattr(self, 'followingFrame'):
-            self.followingFrame.grid_forget()
+            self.followingFrame.destroy()
         if tickers_followed:
+            self.followingFrame = ctk.CTkScrollableFrame(master=self, corner_radius=5, fg_color = "#edf2fb", width=70, height=200, 
+                                                     orientation="horizontal")
             self.followingFrame.grid(row=3, column=0, padx=10, pady=10, sticky='nsew', columnspan=4, rowspan=1)
             self.followingLabel = ctk.CTkLabel(master = self.followingFrame, text = "Companies Followed", 
                                                font=self.fontTitle)
@@ -69,12 +73,13 @@ class mainScreenFrame(ctk.CTkFrame):
                 unfollowBtn = ctk.CTkButton(master=companyFrame, text="Unfollow",  corner_radius=15,fg_color="red", width =8, height=8)
                 unfollowBtn.place(relx=0.95, rely=0.1, anchor="e")
                 column += 1
-                self.companyWidgets[ticker] = {
+                self.followWidgets[ticker] = {
                     "label": companyLab,
                     "Btn": unfollowBtn
                 }
     async def placeRecWidgets(self,tickers_followed):
         """Places the recommended company widgets on the main screen."""
+        self.RecWidgets = {}
         if hasattr(self, 'recommendedFrame'):
             self.recommendedFrame.destroy()
         self.recommendedFrame = ctk.CTkScrollableFrame(master=self, corner_radius=0, fg_color="#edf2fb", width=70, height=200, orientation="horizontal")
@@ -108,7 +113,7 @@ class mainScreenFrame(ctk.CTkFrame):
                                      fg_color="transparent", border_color="#0dabf0", border_width=2)
             followBtn.place(relx=0.95, rely=0.1, anchor="e")
             column += 1
-            self.companyWidgets[ticker] = {
+            self.RecWidgets[ticker] = {
                 "label": companyLab,
                 "Btn": followBtn
             }

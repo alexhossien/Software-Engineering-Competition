@@ -25,16 +25,53 @@
     {
         "email": "test@test.com",
         "companiesFollowing": [
-            "C",
-            "BAC",
+            "BLK",
             "WFC",
-            "GS"
+            "JPM"
         ]
     },
     {
         "email": "tester1@test.com",
         "companiesFollowing": [
             "EBAY"
+        ]
+    },
+    {
+        "email": "t@t.com",
+        "companiesFollowing": [
+            "MCD"
+        ]
+    },
+    {
+        "email": "testemailFORUNITTESTS@mail.com",
+        "companiesFollowing": []
+    },
+    {
+        "email": "r@r.com",
+        "companiesFollowing": [
+            "NFLX"
+        ]
+    },
+    {
+        "email": "l@l.com",
+        "companiesFollowing": [
+            "C"
+        ]
+    },
+    {
+        "email": "y@y.com",
+        "companiesFollowing": [
+            "HPQ",
+            "WFC"
+        ]
+    },
+    {
+        "email": "m@m.com",
+        "companiesFollowing": [
+            "ABNB",
+            "AMZN",
+            "TSLA",
+            "MCD"
         ]
     }
 ]
