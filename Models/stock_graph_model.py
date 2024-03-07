@@ -23,11 +23,12 @@ class StockGraph(viewedModel):
                 + self.__cache_expiry > time.time()):
                 return
             # update the cache
-            async with (session.get('https://www.alphavantage.co/'
+            async with session.get('https://www.alphavantage.co/'
                                    + 'query?function=TIME_SERIES_DAILY&'
-                                   + f'symbol={symbol}&apikey={self.__api_key}') as response):
+                                   + f'symbol={symbol}&apikey={self.__api_key}') as response:
+                Rsjson = await response.json()
                 if response.status == 200:
-                    data = await response.json().get('Time Series (Daily)',{})
+                    data = Rsjson.get('Time Series (Daily)',{})
                     dates = [mpl_dates.datestr2num(date) for date in data.keys()]
                     open_prices = [float(data.get(date, {}).get('1. open', 0.0))
                                    for date in data.keys()]

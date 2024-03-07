@@ -12,7 +12,7 @@ class StockFrame(ctk.CTkFrame):
         self.grid_columnconfigure(0, weight=0)
         self.grid_columnconfigure(1, weight=1)
         self.grid_columnconfigure(2, weight=2)
-
+        self.symbol = None
         # Create widgets
         # self.create_widgets()
     
@@ -20,8 +20,9 @@ class StockFrame(ctk.CTkFrame):
     def disp_widgets(self, stock_info, news_info):
         """Create widgets and layout for the frame"""
         # Header
-        self.header_label = ctk.CTkLabel(self, 
-                                         text=f'{self.controller.ticker_symbol}',
+        print(self.symbol)
+        self.header_label = ctk.CTkLabel(master = self, 
+                                         text='f{self.symbol}',
                                          font=("Arial", 23))
         self.header_label.grid(row=0, column=0, sticky='w', padx=5, pady=5)
 
@@ -31,12 +32,12 @@ class StockFrame(ctk.CTkFrame):
         # news_info = self.controller.get_news_info()
 
         # Price and Change
-        self.price_label = ctk.CTkLabel(self,
+        self.price_label = ctk.CTkLabel(master = self,
                                         text=f"{stock_info['price']}",
                                         font=("Arial", 18))
         self.price_label.grid(row=1, column=0, sticky='w', padx=5, pady=5)
 
-        self.change_label = ctk.CTkLabel(self,
+        self.change_label = ctk.CTkLabel(master = self,
                                          text=f"{stock_info['change']}"
                                          +f" ({stock_info['percent_change']}%)",
                                          font=("Arial", 13),
@@ -64,7 +65,7 @@ class StockFrame(ctk.CTkFrame):
             self.info_label = ctk.CTkLabel(self, text=info_text, font=("Arial", 13))
             self.info_label.grid(row=row, column=col, sticky='w', padx=5, pady=5)
 
-        for i in range(10):
+        '''for i in range(10):
             row = 7 + 4*i
             col = 0
 
@@ -75,10 +76,11 @@ class StockFrame(ctk.CTkFrame):
                                            text=news_info.get('summaries')[i] + " "
                                            + news_info.get('urls')[i], font=("Arial", 14))
             self.footer_label = ctk.CTkLabel(self, 
-                                             text=news_info.get('source')[i] + " " 
+                                             text=news_info.get('sources')[i] + " " 
                                              + news_info.get('times_published')[i][6:8] + '/'
                                              + news_info.get('times_published')[i][4:6] + '/'
                                              + news_info.get('times_published')[i][:4] + ' '
                                              + news_info.get('times_published')[i][9:11] + ':'
                                              + news_info.get('times_published')[i][11:13],
                                              font=("Arial",11))
+'''
