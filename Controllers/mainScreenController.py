@@ -26,17 +26,17 @@ class mainScreenController: #defining all view events
         for company, widget in followWidgets.items():
             print("company", company)
             widget["Btn"].configure(command=lambda company=company: self.followOrUnfollow(company))
-            widget["viewMoreBtn"].configure(command=lambda  company=company: self.viewMoreClicked(company))
+            widget["viewMoreBtn"].configure(command=lambda  company=company: asyncio.run(self.viewMoreClicked(company)))
         for company, widget in recWidgets.items():
             widget["Btn"].configure(command=lambda company=company: self.followOrUnfollow(company))
-            widget["viewMoreBtn"].configure(command=lambda  company=company: self.viewMoreClicked(company))
+            widget["viewMoreBtn"].configure(command=lambda  company=company: asyncio.run(self.viewMoreClicked(company)))
 
     def bindEvents(self): 
         """Binds the logout function to the logout button and the search function to the search bar."""
         self.frame.logoutBtn.configure(command=self.logout)
         self.frame.searchEntry.configure(textvariable=self.frame.searchVar)
 
-    def viewMoreClicked(self, ticker):
+    async def viewMoreClicked(self, ticker):
         self.view.switchFrame("stockInfo")
         stockController = self.view.getStockInfoController()
         await stockController.set_symbol(ticker)
