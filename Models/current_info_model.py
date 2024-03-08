@@ -114,6 +114,6 @@ class CurrentInfo(viewedModel):
         """Get the current percentage change from previous close for the specified ticker symbol."""
         try:
             return float(self.__cache.get(symbol, {}).get('data', {}).get('10. change percent', 0.0).rstrip('%'))
-        except (ValueError, TypeError):
+        except (AttributeError, ValueError, TypeError):
             print(f"Error retrieving change percent for {symbol}")
             return 0.0
