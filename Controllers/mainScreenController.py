@@ -52,16 +52,6 @@ class mainScreenController: #defining all view events
         #self.view.switchFrame("stockInfo")
     
    
-
-    async def viewMoreClicked(self, ticker):
-        print(ticker)
-        #stockController = self.controller.getStockInfoController()
-        stockController = controller(self.view, self.model)
-        stockController.set_symbol(ticker)
-        await stockController.disp_stock_info()
-        #self.view.switchFrame("stockInfo")
-    
-   
     def logout(self):
         """Logs out the user and returns to the login screen."""
         confirm = messagebox.askokcancel("Logout", "Are you sure you want to logout?")

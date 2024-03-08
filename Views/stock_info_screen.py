@@ -14,6 +14,9 @@ class StockFrame(ctk.CTkFrame):
         self.grid_columnconfigure(1, weight=1)
         self.grid_columnconfigure(2, weight=2)
         self.symbol = None
+        self.fontTitle = ("Open Sans", 25, "bold")
+        self.fontLbl = ("Open Sans", 20)
+        self.fontText= ("Open sans", 12)
         # Create widgets
         # self.create_widgets()
         
@@ -37,7 +40,7 @@ class StockFrame(ctk.CTkFrame):
         print('price = ' + str(stock_info['price']))
         self.header_label = ctk.CTkLabel(master = self, 
                                          text=f'{self.symbol}',
-                                         font=("Arial", 23))
+                                         font=self.fontTitle)
         self.header_label.grid(row=0, column=0, sticky='w', padx=5, pady=5)
 
         # Get stock info from the controller
@@ -48,21 +51,21 @@ class StockFrame(ctk.CTkFrame):
         # Price and Change
         self.price_label = ctk.CTkLabel(master = self,
                                         text=f"{stock_info['price']}",
-                                        font=("Arial", 18))
+                                        font=self.fontLbl)
         self.price_label.grid(row=1, column=0, sticky='w', padx=5, pady=5)
 
         self.change_label = ctk.CTkLabel(master = self,
                                          text=f"{stock_info['change']}"
                                          +f" ({stock_info['percent_change']}%)",
-                                         font=("Arial", 13),
+                                         font=self.fontLbl,
                                      text_color="green" if stock_info['change'] > 0
                                      else "red" if stock_info['change'] < 0 else "gray")
-        self.change_label.grid(row=2, column=0, stick='w', padx=5, pady=5)
+        self.change_label.grid(row=1, column=1, stick='w', padx=5, pady=5)
 
         # Graph
         self.graph_canvas = FigureCanvasTkAgg(graph, master=self)
         graph_widget = self.graph_canvas.get_tk_widget()
-        graph_widget.grid(row=1, column=0, sticky='w', padx=5, pady=5)
+        graph_widget.grid(row=2, column=0, columnspan=3, sticky='w', padx=5, pady=5)
 
         # Other Info
         other_info = [
@@ -73,32 +76,43 @@ class StockFrame(ctk.CTkFrame):
             f"Volume {stock_info['volume']}"
         ]
 
+        self.otherInfoFrames = ctk.CTkFrame(master=self, corner_radius=5, fg_color="#edf2fb", width=850, height=60)
+        self.otherInfoFrames.grid(row=3, column=0, columnspan=3, sticky='w', padx=5, pady=5)
+
         for i, info_text in enumerate(other_info):
-            display_row = 4 + i // 3  # Calculate the row based on the index and a maximum of 3 columns
-            col = i % 3       # Calculate the column based on the index and a maximum of 3 columns
+            display_row = i // 3  # Calculate the row based on the index and a maximum of 3 columns
+            col = i % 3           # Calculate the column based on the index and a maximum of 3 columns
             print(display_row, col)
-            self.info_label = ctk.CTkLabel(self, text=info_text, font=("Arial", 13))
-            self.info_label.grid(row=display_row, column=col, sticky='w', padx=5, pady=5)
+            self.otherInfoFrame = ctk.CTkFrame(master=self.otherInfoFrames, corner_radius=10, fg_color="#B1B1B1", width=850 // 3, height=20)
+            self.otherInfoFrame.grid(row=display_row, column=col, sticky='w', padx=5, pady=5)
+            self.info_label = ctk.CTkLabel(master=self.otherInfoFrame, text=info_text, font=self.fontLbl)
+            self.info_label.grid(row=0, column=0, sticky='nsew', padx=5, pady=5)
+
+        self.newsScroll = ctk.CTkScrollableFrame(master=self, corner_radius=5, fg_color="#edf2fb", orientation='vertical', width=825, height=200) 
+        self.newsScroll.grid(row=4, column=0, columnspan=3, sticky='w', padx=5, pady=5)
 
         for i in range(len(news_info.get('titles'))):
-            display_row = 7 + 4*i
-            col = 0
+            self.newsFrame = ctk.CTkFrame(master=self.newsScroll, corner_radius=10, fg_color="#B1B1B1", width=800, height=200)
+            self.newsFrame.grid(row=i, column=0, sticky='nsew', padx=5, pady=5)
 
-            self.header_label = ctk.CTkLabel(self,
-                                             text=news_info.get('titles')[i],
-                                             font=("Arial", 19), text_color="blue")
-            self.header_label.grid(row= display_row+1, column=col, sticky='w', padx=5, pady=5)
-            self.header_label.bind("<1>", lambda e, i=i : webbrowser.open_new(str(news_info.get('urls')[i])))
-            self.main_label = ctk.CTkLabel(self,
-                                           text=news_info.get('summaries')[i] + " "
-                                           + news_info.get('urls')[i], font=("Arial", 14))
-            self.main_label.grid(row=display_row+2, column=col, sticky='w', padx=5, pady=5)
-            self.footer_label = ctk.CTkLabel(self, 
-                                             text=news_info.get('sources')[i] + " " 
-                                             + news_info.get('times_published')[i][6:8] + '/'
-                                             + news_info.get('times_published')[i][4:6] + '/'
-                                             + news_info.get('times_published')[i][:4] + ' '
-                                             + news_info.get('times_published')[i][9:11] + ':'
-                                             + news_info.get('times_published')[i][11:13],
-                                             font=("Arial",11))
-            self.footer_label.grid(row = display_row+3, column = col, sticky = 'w', padx = 5, pady=5)
+            self.newsFrame.bind("<1>", lambda e, i=i: webbrowser.open_new(str(news_info.get('urls')[i])))
+
+            self.header_label = ctk.CTkLabel(master=self.newsFrame, text=news_info.get('titles')[i], font=self.fontLbl)
+            self.header_label.grid(row=0, column=0, sticky='w', padx=5, pady=5)
+
+            self.header_label.bind("<1>", lambda e, i=i: webbrowser.open_new(str(news_info.get('urls')[i])))
+           
+            self.main_label = ctk.CTkLabel(master=self.newsFrame, text=news_info.get('summaries')[i] + " " + news_info.get('urls')[i], font=self.fontText)
+            self.main_label.grid(row=1, column=0, sticky='w', padx=5, pady=5)
+
+            self.main_label.bind("<1>", lambda e, i=i: webbrowser.open_new(str(news_info.get('urls')[i])))
+
+            self.footer_label = ctk.CTkLabel(master=self.newsFrame, text=news_info.get('sources')[i] + " " 
+                                                    + news_info.get('times_published')[i][6:8] + '/'
+                                                    + news_info.get('times_published')[i][4:6] + '/'
+                                                    + news_info.get('times_published')[i][:4] + ' '
+                                                    + news_info.get('times_published')[i][9:11] + ':'
+                                                    + news_info.get('times_published')[i][11:13],
+                                        font=self.fontText)
+            self.footer_label.grid(row=2, column=0, sticky='w', padx=5, pady=5)
+            self.footer_label.bind("<1>", lambda e, i=i: webbrowser.open_new(str(news_info.get('urls')[i])))
