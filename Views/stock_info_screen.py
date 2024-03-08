@@ -9,20 +9,32 @@ class StockFrame(ctk.CTkFrame):
         """Initialise the class"""
         super().__init__(*args, **kwargs)
         self.configure()
-        self.grid_columnconfigure(0, weight=0)
-        self.grid_columnconfigure(1, weight=1)
-        self.grid_columnconfigure(2, weight=2)
+        # self.grid_columnconfigure(0, weight=0)
+        # self.grid_columnconfigure(1, weight=1)
+        # self.grid_columnconfigure(2, weight=2)
         self.symbol = None
+        self.back_button = ctk.CTkButton(master=self, text="Back", fg_color="black")
+        # self.back_button.grid(row=0, column=1, sticky='e', padx=5, pady=5)
+        # print("stockFrame")
+        
+        # label = ctk.CTkLabel(master = self,text='hello', font=("Arial", 23), fg_color="black")
+        # label.grid(row=0, column=0, sticky='w', padx=5, pady=5)
         # Create widgets
         # self.create_widgets()
-    
+   
 
-    def disp_widgets(self, stock_info, news_info):
+    def disp_widgets(self, stock_info, news_info, graph):
         """Create widgets and layout for the frame"""
+        """remove current widgets and create new ones"""
+        for widget in self.winfo_children():
+            widget.grid_remove()
+        self.back_button = ctk.CTkButton(master=self, text="Back", fg_color="blue")
+        self.back_button.grid(row=0, column=1, sticky='e', padx=5, pady=5)
         # Header
-        print(self.symbol)
+        label = ctk.CTkLabel(master = self,text=f'{self.symbol}')
+        label.grid(row=0, column=0, sticky='w', padx=5, pady=5)
         self.header_label = ctk.CTkLabel(master = self, 
-                                         text='f{self.symbol}',
+                                         text=f'{self.symbol}',
                                          font=("Arial", 23))
         self.header_label.grid(row=0, column=0, sticky='w', padx=5, pady=5)
 
@@ -43,11 +55,12 @@ class StockFrame(ctk.CTkFrame):
                                          font=("Arial", 13),
                                      text_color="green" if stock_info['change'] > 0
                                      else "red" if stock_info['change'] < 0 else "gray")
-        self.change_label.grid(row=2, column=0, sticky='w', padx=5, pady=5)
+        self.change_label.grid(row=2, column=0, padx=5, pady=5)
 
         # Graph
-        # self.graph_canvas = FigureCanvasTkAgg(fig, master=self)
-        # self.graph_canvas.get_tk_widget().grid(row=3, column=0, columnspan=3)
+        self.graph_canvas = FigureCanvasTkAgg(graph, master=self)
+        graph_widget = self.graph_canvas.get_tk_widget()
+        graph_widget.grid(row=1, column=0, sticky='w', padx=5, pady=5)
 
         # Other Info
         other_info = [
@@ -61,20 +74,20 @@ class StockFrame(ctk.CTkFrame):
         for i, info_text in enumerate(other_info):
             row = 4 + i // 3  # Calculate the row based on the index and a maximum of 3 columns
             col = i % 3       # Calculate the column based on the index and a maximum of 3 columns
-
+            print(row, col)
             self.info_label = ctk.CTkLabel(self, text=info_text, font=("Arial", 13))
             self.info_label.grid(row=row, column=col, sticky='w', padx=5, pady=5)
-
-        '''for i in range(10):
-            row = 7 + 4*i
-            col = 0
-
+        col = 0
+        for i in range(10):
+            row = 1
             self.header_label = ctk.CTkLabel(self,
                                              text=news_info.get('titles')[i],
                                              font=("Arial", 19))
+            self.header_label.grid(row= row+1, column=col, sticky='w', padx=5, pady=5)
             self.main_label = ctk.CTkLabel(self,
                                            text=news_info.get('summaries')[i] + " "
                                            + news_info.get('urls')[i], font=("Arial", 14))
+            self.main_label.grid(row=row+1, column=col, sticky='w', padx=5, pady=5)
             self.footer_label = ctk.CTkLabel(self, 
                                              text=news_info.get('sources')[i] + " " 
                                              + news_info.get('times_published')[i][6:8] + '/'
@@ -83,4 +96,4 @@ class StockFrame(ctk.CTkFrame):
                                              + news_info.get('times_published')[i][9:11] + ':'
                                              + news_info.get('times_published')[i][11:13],
                                              font=("Arial",11))
-'''
+            self.footer_label.grid(row=row+1, column=col, sticky='w', padx=5, pady=5)
