@@ -83,6 +83,7 @@ class sentiment_analyser:
             return cache[url]
 
         article_text = sentiment_analyser.process_article(url)
+
         sia = SentimentIntensityAnalyzer()
         score = sia.polarity_scores(article_text)['compound']
         cache[url] = score
@@ -104,3 +105,33 @@ class sentiment_analyser:
         else:
             return "Highly Positive Perception"
 
+
+"""
+#TODO: remove test code
+
+sentiment_analyser.download_nltk_resources()
+
+# Few links to test on
+url = "https://www.forbes.com/sites/moorinsights/2024/02/15/apple-vision-pro-a-beautiful-flawed-bridge-to-the-future/" # good 
+url2 = "https://www.cnbc.com/2024/02/19/eu-set-to-fine-apple-500-million-euros-in-antitrust-crackdown-report.html" # bad
+url3 = "https://www.theguardian.com/technology/2024/feb/20/wet-iphone-in-rice-what-to-do-instead" # bad???
+url4 = "https://www.bbc.co.uk/news/business-56718036" # very bad
+
+#print(article_text)
+sentiment_score = sentiment_analyser.get_sentiment(url)
+print(sentiment_score)
+print(sentiment_analyser.phrase_generator(sentiment_score))
+
+# Testing a second time to see if cache works
+sentiment_score = sentiment_analyser.get_sentiment(url)
+print(sentiment_score)
+print(sentiment_analyser.phrase_generator(sentiment_score))
+
+# Testing a second time to see if cache works
+#print(article_text)
+sentiment_score = sentiment_analyser.get_sentiment(url4)
+print(sentiment_score)
+print(sentiment_analyser.phrase_generator(sentiment_score))
+
+#sentiment_analyser.clear_cache()
+"""

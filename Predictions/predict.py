@@ -18,7 +18,7 @@ data = stock_data.preprocess_data(historical_data)
 
 # Create features (X) and target variable (y)
 X = data[['Close']].values
-y = data['Close'].shift(-1).fillna(method = 'ffill').values
+y = data['Close'].shift(-1).ffill().values
 
 # Train the linear regression model
 model = LinearRegression()

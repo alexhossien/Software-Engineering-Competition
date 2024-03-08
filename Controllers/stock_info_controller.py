@@ -27,8 +27,9 @@ class StockController:
         stock_info = self.get_stock_info()
         news_info = self.get_news_info()
         graph = self.model.stock_graph_model.get_graph(self.symbol)
+        sentiment_analyser = self.model.sentiment_analyser()
         self.view.switchFrame('stockInfo')
-        self.frame.disp_widgets(stock_info, news_info, graph)
+        self.frame.disp_widgets(stock_info, news_info, graph, sentiment_analyser)
         self.bind_events()
 
         #self.frame.placew()
