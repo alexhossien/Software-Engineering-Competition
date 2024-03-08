@@ -5,6 +5,11 @@ from Models.current_info_model import CurrentInfo as info
 from Models.current_news_model import CurrentNews as news
 from Models.userFollowing import UserFollowing as follows
 from Models.companyData import CompanyData as company
+from Predictions.StockData import StockData as Sdata
+import pandas as pd
+import numpy as np
+from sklearn.linear_model import LinearRegression
+from news.sentiment_analyser import sentiment_analyser as sentiment
 class unitTests(unittest.TestCase):
     
     def setUp(self): #unittest auto runs this method when performing tests
@@ -29,7 +34,8 @@ class unitTests(unittest.TestCase):
             'close_price': self.info_model.get_previous_close(ticker_symbol),
             'high_price': self.info_model.get_high(ticker_symbol),
             'low_price': self.info_model.get_low(ticker_symbol),
-            'volume': float(self.info_model.get_volume(ticker_symbol))
+            'volume': float(self.info_model.get_volume(ticker_symbol)),
+            'prev_close': (self.info_model.get_previous_close(ticker_symbol))
         }
 
         self.newsVars = {
@@ -73,7 +79,6 @@ class unitTests(unittest.TestCase):
         self.userFollowing.unfollowCompany(ticker_symbol)
         self.assertTrue(not(companies)) #After removing a company the list should be empty
     def test_company_data(self): #Tests for all company data related methods (retrieving, recommending and searching)
-        searchItem = 'TSLA'
         self.assertFalse(not(self.companyVars.get('companies'))) 
         self.assertFalse(not(self.companyVars.get('sectors')))
 
@@ -93,6 +98,44 @@ class unitTests(unittest.TestCase):
 
         searched = self.company_data.searchCompany('TSLA')
         self.assertEqual(searched[0].get('ticker'), 'TSLA')
+    def test_predictions(self):
+        stockData = Sdata('I1ZPGZT3TBFALW8H')
+        self.symbol = 'TSLA'
+        self.histData = stockData.get_historical_data(self.symbol)
+        self.assertFalse(not(self.histData.to_dict())) #Convert the dataframe to a dict, to check that it is non-empty
+
+        prep = stockData.preprocess_data(self.histData)
+        X = prep[['Close']].values
+        Y = prep['Close'].shift(-1).fillna(method = 'ffill').values
+        #Should be prepped as a numpy array
+        self.assertIsInstance(X, np.ndarray) 
+        self.assertIsInstance(prep[['Open']].values, np.ndarray)
+
+
+        model = stockData.train_model(X, Y)
+        self.assertIsInstance(model, LinearRegression)
+
+        # Make predictions for the next day
+        predicted_price = stockData.predict_next_day_price(model, X)     
+        self.assertIsInstance(predicted_price, float)  
+        self.assertIsNotNone(predicted_price)
+    def test_sentiment(self):
+        article = self.newsVars['urls'][0]
+        sentimentAnalyser = sentiment()
+        sentimentAnalyser.download_nltk_resources()
+
+        text = sentimentAnalyser.process_article(article)
+        self.assertFalse(not(text))
+
+        analysis = sentimentAnalyser.get_sentiment(article)
+        self.assertIsInstance(analysis, float)
+
+        phrase = sentimentAnalyser.phrase_generator(analysis)
+        self.assertIsInstance(phrase, str)
+        print(article)
+        print (phrase)
+        sentimentAnalyser.clear_cache()  #prepare for more tests
+
 if __name__ == '__main__':
     unittest.main() 
     

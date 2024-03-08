@@ -1,13 +1,10 @@
-"""Sentiment Analyser"""
 import json
-from pathlib import Path
 from newspaper import Article
 from nltk.sentiment import SentimentIntensityAnalyzer
 import nltk
+from pathlib import Path
 
-from Models.viewedModel import viewedModel
-
-class SentimentAnalyser(viewedModel):
+class sentiment_analyser:
     """Class for analysing sentiment."""
     __cache = {}    # If we want a local cache, it can be implemented
     cache_file = Path("./news/sentiment_cache.json")
@@ -26,8 +23,8 @@ class SentimentAnalyser(viewedModel):
     @staticmethod
     def load_cache():
         """Loads the content of the JSON file."""
-        if SentimentAnalyser.cache_file.exists():
-            with open(SentimentAnalyser.cache_file, "r", encoding='utf-8') as file:
+        if sentiment_analyser.cache_file.exists():
+            with open(sentiment_analyser.cache_file, "r") as file:
                 return json.load(file)
         else:
             return {}
@@ -35,14 +32,14 @@ class SentimentAnalyser(viewedModel):
     @staticmethod
     def save_cache(cache):
         """Saves the content of the JSON file."""
-        with open(SentimentAnalyser.cache_file, "w", encoding='utf-8') as file:
+        with open(sentiment_analyser.cache_file, "w") as file:
             json.dump(cache, file)
     
     @staticmethod
     def clear_cache():
         """Clears the content of the JSON file."""
         empty_cache = {}  # empty
-        with open(SentimentAnalyser.cache_file, "w", encoding='utf-8') as file:
+        with open(sentiment_analyser.cache_file, "w") as file:
             json.dump(empty_cache, file)
         #print("Cache cleared.")
 
@@ -50,7 +47,7 @@ class SentimentAnalyser(viewedModel):
     def process_article(url):
         """Takes the relevant text from the article."""
         # Check if the article is in the cache.
-        cache = SentimentAnalyser.load_cache() 
+        cache = sentiment_analyser.load_cache() 
         
         # This is unreachable after I refactored.
         if url in cache:
@@ -79,18 +76,18 @@ class SentimentAnalyser(viewedModel):
     @staticmethod
     def get_sentiment(url):
         "Gets sentiment score of article."
-        cache = SentimentAnalyser.load_cache()
+        cache = sentiment_analyser.load_cache()
 
         if url in cache:
             #print("Fetching sentiment from file cache")
             return cache[url]
 
-        article_text = SentimentAnalyser.process_article(url)
+        article_text = sentiment_analyser.process_article(url)
 
         sia = SentimentIntensityAnalyzer()
         score = sia.polarity_scores(article_text)['compound']
         cache[url] = score
-        SentimentAnalyser.save_cache(cache)
+        sentiment_analyser.save_cache(cache)
         return score
 
 
