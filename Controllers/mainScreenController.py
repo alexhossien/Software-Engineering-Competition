@@ -1,10 +1,7 @@
 
 from tkinter import messagebox
-from Controllers.stock_info_controller import StockController
-from Controllers.async_utils import run_async
 import customtkinter as ctk
 import asyncio
-from Controllers.stock_info_controller import StockController as controller
 from Controllers.stock_info_controller import StockController as controller
 class mainScreenController: #defining all view events
     def __init__(self, view, model):
@@ -43,6 +40,7 @@ class mainScreenController: #defining all view events
         """Binds the logout function to the logout button and the search function to the search bar."""
         self.frame.logoutBtn.configure(command=self.logout)
         self.frame.searchEntry.configure(textvariable=self.frame.searchVar)
+        self.frame.viewAllBtn.configure(command=lambda: self.view.switchFrame("allComp"))
 
     async def viewMoreClicked(self, ticker):
         print(ticker)
@@ -82,11 +80,8 @@ class mainScreenController: #defining all view events
             widget['label'].grid_forget()
             widget['Btn'].grid_forget()
         self.ticks = self.model.userFollowing.getUserFollowing(self.model.loginAuth.currentUser)
-        print(self.ticks)
         self.recCompanies = self.model.companyData.getRecCompanies(self.ticks)
-
         asyncio.run(self.frame.placeRecWidgets(self.recCompanies))
-
         asyncio.run(self.frame.placeWidgets(self.ticks))
 
         self.bindCompanyEvents()

@@ -10,7 +10,7 @@ from Controllers.loginController import loginController
 from Controllers.regController import regController
 from Controllers.mainScreenController import mainScreenController
 from Controllers.stock_info_controller import StockController
-
+from Controllers.AllCompController import AllCompController
 import asyncio
 class Controller:   #This is the lead controller, it initialises the others
     """Class for main controller"""
@@ -22,6 +22,7 @@ class Controller:   #This is the lead controller, it initialises the others
         self.regController=regController(view, model)
         self.mainScreenController=mainScreenController(view, model)
         self.StockController=StockController(view, model)
+        self.allCompController = AllCompController(view, model)
         # self.addFrame(login.loginFrame, "Login")
         # self.addFrame(mainScreen.mainScreenFrame, "mainScreen")
         # self.addFrame(register.RegisterFrame, "register")
@@ -38,6 +39,7 @@ class Controller:   #This is the lead controller, it initialises the others
     def auth_state(self, data): #Checks if logged in or not
         if data.loggedIn:
             self.mainScreenController.updateCompanies()
+            self.allCompController.DispCompanies()
             self.view.switchFrame("mainScreen")
         else:
             self.view.switchFrame("Login")
@@ -55,7 +57,7 @@ class Controller:   #This is the lead controller, it initialises the others
         if self.model.loginAuth.loggedIn:
             self.view.switchFrame("mainScreen")
             self.mainScreenController.updateCompanies()
-            self
+            self.allCompController.DispCompanies()
         else:
             self.view.switchFrame("Login")
         self.view.startMainLoop()

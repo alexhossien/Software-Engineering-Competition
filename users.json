@@ -110,5 +110,19 @@
         "lastname": "O",
         "password": "c95fd46a5b6e4298e1a563a604a5d461d6832e86296e1f4e20b949d8595a739e",
         "salt": "f4fd58de284996162fdc1857420b5c7f"
+    },
+    {
+        "email": "asd@gmai.com",
+        "firstname": "asfw",
+        "lastname": "aswfer",
+        "password": "c9f6ef8122edb1e02f43d14bf08831c49abb9d0f5c3ff2d09ce2b059eb15c5dc",
+        "salt": "d78e24d35663bf460adb7a9fcf037be7"
+    },
+    {
+        "email": "awfafc@gmail.com",
+        "firstname": "azsf",
+        "lastname": "swef",
+        "password": "90327484d744318c2ca3b9bbb72dd952309d65b44b777894902c9051ba1ddf08",
+        "salt": "268faa0892ef7fedc22b718fa60d0cc6"
     }
 ]

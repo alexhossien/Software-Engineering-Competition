@@ -13,18 +13,19 @@ class loginFrame(ctk.CTkFrame):
     def displayLogin(self):
         fontTitle = ("yu gothic ui Regular", 25, "bold")
         fontLbl = ("yu gothic ui Regular", 15)
-        col_width = 800 // 3 
+        screenWidth = self.winfo_screenwidth()
+        colWidth = screenWidth // 3
         # Configure the column widths for the grid
-        self.columnconfigure(0, minsize=col_width)
-        self.columnconfigure(1, minsize=col_width)
-        self.columnconfigure(2, minsize=col_width)
+        self.grid_columnconfigure(0, weight=colWidth)
+        self.grid_columnconfigure(1, weight=colWidth)
+        self.grid_columnconfigure(2, weight=colWidth)
 
         self.loginLab = ctk.CTkLabel(master=self, text="Login To Continue", font=fontTitle)
-        self.loginLab.grid(row=0, column=1, columnspan=2, pady=(10, 20), sticky="w")
+        self.loginLab.grid(row=0, column=1,   sticky="w", pady=(20, 10), padx=(0, 60))
 
         
         self.emailLbl = ctk.CTkLabel(master=self, text="Email", font=fontLbl)
-        self.emailLbl.grid(row=1, column=0, sticky="e", pady=(10, 5))
+        self.emailLbl.grid(row=1, column=0, sticky="e", pady=(0, 5))
 
         self.loginEmail = ctk.CTkEntry(master=self, width=250, placeholder_text="Email")
         self.loginEmail.grid(row=1, column=1)
@@ -38,9 +39,10 @@ class loginFrame(ctk.CTkFrame):
         self.loginBtn.grid(row=3, column=0, columnspan=2, pady=(20, 230))
         
         self.createAccLbl = ctk.CTkLabel(master=self, text="Don't have an account? Create one here")
-        self.createAccLbl.grid(row=6, column=1, columnspan=2, pady=(60, 0), padx=(0, 60), sticky="e")
+        self.createAccLbl.grid(row=9, column=2,  sticky="e",  pady=(60, 0), padx=(0, 60),)
         self.createAccBtn = ctk.CTkButton(master=self, text="Create Account")
-        self.createAccBtn.grid(row=7, column=2,sticky="w", pady=(0, 5),padx=(0,80))
-
+        self.createAccBtn.grid(row=10, column=2,sticky="e",  pady=(0, 5),padx=(0,80) )
+# 
+#
         for col in range(3):
             self.columnconfigure(col, weight=1)

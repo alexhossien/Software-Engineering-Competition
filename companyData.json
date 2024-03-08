@@ -86,13 +86,13 @@
             "sector": "Communication Services"
         },
         {
-            "ticker": "GOOGL",
+            "ticker": "GOOG",
             "name": "Alphabet Inc.",
             "sector": "Communication Services"
         },
         {
-            "ticker": "FB",
-            "name": "Facebook",
+            "ticker": "META",
+            "name": "Meta",
             "sector": "Communication Services"
         },
         {

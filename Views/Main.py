@@ -4,7 +4,7 @@ from Views import MainScreen as mainScreen
 from Views import Register as register
 from Views import Following as following
 from Views import stock_info_screen as stock_info
-from Views import stock_info_screen as stock_info
+from Views import AllCompScreen as allComp
 import customtkinter as ctk
 #from .Login import loginFrame
 from tkinter import *
@@ -17,12 +17,10 @@ class View:
         self.addFrame(mainScreen.mainScreenFrame, "mainScreen")
         self.addFrame(register.RegisterFrame, "register")
         self.addFrame(stock_info.StockFrame, "stockInfo")
+        self.addFrame(allComp.AllComp, "allComp")
 
-    def addFrame(self, Frame, name, controller=None): #This is a helper method to add frames to the list
-        print ("adding frame", name)
+    def addFrame(self, Frame, name): #This is a helper method to add frames to the list
         self.frameList[name] = Frame(self.rootFrame, fg_color="#A2A3AA")
-        if controller:
-            self.controller[name] = controller
 
 
     def switchFrame(self, name):

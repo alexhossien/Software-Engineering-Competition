@@ -22,7 +22,9 @@ class mainScreenFrame(ctk.CTkFrame):
         self.RecWidgets = {}
         self.searchWidgets = {}
         self.logoutBtn = ctk.CTkButton(master = self, text = "Logout", fg_color="red")
-        self.logoutBtn.grid(row=0, column=0, columnspan=3, padx=10, pady=10, sticky='e')
+        self.logoutBtn.grid(row=0, column=3, columnspan=3, padx=10, pady=10, sticky='e')
+        self.viewAllBtn = ctk.CTkButton(master = self, text = "View All Companies", fg_color="blue")
+        self.viewAllBtn.grid(row=0, column=0, padx=10, pady=10, sticky='w')
         # self.searchbTn = ctk.CTkButton(master = self, text = "Search")
         self.searchVar = ctk.StringVar()
         self.searchEntry = ctk.CTkEntry(master=self, placeholder_text="Search Companies", width = 250, fg_color="white",
@@ -52,6 +54,8 @@ class mainScreenFrame(ctk.CTkFrame):
             current_info = CurrentInfo()
             current_news = CurrentNews()
             for ticker in tickers_followed:
+                print("ticker", ticker)
+                print("name", company_data.convTickersToName([ticker]))
                 async with aiohttp.ClientSession() as session:
                     await current_info.update(session, ticker)
                     await current_news.update(session, ticker)
@@ -63,7 +67,7 @@ class mainScreenFrame(ctk.CTkFrame):
                 companyLab.place(relx=0.05, rely=0.1, anchor="w")
                 curentPrice = ctk.CTkLabel(master=companyFrame, text="Stock Price: " + str(current_info.get_price(ticker)), font=self.fontText, text_color="black")
                 curentPrice.place(relx=0.5, rely=0.3, anchor="center")
-                latestNews = ctk.CTkLabel(master=companyFrame, text="Latest News: " + str(current_news.get_titles(ticker)[0]) if len(current_news.get_titles(ticker)) > 0 else '', font=self.fontText, text_color="blue")
+                latestNews = ctk.CTkLabel(master=companyFrame, text="Click to view Latest News", font=self.fontText, text_color="blue")
                 if len(current_news.get_titles(ticker)) > 0:
                     latestNews.bind("<1>", lambda e, ticker=ticker: webbrowser.open_new(str(current_news.get_urls(ticker)[0])))
                 latestNews.place(relx=0.5, rely=0.5, anchor="center")
@@ -80,6 +84,7 @@ class mainScreenFrame(ctk.CTkFrame):
                 }
     async def placeRecWidgets(self,tickers_followed):
         """Places the recommended company widgets on the main screen."""
+       
         self.RecWidgets = {}
         if hasattr(self, 'recommendedFrame'):
             self.recommendedFrame.destroy()
@@ -93,6 +98,7 @@ class mainScreenFrame(ctk.CTkFrame):
         current_info = CurrentInfo()
         current_news = CurrentNews()
         for ticker in tickers_followed:
+            
             async with aiohttp.ClientSession() as session:
                 await current_info.update(session, ticker)
                 await current_news.update(session, ticker)
@@ -104,7 +110,7 @@ class mainScreenFrame(ctk.CTkFrame):
             companyLab.place(relx=0.05, rely=0.1, anchor="w")
             curentPrice = ctk.CTkLabel(master=companyFrame, text="Price: " + str(current_info.get_price(ticker)), font=self.fontText, text_color="black")
             curentPrice.place(relx=0.5, rely=0.3, anchor="center")
-            latestNews = ctk.CTkLabel(master=companyFrame, text="Latest News: " + str(current_news.get_titles(ticker)[0]) if len(current_news.get_titles(ticker)) > 0 else '', font=self.fontText, text_color="blue")
+            latestNews = ctk.CTkLabel(master=companyFrame,text="Click to view Latest News", font=self.fontText, text_color="blue")
             if len(current_news.get_titles(ticker)) > 0:
                 latestNews.bind("<1>", lambda e, ticker=ticker: webbrowser.open_new(str(current_news.get_urls(ticker)[0])))
             latestNews.place(relx=0.5, rely=0.5, anchor="center")

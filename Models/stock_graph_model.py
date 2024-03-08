@@ -33,9 +33,13 @@ class StockGraph(viewedModel):
                     df['Date'] = pd.to_datetime(df['Date'])
                     df.set_index('Date', inplace=True)
 
-                    fig, ax = plt.subplots(figsize=(10, 5))
+                    fig, ax = plt.subplots(figsize=(6, 3))
+                    fig.subplots_adjust(left=0.014, right=0.888, top=0.89, bottom=0.348, hspace=0.2, wspace=0.2)
+                    bg_color = '#edf2fb'
+                    fig.patch.set_facecolor(bg_color)
+                    ax.set_facecolor(bg_color)
                     mpf.plot(df, type='candle', ax=ax, style='charles')
-
+                    ax.grid(True, which='both', linestyle='--', linewidth=0.5)
                     label_x = pd.to_datetime(ohlc[-1][0])
                     label_y = (predicted_price['predicted_open'] + predicted_price['predicted_close']) / 2
                     ax.text(label_x, label_y, 'Prediction', color='black', fontsize=8, rotation=270, ha='left', va='center')

@@ -5,10 +5,11 @@ import customtkinter as ctk
 class rootFrame(ctk.CTk):
     def __init__(self):
         super().__init__()
-        start_width = 900
+        start_width = 1000
         min_width = 300
-        start_height = 700
+        start_height = 730
         min_height = 250
+        self.resizable(False, False)
         self.geometry(f"{start_width}x{start_height}")
         self.minsize(width=min_width, height=min_height)
         self.title("TKinter MVC Multi-frame GUI")

@@ -1,5 +1,6 @@
 """Controller for stock info page"""
 import aiohttp
+from tkinter import messagebox
 
 class StockController:
     """Class for stock info page controller"""
@@ -9,10 +10,38 @@ class StockController:
         self.model = model
         self.symbol = None
         self.frame = self.view.frameList['stockInfo']
-        self.symbol = None
-        self.frame = self.view.frameList['stockInfo']
         #self.prediction = model.predicted_graph
         self.stock_data = model.stock_data
+        self.followedCompanies = self.model.userFollowing.getUserFollowing(self.model.loginAuth.currentUser)
+    
+    def is_followed(self):
+        """Check if the company is followed"""
+        self.followedCompanies = self.model.userFollowing.getUserFollowing(self.model.loginAuth.currentUser)
+        if self.symbol in self.followedCompanies:
+            return True
+        return False
+    
+    def updateFollowing(self):
+        """Update the list of companies followed."""
+        if self.is_followed():
+            self.frame.disp_followed("Unfollow")
+        else:
+            self.frame.disp_followed("Follow")
+        self.bind_events()
+    
+    def followOrUnfollow(self):
+        """Follows or unfollows a company based on the button clicked."""
+        #ticker = self.compTickers[compName]
+        if self.is_followed():
+            confirm = messagebox.askokcancel("Unfollow", f"Are you sure you want to unfollow {self.symbol}?" )
+            if confirm:
+                self.model.userFollowing.unfollowCompany(self.symbol)
+        else:
+            #ticker = self.compTickers[compName]
+            self.model.userFollowing.followCompany(self.symbol)
+            messagebox.showinfo("Success", f"You are now following {self.symbol}")
+        self.updateFollowing()
+        
         
     async def update_stock_data(self, predicted_price):
         """Update current information"""
@@ -29,7 +58,8 @@ class StockController:
         graph = self.model.stock_graph_model.get_graph(self.symbol)
         sentiment_analyser = self.model.sentiment_analyser
         self.view.switchFrame('stockInfo')
-        self.frame.disp_widgets(stock_info, news_info, graph, sentiment_analysis)
+        self.frame.disp_widgets(stock_info, news_info, graph, sentiment_analyser)
+        self.updateFollowing()
         self.bind_events()
 
         #self.frame.placew()
@@ -68,6 +98,7 @@ class StockController:
 
     def bind_events(self):
         self.frame.back_button.configure(command=self.go_back)
-
+        self.frame.followedorUnfollowBtn.configure(command= lambda: self.followOrUnfollow())
+                                                                                                                                                    
     def go_back(self):
         self.view.switchFrame('mainScreen')
