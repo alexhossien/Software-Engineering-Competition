@@ -75,4 +75,4 @@ class StockController:
         self.frame.back_button.configure(command=self.go_back)
 
     def go_back(self):
-        pass
+        self.view.switchFrame('mainScreen')
