@@ -29,7 +29,7 @@ class StockFrame(ctk.CTkFrame):
                                          text='text',
                                          font=("Arial", 23))
         self.header_label.grid(row=0, column=0, sticky='w', padx=5, pady=5)
-    def disp_widgets(self, stock_info, news_info, graph):
+    def disp_widgets(self, stock_info, news_info, graph, sentiment_analyser):
         """Create widgets and layout for the frame"""
         """remove current widgets and create new ones"""
         for widget in self.winfo_children():
@@ -125,3 +125,7 @@ class StockFrame(ctk.CTkFrame):
                                         font=self.fontText)
             self.footer_label.grid(row=2, column=0, sticky='w', padx=5, pady=5)
             self.footer_label.bind("<1>", lambda e, i=i: webbrowser.open_new(str(news_info.get('urls')[i])))
+
+            # sentiment_score = sentiment_analyser.get_sentiment(str(news_info.get('urls')[i]))
+            # self.sentiment_label = ctk.CTkLabel(master=self.newsFrame, text=f'{sentiment_score} ({sentiment_analyser.phrase_generator(sentiment_score)})')
+            # self.sentiment_label.grid(row=3, column=0, sticky='w', padx=5, pady=5)

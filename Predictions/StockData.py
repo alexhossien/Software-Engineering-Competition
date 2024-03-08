@@ -43,10 +43,10 @@ class StockData:
             return None
         data = self.preprocess_data(historical_data)
         X = data[['Close']].values
-        y_high = data['High'].shift(-1).fillna(method='ffill').values
-        y_low = data['Low'].shift(-1).fillna(method='ffill').values
-        y_close = data['Close'].shift(-1).fillna(method='ffill').values
-        y_open = data['Open'].shift(-1).fillna(method='ffill').values
+        y_high = data['High'].shift(-1).ffill().values
+        y_low = data['Low'].shift(-1).ffill().values
+        y_close = data['Close'].shift(-1).ffill().values
+        y_open = data['Open'].shift(-1).ffill().values
 
         model_close = self.train_model(X, y_close)
         model_open = self.train_model(X, y_open)
