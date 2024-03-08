@@ -9,7 +9,7 @@ class CurrentInfo(viewedModel):
     """Class for obtaining current stock information."""
     __api_key = 'I1ZPGZT3TBFALW8H'
     __cache_file = 'info_cache.json'
-    __cache_expiry = 60 * 60
+    __cache_expiry = 60 * 15
 
     def __init__(self):
         super().__init__()

@@ -12,7 +12,7 @@ class CurrentNews(viewedModel):
     __api_key = 'I1ZPGZT3TBFALW8H'
     __cache_file = 'news_cache.json'
     __cache = {}
-    __cache_expiry = 60 * 60
+    __cache_expiry = 60 * 15
 
     def __init__(self):
         super().__init__()
