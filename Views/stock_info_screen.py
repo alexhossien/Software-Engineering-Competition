@@ -1,4 +1,5 @@
 """frame for stock info page"""
+import webbrowser
 import customtkinter as ctk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
@@ -56,7 +57,7 @@ class StockFrame(ctk.CTkFrame):
                                          font=("Arial", 13),
                                      text_color="green" if stock_info['change'] > 0
                                      else "red" if stock_info['change'] < 0 else "gray")
-        self.change_label.grid(row=2, column=0, padx=5, pady=5)
+        self.change_label.grid(row=2, column=0, stick='w', padx=5, pady=5)
 
         # Graph
         self.graph_canvas = FigureCanvasTkAgg(graph, master=self)
@@ -73,24 +74,25 @@ class StockFrame(ctk.CTkFrame):
         ]
 
         for i, info_text in enumerate(other_info):
-            row = 4 + i // 3  # Calculate the row based on the index and a maximum of 3 columns
+            display_row = 4 + i // 3  # Calculate the row based on the index and a maximum of 3 columns
             col = i % 3       # Calculate the column based on the index and a maximum of 3 columns
-            print(row, col)
+            print(display_row, col)
             self.info_label = ctk.CTkLabel(self, text=info_text, font=("Arial", 13))
-            self.info_label.grid(row=row, column=col, sticky='w', padx=5, pady=5)
+            self.info_label.grid(row=display_row, column=col, sticky='w', padx=5, pady=5)
 
         for i in range(len(news_info.get('titles'))):
-            row = 7 + 4*i
+            display_row = 7 + 4*i
             col = 0
 
             self.header_label = ctk.CTkLabel(self,
                                              text=news_info.get('titles')[i],
-                                             font=("Arial", 19))
-            self.header_label.grid(row= row+1, column=col, sticky='w', padx=5, pady=5)
+                                             font=("Arial", 19), text_color="blue")
+            self.header_label.grid(row= display_row+1, column=col, sticky='w', padx=5, pady=5)
+            self.header_label.bind("<1>", lambda e, i=i : webbrowser.open_new(str(news_info.get('urls')[i])))
             self.main_label = ctk.CTkLabel(self,
                                            text=news_info.get('summaries')[i] + " "
                                            + news_info.get('urls')[i], font=("Arial", 14))
-            self.main_label.grid(row=row+1, column=col, sticky='w', padx=5, pady=5)
+            self.main_label.grid(row=display_row+2, column=col, sticky='w', padx=5, pady=5)
             self.footer_label = ctk.CTkLabel(self, 
                                              text=news_info.get('sources')[i] + " " 
                                              + news_info.get('times_published')[i][6:8] + '/'
@@ -99,4 +101,4 @@ class StockFrame(ctk.CTkFrame):
                                              + news_info.get('times_published')[i][9:11] + ':'
                                              + news_info.get('times_published')[i][11:13],
                                              font=("Arial",11))
-            self.header_label.grid(row = row, column = col, sticky = 'w', padx = 5, pady=5)
+            self.footer_label.grid(row = display_row+3, column = col, sticky = 'w', padx = 5, pady=5)
