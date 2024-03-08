@@ -40,32 +40,64 @@ class CurrentInfo(viewedModel):
 
     def get_open(self, symbol: str) -> float:
         """Get the current opening price for the specified ticker symbol."""
-        return float(self.__cache.get(symbol, {}).get('data', {}).get('02. open', 0.0))
+        try:
+            return float(self.__cache.get(symbol, {}).get('data', {}).get('02. open', 0.0))
+        except (ValueError, TypeError):
+            print(f"Error retrieving opening price for {symbol}")
+            return 0.0
 
     def get_high(self, symbol: str) -> float:
         """Get the current high price for the specified ticker symbol."""
-        return float(self.__cache.get(symbol, {}).get('data', {}).get('03. high', 0.0))
+        try:
+            return float(self.__cache.get(symbol, {}).get('data', {}).get('03. high', 0.0))
+        except (ValueError, TypeError):
+            print(f"Error retrieving high price for {symbol}")
+            return 0.0
 
     def get_low(self, symbol: str) -> float:
         """Get the current low price for the specified ticker symbol."""
-        return float(self.__cache.get(symbol, {}).get('data', {}).get('04. low', 0.0))
+        try:
+            return float(self.__cache.get(symbol, {}).get('data', {}).get('04. low', 0.0))
+        except (ValueError, TypeError):
+            print(f"Error retrieving low price for {symbol}")
+            return 0.0
 
     def get_price(self, symbol: str) -> float:
         """Get the current price for the specified ticker symbol."""
-        return float(self.__cache.get(symbol, {}).get('data', {}).get('05. price', 0.0))
+        try:
+            return float(self.__cache.get(symbol, {}).get('data', {}).get('05. price', 0.0))
+        except (ValueError, TypeError):
+            print(f"Error retrieving price for {symbol}")
+            return 0.0
 
     def get_volume(self, symbol: str) -> int:
         """Get the current trading volume for the specified ticker symbol."""
-        return int(self.__cache.get(symbol, {}).get('data', {}).get('06. volume', 0.0))
+        try:
+            return int(self.__cache.get(symbol, {}).get('data', {}).get('06. volume', 0.0))
+        except (ValueError, TypeError):
+            print(f"Error retrieving volume for {symbol}")
+            return 0
 
     def get_previous_close(self, symbol: str) -> float:
         """Get the current previous closing price for the specified ticker symbol."""
-        return float(self.__cache.get(symbol, {}).get('data', {}).get('08. previous close', 0.0))
+        try:
+            return float(self.__cache.get(symbol, {}).get('data', {}).get('08. previous close', 0.0))
+        except (ValueError, TypeError):
+            print(f"Error retrieving previous close price for {symbol}")
+            return 0.0
 
     def get_change(self, symbol: str) -> float:
         """Get the current nominal change from previous close for the specified ticker symbol."""
-        return float(self.__cache.get(symbol, {}).get('data', {}).get('09. change', 0.0))
+        try:
+            return float(self.__cache.get(symbol, {}).get('data', {}).get('09. change', 0.0))
+        except (ValueError, TypeError):
+            print(f"Error retrieving change for {symbol}")
+            return 0.0
 
     def get_change_percent(self, symbol: str) -> float:
         """Get the current percentage change from previous close for the specified ticker symbol."""
-        return float(self.__cache.get(symbol, {}).get('data', {}).get('10. change percent', 0.0).rstrip('%'))
+        try:
+            return float(self.__cache.get(symbol, {}).get('data', {}).get('10. change percent', 0.0).rstrip('%'))
+        except (ValueError, TypeError):
+            print(f"Error retrieving change percent for {symbol}")
+            return 0.0

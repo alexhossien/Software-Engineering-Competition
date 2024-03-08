@@ -35,7 +35,7 @@ class StockFrame(ctk.CTkFrame):
         print('Symbol = ' + str(self.symbol))
         print('price = ' + str(stock_info['price']))
         self.header_label = ctk.CTkLabel(master = self, 
-                                         text=f'{self.symbol})',
+                                         text=f'{self.symbol}',
                                          font=("Arial", 23))
         self.header_label.grid(row=0, column=0, sticky='w', padx=5, pady=5)
 
