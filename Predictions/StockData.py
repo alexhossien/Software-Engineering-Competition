@@ -21,8 +21,8 @@ class StockData:
 
     def preprocess_data(self, data):
         """Preprocess the historical stock data."""
-        data = data[['1. open', '4. close']]  # Include both opening and closing prices
-        data.columns = ['Open', 'Close']
+        data = data[['1. open', '2. high', '3. low', '4. close']]  # Include both opening and closing prices
+        data.columns = ['Open', 'High', 'Low', 'Close']
         data.index = pd.to_datetime(data.index)
         return data.astype(float)
     
@@ -43,11 +43,18 @@ class StockData:
             return None
         data = self.preprocess_data(historical_data)
         X = data[['Close']].values
+        y_high = data['High'].shift(-1).fillna(method='ffill').values
+        y_low = data['Low'].shift(-1).fillna(method='ffill').values
         y_close = data['Close'].shift(-1).fillna(method='ffill').values
         y_open = data['Open'].shift(-1).fillna(method='ffill').values
+
         model_close = self.train_model(X, y_close)
         model_open = self.train_model(X, y_open)
+        model_high = self.train_model(X, y_high)
+        model_low = self.train_model(X, y_low)
         return {
             'predicted_close': self.predict_next_day_price(model_close, X),
-            'predicted_open': self.predict_next_day_price(model_open, X)
+            'predicted_open': self.predict_next_day_price(model_open, X),
+            'predicted_high': self.predict_next_day_price(model_high, X),
+            'predicted_low': self.predict_next_day_price(model_low, X)
         }
