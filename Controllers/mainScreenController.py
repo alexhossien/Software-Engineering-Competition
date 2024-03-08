@@ -4,7 +4,7 @@ from Controllers.stock_info_controller import StockController
 from Controllers.async_utils import run_async
 import customtkinter as ctk
 import asyncio
-
+from Controllers.stock_info_controller import StockController as controller
 class mainScreenController: #defining all view events
     def __init__(self, view, model):
         self.view = view
@@ -43,11 +43,12 @@ class mainScreenController: #defining all view events
         self.frame.searchEntry.configure(textvariable=self.frame.searchVar)
 
     async def viewMoreClicked(self, ticker):
-        self.view.switchFrame("stockInfo")
-        stockController = StockController(self.view, self.model)
+        print(ticker)
+        #stockController = self.controller.getStockInfoController()
+        stockController = controller(self.view, self.model)
         stockController.set_symbol(ticker)
         await stockController.disp_stock_info()
-        
+        #self.view.switchFrame("stockInfo")
     
    
     def logout(self):

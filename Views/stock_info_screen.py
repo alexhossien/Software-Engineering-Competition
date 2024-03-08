@@ -8,10 +8,10 @@ class StockFrame(ctk.CTkFrame):
     def __init__(self, *args, **kwargs):
         """Initialise the class"""
         super().__init__(*args, **kwargs)
-        self.configure()
-        # self.grid_columnconfigure(0, weight=0)
-        # self.grid_columnconfigure(1, weight=1)
-        # self.grid_columnconfigure(2, weight=2)
+        #self.configure()
+        self.grid_columnconfigure(0, weight=0)
+        self.grid_columnconfigure(1, weight=1)
+        self.grid_columnconfigure(2, weight=2)
         self.symbol = None
         self.back_button = ctk.CTkButton(master=self, text="Back", fg_color="black")
         # self.back_button.grid(row=0, column=1, sticky='e', padx=5, pady=5)
@@ -31,8 +31,8 @@ class StockFrame(ctk.CTkFrame):
         self.back_button = ctk.CTkButton(master=self, text="Back", fg_color="blue")
         self.back_button.grid(row=0, column=1, sticky='e', padx=5, pady=5)
         # Header
-        label = ctk.CTkLabel(master = self,text=f'{self.symbol}')
-        label.grid(row=0, column=0, sticky='w', padx=5, pady=5)
+        print('Symbol = ' + str(self.symbol))
+        print('price = ' + str(stock_info['price']))
         self.header_label = ctk.CTkLabel(master = self, 
                                          text=f'{self.symbol}',
                                          font=("Arial", 23))
