@@ -11,12 +11,12 @@ class StockController:
         self.model = model
         self.symbol = None
         self.frame = self.view.frameList['stockInfo']
+        self.symbol = None
+        self.frame = self.view.frameList['stockInfo']
         #self.prediction = model.predicted_graph
         self.stock_data = model.stock_data
-        self.info_model = info()
-        self.news_model = news()
-        self.graph_model = graph()
-    async def update_stock_data(self, predicted_price):
+
+    async def update_stock_data(self, symbol, predicted_price):
         """Update current information"""
         async with aiohttp.ClientSession() as session:
             await self.info_model.update(session, self.symbol)
@@ -27,10 +27,13 @@ class StockController:
         await self.update_stock_data(predicted_price)
         stock_info = self.get_stock_info()
         news_info = self.get_news_info()
+        graph = self.model.stock_graph_model.get_graph(self.symbol)
         self.view.switchFrame('stockInfo')
-        self.frame.disp_widgets(stock_info, news_info)
+        self.frame.disp_widgets(stock_info, news_info, graph)
+        self.bind_events()
 
         #self.frame.placew()
+    
     def get_stock_info(self):
         """Get stock information from cache"""
         return {

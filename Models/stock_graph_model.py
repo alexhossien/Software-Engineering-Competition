@@ -16,6 +16,7 @@ class StockGraph(viewedModel):
 
     async def update(self, session: aiohttp.ClientSession,  symbol: str, predicted_price: dict):
         """Updates the graph for a given ticker symbol"""
+        
         try:
             # if cache not expired, retrieve from cache
             if (symbol in self.__cache and
@@ -38,7 +39,7 @@ class StockGraph(viewedModel):
                                    for date in data.keys()]
                     low_prices = [float(data.get(date).get('3. low', 0.0))
                                   for date in data.keys()]
-                    fig, ax = plt.subplots()
+                    fig, ax = plt.subplots(figsize=(5, 3))
                     for i in range(30):
                         if close_prices[i] >= open_prices[i]: # green if rising, red if falling
                             # line for high and low prices
@@ -98,4 +99,6 @@ class StockGraph(viewedModel):
 
     def get_graph(self, symbol):
         """Returns the graph for requested symbol"""
-        return self.__cache.get(symbol, {}).get('figure')
+        print("cache")
+        print("cache",self.__cache)
+        return self.__cache.get(symbol, {}).get('figure', plt.figure())
