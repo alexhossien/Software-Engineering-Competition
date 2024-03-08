@@ -6,7 +6,6 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 class StockFrame(ctk.CTkFrame):
     """Class for stock info page frame"""
     def __init__(self, *args, **kwargs):
-    def __init__(self, *args, **kwargs):
         """Initialise the class"""
         super().__init__(*args, **kwargs)
         #self.configure()
@@ -25,7 +24,7 @@ class StockFrame(ctk.CTkFrame):
                                          text='text',
                                          font=("Arial", 23))
         self.header_label.grid(row=0, column=0, sticky='w', padx=5, pady=5)
-    def disp_widgets(self, stock_info, news_info):
+    def disp_widgets(self, stock_info, news_info, graph):
         """Create widgets and layout for the frame"""
         """remove current widgets and create new ones"""
         for widget in self.winfo_children():
@@ -93,7 +92,6 @@ class StockFrame(ctk.CTkFrame):
                                            + news_info.get('urls')[i], font=("Arial", 14))
             self.main_label.grid(row=row+1, column=col, sticky='w', padx=5, pady=5)
             self.footer_label = ctk.CTkLabel(self, 
-                                             text=news_info.get('sources')[i] + " " 
                                              text=news_info.get('sources')[i] + " " 
                                              + news_info.get('times_published')[i][6:8] + '/'
                                              + news_info.get('times_published')[i][4:6] + '/'

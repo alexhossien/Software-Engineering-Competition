@@ -15,8 +15,12 @@ class StockController:
         self.frame = self.view.frameList['stockInfo']
         #self.prediction = model.predicted_graph
         self.stock_data = model.stock_data
+        self.info_model = info()
+        self.news_model = news()
+        self.graph_model = graph()
+        
 
-    async def update_stock_data(self, symbol, predicted_price):
+    async def update_stock_data(self, predicted_price):
         """Update current information"""
         async with aiohttp.ClientSession() as session:
             await self.info_model.update(session, self.symbol)

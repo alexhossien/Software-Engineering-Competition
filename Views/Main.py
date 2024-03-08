@@ -16,6 +16,7 @@ class View:
         self.addFrame(login.loginFrame, "Login")
         self.addFrame(mainScreen.mainScreenFrame, "mainScreen")
         self.addFrame(register.RegisterFrame, "register")
+        self.addFrame(stock_info.StockFrame, "stockInfo")
 
     def addFrame(self, Frame, name, controller=None): #This is a helper method to add frames to the list
         print ("adding frame", name)
