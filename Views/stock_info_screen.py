@@ -2,7 +2,7 @@
 import webbrowser
 import customtkinter as ctk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
-
+from Models.companyData import CompanyData
 
 class StockFrame(ctk.CTkFrame):
     """Class for stock info page frame"""
@@ -38,8 +38,9 @@ class StockFrame(ctk.CTkFrame):
         # Header
         print('Symbol = ' + str(self.symbol))
         print('price = ' + str(stock_info['price']))
+        comp_data = CompanyData()
         self.header_label = ctk.CTkLabel(master = self, 
-                                         text=f'{self.symbol}',
+                                         text=f'{comp_data.convTickersToName([self.symbol])[0]} ({self.symbol})',
                                          font=self.fontTitle)
         self.header_label.grid(row=0, column=0, sticky='w', padx=5, pady=5)
 
