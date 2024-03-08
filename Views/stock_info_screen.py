@@ -2,6 +2,7 @@
 import webbrowser
 import customtkinter as ctk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+from matplotlib.backends.backend_tkagg import NavigationToolbar2Tk
 from Models.companyData import CompanyData
 
 class StockFrame(ctk.CTkFrame):
@@ -68,6 +69,13 @@ class StockFrame(ctk.CTkFrame):
         graph_widget = self.graph_canvas.get_tk_widget()
         graph_widget.grid(row=2, column=0, columnspan=3, sticky='w', padx=5, pady=5)
 
+        # Graph Toolbar
+        toolbar_frame = ctk.CTkFrame(master=self)
+        toolbar_frame.grid(row=3, column=0, columnspan=3, sticky='w')
+
+        toolbar = NavigationToolbar2Tk(self.graph_canvas, toolbar_frame)
+        toolbar.pack(side=ctk.BOTTOM, fill=ctk.X)
+
         # Other Info
         other_info = [
             f"Open {stock_info['open_price']}",
@@ -78,7 +86,7 @@ class StockFrame(ctk.CTkFrame):
         ]
 
         self.otherInfoFrames = ctk.CTkFrame(master=self, corner_radius=5, fg_color="#edf2fb", width=850, height=60)
-        self.otherInfoFrames.grid(row=3, column=0, columnspan=3, sticky='w', padx=5, pady=5)
+        self.otherInfoFrames.grid(row=4, column=0, columnspan=3, sticky='w', padx=5, pady=5)
 
         for i, info_text in enumerate(other_info):
             display_row = i // 3  # Calculate the row based on the index and a maximum of 3 columns
@@ -90,7 +98,7 @@ class StockFrame(ctk.CTkFrame):
             self.info_label.grid(row=0, column=0, sticky='nsew', padx=5, pady=5)
 
         self.newsScroll = ctk.CTkScrollableFrame(master=self, corner_radius=5, fg_color="#edf2fb", orientation='vertical', width=825, height=200) 
-        self.newsScroll.grid(row=4, column=0, columnspan=3, sticky='w', padx=5, pady=5)
+        self.newsScroll.grid(row=5, column=0, columnspan=3, sticky='w', padx=5, pady=5)
 
         for i in range(len(news_info.get('titles'))):
             self.newsFrame = ctk.CTkFrame(master=self.newsScroll, corner_radius=10, fg_color="#B1B1B1", width=800, height=200)
