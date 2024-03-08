@@ -20,9 +20,10 @@ class mainScreenFrame(ctk.CTkFrame):
         self.fontText= ("Open sans", 12)
         self.followWidgets = {}
         self.RecWidgets = {}
+        self.searchWidgets = {}
         self.logoutBtn = ctk.CTkButton(master = self, text = "Logout", fg_color="red")
         self.logoutBtn.grid(row=0, column=0, columnspan=3, padx=10, pady=10, sticky='e')
-        self.searchbTn = ctk.CTkButton(master = self, text = "Search")
+        # self.searchbTn = ctk.CTkButton(master = self, text = "Search")
         self.searchVar = ctk.StringVar()
         self.searchEntry = ctk.CTkEntry(master=self, placeholder_text="Search Companies", width = 250, fg_color="white",
                                         height = 30, bg_color="white", font=("Ariel" , 12 ), border_color="white",
@@ -118,19 +119,23 @@ class mainScreenFrame(ctk.CTkFrame):
                 "Btn": followBtn, 
                 "viewMoreBtn": viewMoreBtn
             }
-    def dispSearchResults(self, results):
+    def dispSearchResults(self, resDict):
         """Displays the search results on the main screen."""
+        pass
         if hasattr(self, 'searchResFrame'):
              self.searchResFrame.grid_forget()
         self.searchResFrame = ctk.CTkScrollableFrame(master = self,corner_radius=0, fg_color="transparent", width=100, height=50, orientation="horizontal")
         self.searchResFrame.grid(row=2, column=0, padx=10, pady=10, sticky='nsew', columnspan=4, rowspan=1)
-        if not results:
+        if not resDict:
             label = ctk.CTkLabel(master=self.searchResFrame, text="No results found")
             label.grid(row=0, column=0, padx=10, pady=10)
         else:
-            for idx, result in enumerate(results):
-                btn = ctk.CTkButton(master= self.searchResFrame, text=result)
+            for idx, (ticker,name) in enumerate(resDict.items()):
+                btn = ctk.CTkButton(master= self.searchResFrame, text=f"{name}"[2:-2])
                 btn.grid(row=0, column=idx, padx=15, pady=2)
+                self.searchWidgets[ticker] = {
+                    "Btn": btn
+                }
     
     
 

@@ -1,9 +1,11 @@
 
 from tkinter import messagebox
+from Controllers.stock_info_controller import StockController
+from Controllers.async_utils import run_async
 import customtkinter as ctk
 import asyncio
-from asyncio import run_coroutine_threadsafe
-
+from Controllers.stock_info_controller import StockController as controller
+from Controllers.stock_info_controller import StockController as controller
 class mainScreenController: #defining all view events
     def __init__(self, view, model):
         self.view = view
@@ -26,21 +28,30 @@ class mainScreenController: #defining all view events
         for company, widget in followWidgets.items():
             print("company", company)
             widget["Btn"].configure(command=lambda company=company: self.followOrUnfollow(company))
-            widget["viewMoreBtn"].configure(command=lambda  company=company: asyncio.run(self.viewMoreClicked(company)))
+            widget["viewMoreBtn"].configure(command=lambda company=company: asyncio.run(self.viewMoreClicked(company)))
         for company, widget in recWidgets.items():
             widget["Btn"].configure(command=lambda company=company: self.followOrUnfollow(company))
-            widget["viewMoreBtn"].configure(command=lambda  company=company: asyncio.run(self.viewMoreClicked(company)))
-
+            widget["viewMoreBtn"].configure(command=lambda company=company: asyncio.run(self.viewMoreClicked(company)))
+    
+    def bindSearchEvents(self):
+        """Binds the search function to the search bar."""
+        for company,widget in self.frame.searchWidgets.items():
+            widget["Btn"].configure(command=lambda company=company: asyncio.run(self.viewMoreClicked(company)))
+            
+        
     def bindEvents(self): 
         """Binds the logout function to the logout button and the search function to the search bar."""
         self.frame.logoutBtn.configure(command=self.logout)
         self.frame.searchEntry.configure(textvariable=self.frame.searchVar)
 
     async def viewMoreClicked(self, ticker):
-        self.view.switchFrame("stockInfo")
-        stockController = self.view.getStockInfoController()
-        await stockController.set_symbol(ticker)
+        print(ticker)
+        #stockController = self.controller.getStockInfoController()
+        stockController = controller(self.view, self.model)
+        stockController.set_symbol(ticker)
         await stockController.disp_stock_info()
+        #self.view.switchFrame("stockInfo")
+    
    
     def logout(self):
         """Logs out the user and returns to the login screen."""
@@ -80,8 +91,6 @@ class mainScreenController: #defining all view events
 
         self.bindCompanyEvents()
 
-        
-    
     def search(self, keyword):
         """Searches for companies based on the keyword entered in the search bar.
         if the keyword is empty, the search results frame is hidden."""
@@ -91,7 +100,13 @@ class mainScreenController: #defining all view events
         else:
             results = self.model.companyData.searchCompany(keyword)
             if results:
-                self.frame.dispSearchResults(self.model.companyData.convTickersToName([result['ticker'] for result in results]))
+                res_dict = {}
+                for res in results:
+                    ticker = res['ticker']
+                    name = self.model.companyData.convTickersToName([ticker])
+                    res_dict[ticker] = name
+                self.frame.dispSearchResults(res_dict)
             elif keyword!= "":
                 self.frame.dispSearchResults([])
             self.bindCompanyEvents()
+            self.bindSearchEvents()

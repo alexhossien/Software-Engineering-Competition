@@ -4,6 +4,7 @@ from Views import MainScreen as mainScreen
 from Views import Register as register
 from Views import Following as following
 from Views import stock_info_screen as stock_info
+from Views import stock_info_screen as stock_info
 import customtkinter as ctk
 #from .Login import loginFrame
 from tkinter import *
@@ -12,7 +13,6 @@ class View:
         self.rootFrame = Rf.rootFrame()
         self.frameList = {} 
         self.controller={}
-        
         self.addFrame(login.loginFrame, "Login")
         self.addFrame(mainScreen.mainScreenFrame, "mainScreen")
         self.addFrame(register.RegisterFrame, "register")
