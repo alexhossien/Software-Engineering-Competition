@@ -43,9 +43,13 @@ class StockGraph(viewedModel):
                         else:
                             ax.plot([dates[i], dates[i]], [low_prices[i], high_prices[i]], color='red', linewidth=0.5)
                             ax.plot([dates[i], dates[i]], [open_prices[i], close_prices[i]], color='red', linewidth=5)
-                    
-                    predicted_open = predicted_price.get('predicted_open', 0.0)
-                    predicted_close = predicted_price.get('predicted_close', 0.0)
+
+                    if predicted_price is not None:
+                        predicted_open = predicted_price.get('predicted_open', 0.0)
+                        predicted_close = predicted_price.get('predicted_close', 0.0)
+                    else:
+                        predicted_open = 0.0
+                        predicted_close = 0.0
 
                     last_date = mpl_dates.datestr2num(sorted(data.keys())[-1])
                     next_day_date = last_date + 1
