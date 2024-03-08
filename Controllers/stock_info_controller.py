@@ -26,6 +26,7 @@ class StockController:
             await self.info_model.update(session, self.symbol)
             await self.graph_model.update(session, self.symbol, predicted_price)
             await self.news_model.update(session, self.symbol)
+            
     async def disp_stock_info(self):
         predicted_price = self.stock_data.predict(self.symbol)
         await self.update_stock_data(predicted_price)
@@ -69,3 +70,9 @@ class StockController:
         self.symbol = symbol
         self.frame.symbol = symbol
         # self.disp_stock_info()
+
+    def bind_events(self):
+        self.frame.back_button.configure(command=self.go_back)
+
+    def go_back(self):
+        pass

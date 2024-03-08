@@ -39,43 +39,45 @@ class CurrentNews(viewedModel):
 
     def get_titles(self, symbol: str) -> list:
         """Get list of titles for the 10 most recent articles for the given symbol"""
-        titles = []
-        for i in range(len(self.__cache.get(symbol,{}).get('data'))):
-            titles.append(self.__cache.get(symbol,{})
-                          .get('data',{})[i].get('title'))
-        return titles
+        try:
+            return [article.get('title', 'No title') for article in self.__cache.get(symbol, {}).get('data', [])]
+        except Exception as e:
+            print(f"Error retrieving titles for {symbol}: {e}")
+            return []
 
     def get_summaries(self, symbol: str) -> list:
         """Get list of summaries for the 10 most recent articles for the given symbol"""
-        summaries = []
-        for i in range(len(self.__cache.get(symbol,{}).get('data'))):
-            summaries.append(self.__cache.get(symbol,{})
-                          .get('data',{})[i].get('summary','no summary available'))
-        return summaries
+        try:
+            return [article.get('summary', 'No summary available') for article in
+                    self.__cache.get(symbol, {}).get('data', [])]
+        except Exception as e:
+            print(f"Error retrieving summaries for {symbol}: {e}")
+            return []
 
     def get_urls(self, symbol: str) -> list:
         """Get list of urls for the 10 most recent articles for the given symbol"""
-        urls = []
-        for i in range(len(self.__cache.get(symbol,{}).get('data'))):
-            urls.append(self.__cache.get(symbol,{})
-                          .get('data',{})[i].get('url'))
-        return urls
+        try:
+            return [article.get('url', '') for article in self.__cache.get(symbol, {}).get('data', [])]
+        except Exception as e:
+            print(f"Error retrieving URLs for {symbol}: {e}")
+            return []
 
     def get_sources(self, symbol: str) -> list:
         """Get list of sources for the 10 most recent articles for the given symbol"""
-        sources = []
-        for i in range(len(self.__cache.get(symbol,{}).get('data'))):
-            sources.append(self.__cache.get(symbol,{})
-                          .get('data',{})[i].get('source'))
-        return sources
+        try:
+            return [article.get('source', 'Unknown source') for article in self.__cache.get(symbol, {}).get('data', [])]
+        except Exception as e:
+            print(f"Error retrieving sources for {symbol}: {e}")
+            return []
 
     def get_times_published(self, symbol: str) -> list:
         """Get list of times published for the 10 most recent articles for the given symbol"""
-        times_published = []
-        for i in range(len(self.__cache.get(symbol,{}).get('data'))):
-            times_published.append(self.__cache.get(symbol,{})
-                            .get('data',{})[i].get('time_published'))
-        return times_published
+        try:
+            return [article.get('time_published', 'Unknown') for article in
+                    self.__cache.get(symbol, {}).get('data', [])]
+        except Exception as e:
+            print(f"Error retrieving times published for {symbol}: {e}")
+            return []
 
     # def format_articles(self, news):
     #     """process the news data and return the attributes of the news."""
