@@ -9,7 +9,7 @@ from Predictions.StockData import StockData as Sdata
 import pandas as pd
 import numpy as np
 from sklearn.linear_model import LinearRegression
-
+from news.sentiment_analyser import sentiment_analyser as sentiment
 class unitTests(unittest.TestCase):
     
     def setUp(self): #unittest auto runs this method when performing tests
@@ -119,8 +119,23 @@ class unitTests(unittest.TestCase):
         predicted_price = stockData.predict_next_day_price(model, X)     
         self.assertIsInstance(predicted_price, float)  
         self.assertIsNotNone(predicted_price)
+    def test_sentiment(self):
+        article = self.newsVars['urls'][0]
+        sentimentAnalyser = sentiment()
+        sentimentAnalyser.download_nltk_resources()
 
-        
+        text = sentimentAnalyser.process_article(article)
+        self.assertFalse(not(text))
+
+        analysis = sentimentAnalyser.get_sentiment(article)
+        self.assertIsInstance(analysis, float)
+
+        phrase = sentimentAnalyser.phrase_generator(analysis)
+        self.assertIsInstance(phrase, str)
+        print(article)
+        print (phrase)
+        sentimentAnalyser.clear_cache()  #prepare for more tests
+
 if __name__ == '__main__':
     unittest.main() 
     
