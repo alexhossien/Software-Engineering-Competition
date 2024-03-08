@@ -6,7 +6,7 @@ from Models.stock_graph_model import StockGraph
 from Models.current_news_model import CurrentNews
 from Models.companyData import CompanyData
 from Models.userFollowing import UserFollowing
-from Models.sentiment_analyser import sentiment_analyser
+from Models.sentiment_analyser import SentimentAnalyser
 #from Predictions.PredictedGraph import PredictedGraph
 from Predictions.StockData import StockData
 
@@ -22,5 +22,5 @@ class Model: #Init all models here
         self.current_news_model = CurrentNews()
         #self.predicted_graph = PredictedGraph()
         self.stock_data = StockData('I1ZPGZT3TBFALW8H')
-        self.sentiment_analyser = sentiment_analyser()
+        self.sentiment_analyser = SentimentAnalyser()
         self.sentiment_analyser.download_nltk_resources()
