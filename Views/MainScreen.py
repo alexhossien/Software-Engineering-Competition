@@ -131,7 +131,7 @@ class mainScreenFrame(ctk.CTkFrame):
             label.grid(row=0, column=0, padx=10, pady=10)
         else:
             for idx, (ticker,name) in enumerate(resDict.items()):
-                btn = ctk.CTkButton(master= self.searchResFrame, text=f"{name}")
+                btn = ctk.CTkButton(master= self.searchResFrame, text=f"{name}"[2:-2])
                 btn.grid(row=0, column=idx, padx=15, pady=2)
                 self.searchWidgets[ticker] = {
                     "Btn": btn
