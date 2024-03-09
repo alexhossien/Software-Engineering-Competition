@@ -1,8 +1,7 @@
 import json
-from Models.viewedModel import viewedModel
-from Models import *
+from .viewedModel import viewedModel
 
-class UserFollowing:
+class UserFollowing(viewedModel):
     def __init__(self):
         super().__init__()
         self.email = None

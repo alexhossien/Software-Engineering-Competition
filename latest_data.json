@@ -1,0 +1,110 @@
+{
+    "AAPL": {
+        "price": 170.73,
+        "url": "https://www.fool.com/investing/2024/03/09/will-apple-be-a-3-trillion-stock-by-2025/"
+    },
+    "MSFT": {
+        "price": 406.22,
+        "url": "https://www.cnbc.com/2024/03/09/mega-cap-tech-stocks-dominate-many-esg-funds-heres-why.html"
+    },
+    "IBM": {
+        "price": 195.95,
+        "url": "https://www.fool.com/investing/2024/03/09/missed-out-on-nvidia-enterprise-ai-stock/"
+    },
+    "ADSK": {
+        "price": 251.86,
+        "url": "https://www.benzinga.com/insights/short-sellers/24/03/37565689/peering-into-autodesks-recent-short-interest"
+    },
+    "CRM": {
+        "price": 305.28,
+        "url": "https://www.fool.com/investing/2022/05/07/got-3000-3-growth-stocks-to-double-up-on-right-now/"
+    },
+    "SSNLF": {
+        "price": 40.5999,
+        "url": "https://www.benzinga.com/pressreleases/24/03/g37574324/samsung-bioepis-presents-two-abstracts-for-its-immunology-portfolio-at-the-2024-american-academy-o"
+    },
+    "HPQ": {
+        "price": 30.74,
+        "url": "https://www.business-standard.com/companies/news/still-trying-to-evict-elite-russian-government-hackers-says-microsoft-124030900054_1.html"
+    },
+    "AMZN": {
+        "price": 175.35,
+        "url": "https://www.fool.com/investing/2024/03/09/walmart-stock-buy-sell-or-hold/"
+    },
+    "ABNB": {
+        "price": 164.91,
+        "url": "https://www.fool.com/investing/2024/03/09/1-growth-stock-down-27-to-buy-right-now/"
+    },
+    "EBAY": {
+        "price": 50.37,
+        "url": "https://www.fool.com/investing/2024/03/09/the-ai-race-gets-litigious/"
+    },
+    "UBER": {
+        "price": 78.7,
+        "url": "https://www.fool.com/investing/2024/03/09/1-growth-stock-down-27-to-buy-right-now/"
+    },
+    "MCD": {
+        "price": 292.55,
+        "url": "https://www.benzinga.com/markets/equities/24/03/37551971/tesla-stock-sheds-234b-in-2024-so-far-exceeds-market-cap-of-mcdonalds-disney-and-nike"
+    },
+    "NKE": {
+        "price": 99.16,
+        "url": "https://www.benzinga.com/markets/24/03/37564779/foot-lockers-evolution-will-take-more-time-than-expected"
+    },
+    "TSLA": {
+        "price": 175.34,
+        "url": "https://www.fool.com/investing/2024/03/09/is-it-too-late-to-buy-nvidia-stock/"
+    },
+    "NFLX": {
+        "price": 604.82,
+        "url": "https://www.fool.com/investing/2024/03/09/charles-duhigg-on-supercommunicators/"
+    },
+    "DIS": {
+        "price": 110.32,
+        "url": "https://www.fool.com/investing/2024/03/08/seeking-blue-chip-stocks-for-your-portfolio-here-a/"
+    },
+    "WBD": {
+        "price": 8.73,
+        "url": "https://www.benzinga.com/news/24/03/37574641/biden-vs-trump-contest-in-dead-heat-new-poll-finds-heres-what-the-president-needs-to-do-to-surge-ahe"
+    },
+    "GOOG": {
+        "price": 136.29,
+        "url": "https://www.fool.com/investing/2024/03/09/ready-to-invest-in-ai-2-nvidia-alternatives/"
+    },
+    "META": {
+        "price": 505.95,
+        "url": "https://www.prnewswire.com/news-releases/rosen-a-global-and-leading-law-firm-encourages-hut-8-corp-investors-to-secure-counsel-before-important-deadline-in-securities-class-action--hut-302084421.html"
+    },
+    "TTD": {
+        "price": 81.59,
+        "url": "https://www.fool.com/investing/2024/03/08/forget-nvidia-2-tech-stocks-to-buy-instead/"
+    },
+    "BLK": {
+        "price": 836.12,
+        "url": "https://www.financialexpress.com/business/digital-transformation-india-can-be-crypto-curious-with-etfs-3419489/"
+    },
+    "JPM": {
+        "price": 188.22,
+        "url": null
+    },
+    "GS": {
+        "price": 386.99,
+        "url": "https://www.businessinsider.com/jack-ma-alibaba"
+    },
+    "BAC": {
+        "price": 35.6,
+        "url": "https://www.businessinsider.com/stock-market-crash-signs-bubble-sp500-bank-of-america-hartnett-2024-3"
+    },
+    "WFC": {
+        "price": 57.07,
+        "url": "https://www.americanbankingnews.com/2024/03/09/voyager-therapeutics-nasdaqvygr-upgraded-by-stocknews-com-to-buy.html"
+    },
+    "C": {
+        "price": 57.51,
+        "url": "https://www.businessinsider.com/28-banks-with-the-highest-commercial-real-estate-risk-2024-3"
+    },
+    "V": {
+        "price": 280.04,
+        "url": "https://www.fool.com/investing/2024/03/09/is-visa-stock-a-buy/"
+    }
+}

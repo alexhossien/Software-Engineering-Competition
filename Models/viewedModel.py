@@ -18,3 +18,9 @@ class viewedModel:
             for fn in self.eventListeners[event]:
                 fn(self)
     
+    def triggerMainScreen(self, event): 
+       """trigger the main screen event."""
+       if event in self.eventListeners:
+            for fn in self.eventListeners[event]:
+                fn()
+    

@@ -15,7 +15,11 @@ class AllCompController: #defining all view events
         self.compTickers =self.model.companyData.loadCompTick()
     
     def bindEvents(self):
-        self.frame.backBtn.configure(command=lambda: self.view.switchFrame("mainScreen"))
+        self.frame.backBtn.configure(command=lambda: self.goBack())
+    
+    def goBack(self):
+        self.view.switchFrame("mainScreen")
+        # self.model.trigger("updateMainScreen")
     
     def DispCompanies(self):
         """Updates the companies followed and recommended companies on the main screen."""

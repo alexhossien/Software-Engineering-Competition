@@ -1,8 +1,10 @@
 import json
 import random
+from Models.viewedModel import viewedModel
 
-class CompanyData:
+class CompanyData(viewedModel):
     def __init__(self):
+        super().__init__()
         self.companies = [
             {"ticker": "AAPL", "name": "Apple Inc.", "sector": "Information Technology"},
             {"ticker": "MSFT", "name": "Microsoft", "sector": "Information Technology"},

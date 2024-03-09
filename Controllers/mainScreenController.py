@@ -15,6 +15,7 @@ class mainScreenController: #defining all view events
             # self.frame.placeWidgets(self.companiesFollowedNames)
 
         self.frame.searchVar.trace_add("write", lambda name, index, mode, sv=self.frame.searchVar: self.search(sv.get()))
+        self,model.userFollowing.add_event_listener("updateMainScreen", self.updateCompanies)
         self.bindEvents()
         # self.bindCompanyEvents()
     
@@ -83,7 +84,6 @@ class mainScreenController: #defining all view events
         self.recCompanies = self.model.companyData.getRecCompanies(self.ticks)
         asyncio.run(self.frame.placeRecWidgets(self.recCompanies))
         asyncio.run(self.frame.placeWidgets(self.ticks))
-
         self.bindCompanyEvents()
 
     def search(self, keyword):

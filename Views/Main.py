@@ -9,6 +9,7 @@ from Views import notifications
 import customtkinter as ctk
 #from .Login import loginFrame
 from tkinter import *
+from Models import viewedModel
 class View:
     def __init__(self):
         self.rootFrame = Rf.rootFrame()
