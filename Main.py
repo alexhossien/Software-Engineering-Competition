@@ -22,7 +22,7 @@ def main():
     controller = Controller(view, model)
 
     # Create a thread for running the event loop
-    event_loop_thread = threading.Thread(target=run_event_loop, args=(controller,))
+    event_loop_thread = threading.Thread(target=run_event_loop, args=(controller,), daemon=True)
     event_loop_thread.start()
 
     # Start the main controller
