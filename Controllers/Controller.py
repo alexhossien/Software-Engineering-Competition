@@ -11,7 +11,7 @@ from Controllers.regController import regController
 from Controllers.mainScreenController import mainScreenController
 from Controllers.stock_info_controller import StockController
 from Controllers.AllCompController import AllCompController
-from Controllers.notification_controller import NotificationController
+from Controllers.notifications_controller import NotificationController
 import asyncio
 class Controller:   #This is the lead controller, it initialises the others
     """Class for main controller"""

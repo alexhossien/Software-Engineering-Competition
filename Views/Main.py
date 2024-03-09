@@ -5,7 +5,7 @@ from Views import Register as register
 from Views import Following as following
 from Views import stock_info_screen as stock_info
 from Views import AllCompScreen as allComp
-from Views import notifications_view
+from Views import notifications
 import customtkinter as ctk
 #from .Login import loginFrame
 from tkinter import *
@@ -19,7 +19,7 @@ class View:
         self.addFrame(register.RegisterFrame, "register")
         self.addFrame(stock_info.StockFrame, "stockInfo")
         self.addFrame(allComp.AllComp, "allComp")
-        self.notificationManager = notifications_view.NotificationsView()
+        self.notificationManager = notifications.NotificationsView()
 
     def addFrame(self, Frame, name): #This is a helper method to add frames to the list
         self.frameList[name] = Frame(self.rootFrame, fg_color="#A2A3AA")
