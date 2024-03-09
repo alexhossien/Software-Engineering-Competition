@@ -7,6 +7,7 @@ from Models.current_news_model import CurrentNews
 from Models.companyData import CompanyData
 from Models.userFollowing import UserFollowing
 from Models.sentiment_analyser import SentimentAnalyser
+from Models.notifications import NotificationManager
 #from Predictions.PredictedGraph import PredictedGraph
 from Predictions.StockData import StockData
 
@@ -24,3 +25,4 @@ class Model: #Init all models here
         self.stock_data = StockData('I1ZPGZT3TBFALW8H')
         self.sentiment_analyser = SentimentAnalyser()
         self.sentiment_analyser.download_nltk_resources()
+        self.notification_manager = NotificationManager()
