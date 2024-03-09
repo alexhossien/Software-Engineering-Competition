@@ -126,7 +126,7 @@ class StockFrame(ctk.CTkScrollableFrame):
             self.main_label.grid(row=1, column=0, sticky='w', padx=5, pady=0)
             self.main_label.bind("<1>", lambda e, i=i: webbrowser.open_new(str(news_info.get('urls')[i])))
             self.url_label = ctk.CTkLabel(master=self.newsFrame, text="\n Source:" + 
-                                           news_info.get('urls')[i], font=("Open Sans", 10), text_color="red")
+                                           news_info.get('urls')[i], font=("Open Sans", 10), text_color="blue")
 
             self.url_label.grid(row=3, column=0, sticky='w', padx=5)
             self.url_label.bind("<1>", lambda e, i=i: webbrowser.open_new(str(news_info.get('urls')[i])))
@@ -141,6 +141,15 @@ class StockFrame(ctk.CTkScrollableFrame):
             self.footer_label.grid(row=2, column=0, sticky='w', padx=5, pady=0)
             self.footer_label.bind("<1>", lambda e, i=i: webbrowser.open_new(str(news_info.get('urls')[i])))
 
-            # sentiment_score = sentiment_analyser.get_sentiment(str(news_info.get('urls')[i]))
-            # self.sentiment_label = ctk.CTkLabel(master=self.newsFrame, text=f'{sentiment_score} ({sentiment_analyser.phrase_generator(sentiment_score)})')
-            # self.sentiment_label.grid(row=3, column=0, sticky='w', padx=5, pady=5)
+            sentiment_score = sentiment_analyser.get_sentiment(str(news_info.get('urls')[i]))
+            
+            if sentiment_score > 0:
+                colour = 'green'  # Positive sentiment
+            elif sentiment_score < 0:
+                colour = 'red'    # Negative sentiment
+            else:
+                colour = 'black'  # Neutral sentiment
+
+            label_text = f'{sentiment_score} ({sentiment_analyser.phrase_generator(sentiment_score)})'
+            self.sentiment_label = ctk.CTkLabel(master=self.newsFrame, text=label_text, text_color=colour)
+            self.sentiment_label.grid(row=2, column=0, sticky='w', padx=5, pady=5)
