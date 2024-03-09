@@ -7,7 +7,7 @@ from Models.current_news_model import CurrentNews
 from Models.companyData import CompanyData
 from Models.userFollowing import UserFollowing
 from Models.sentiment_analyser import SentimentAnalyser
-from Models.notifications import NotificationManager
+from Models.notifications_model import NotificationManager
 #from Predictions.PredictedGraph import PredictedGraph
 from Predictions.StockData import StockData
 
