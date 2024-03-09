@@ -7,7 +7,7 @@ from Models.Model import Model
 async def check_and_send_notification_loop(controller):
     while True:
         await controller.notificationController.check_and_send_notification()
-        await asyncio.sleep(60)  # Adjust the interval as needed
+        await asyncio.sleep(2)  # Adjust the interval as needed
 
 def run_event_loop(controller):
     loop = asyncio.new_event_loop()

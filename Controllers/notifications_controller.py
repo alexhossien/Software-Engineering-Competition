@@ -33,11 +33,13 @@ class NotificationController:
                         if previous_price is not None and current_price != previous_price:
                             change = 'increased' if current_price > previous_price else 'decreased'
                             self.show_notification(f'{comp}', f'Price {change} from {previous_price} to {current_price}')
+                            time.sleep(2)
                         
                         # Check for new article
                         if current_urls and (not previous_url or current_urls[0] != previous_url):
                             self.show_notification(f'{comp}', 'New article')
-                       
+                            time.sleep(2)
+                    
                     await self.model.notification_manager.save_latest_data()      
         except aiohttp.ClientError as e:
             print("Client error:", e)
