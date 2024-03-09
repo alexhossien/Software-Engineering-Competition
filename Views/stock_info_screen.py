@@ -1,6 +1,9 @@
 """frame for stock info page"""
 import webbrowser
 import customtkinter as ctk
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.backends.backend_tkagg import NavigationToolbar2Tk
 from Models.companyData import CompanyData
