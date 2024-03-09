@@ -8,5 +8,5 @@ class NotificationsView:
         """send notification"""
         notification.notify(
             title=title,
-            message=message,
+            message=message
     )
