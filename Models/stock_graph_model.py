@@ -41,9 +41,6 @@ class StockGraph(viewedModel):
                     ax.set_facecolor(bg_color)
                     mpf.plot(df, type='candle', ax=ax, style='charles')
                     ax.grid(True, which='both', linestyle='--', linewidth=0.5)
-                    label_x = pd.to_datetime(ohlc[-1][0])
-                    label_y = (predicted_price['predicted_open'] + predicted_price['predicted_close']) / 2
-                    ax.text(label_x, label_y, 'Prediction', color='black', fontsize=8, rotation=270, ha='left', va='center')
 
                     self.__cache[symbol] = {'figure': fig, 'timestamp': time.time()}
                 elif response.status == 429:
