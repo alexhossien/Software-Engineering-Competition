@@ -24,10 +24,11 @@ class StockGraph(viewedModel):
                     Rsjson = await response.json()
                     data = Rsjson.get('Time Series (Daily)', {})
                     ohlc = [[date, float(data[date]['1. open']), float(data[date]['2. high']), float(data[date]['3. low']), float(data[date]['4. close'])] for date in data.keys()]
-                    ohlc.append([pd.to_datetime(ohlc[-1][0])+pd.Timedelta(days=1), predicted_price['predicted_open'], 
-                                 predicted_price['predicted_high'], predicted_price['predicted_low'], predicted_price['predicted_close']])
                     
                     ohlc.reverse()
+
+                    ohlc.append([pd.to_datetime(ohlc[-1][0])+pd.Timedelta(days=1), predicted_price['predicted_open'], 
+                                 predicted_price['predicted_high'], predicted_price['predicted_low'], predicted_price['predicted_close']])
 
                     df = pd.DataFrame(ohlc, columns=['Date', 'Open', 'High', 'Low', 'Close'])
                     df['Date'] = pd.to_datetime(df['Date'])
