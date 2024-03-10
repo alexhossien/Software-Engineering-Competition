@@ -1,5 +1,6 @@
 """frame for stock info page"""
 import webbrowser
+import math
 import customtkinter as ctk
 import matplotlib
 matplotlib.use("Agg")
@@ -38,7 +39,7 @@ class StockFrame(ctk.CTkScrollableFrame):
             self.followedorUnfollowBtn = ctk.CTkButton(master=self, text=text, corner_radius=15,fg_color="red")
         self.followedorUnfollowBtn.grid(row=0, column=2, sticky='e', padx=5, pady=5)
         
-    def disp_widgets(self, stock_info, news_info, graph, sentiment_analyser):
+    def disp_widgets(self, stock_info, news_info, graph, sentiment_analyser, predicted_price):
         """Create widgets and layout for the frame"""
         """remove current widgets and create new ones"""
         for widget in self.winfo_children():
@@ -88,12 +89,14 @@ class StockFrame(ctk.CTkScrollableFrame):
         toolbar.pack(side=ctk.BOTTOM, fill=ctk.X)
 
         # Other Info
+        p_price = str(round(predicted_price['predicted_close'], 2))
         other_info = [
             f"Open: {stock_info['open_price']}",
             f"Close:{stock_info['close_price']}",
             f"High: {stock_info['high_price']}",
             f"Low: {stock_info['low_price']}",
-            f"Volume: {stock_info['volume']}"
+            f"Volume: {stock_info['volume']}",
+            f"Predicted Price: {p_price}"
         ]
 
         self.otherInfoFrames = ctk.CTkFrame(self, corner_radius=5, fg_color="#edf2fb", width=5, height=20)

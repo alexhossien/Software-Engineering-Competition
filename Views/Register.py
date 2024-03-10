@@ -51,7 +51,7 @@ class RegisterFrame(ctk.CTkFrame):
         
         self.confirmPassLbl = ctk.CTkLabel(master=self, text="Confirm Password", font=fontLbl)
         self.confirmPassLbl.grid(row=5, column=0, sticky="e")
-        self.confirmPass = ctk.CTkEntry(master=self, show="*", placeholder_text="Confrirm Password", width = 250)
+        self.confirmPass = ctk.CTkEntry(master=self, show="*", placeholder_text="Confirm Password", width = 250)
         self.confirmPass.grid(row=5, column=1)
        
         self.passwordReqLbl = ctk.CTkLabel(master=self, text=passwordReqTxt,font=("yu gothic ui Regular",10), wraplength=370)

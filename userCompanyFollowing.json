@@ -81,5 +81,17 @@
         "companiesFollowing": [
             "BAC"
         ]
+    },
+    {
+        "email": "fatimah@gmail.com",
+        "companiesFollowing": [
+            "BAC"
+        ]
+    },
+    {
+        "email": "fateemah@gmail.com",
+        "companiesFollowing": [
+            "IBM"
+        ]
     }
 ]

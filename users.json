@@ -124,5 +124,33 @@
         "lastname": "swef",
         "password": "90327484d744318c2ca3b9bbb72dd952309d65b44b777894902c9051ba1ddf08",
         "salt": "268faa0892ef7fedc22b718fa60d0cc6"
+    },
+    {
+        "email": "fatimah@gmail.com",
+        "firstname": "Fatima",
+        "lastname": "O",
+        "password": "1e4aad68f5b3fa933a92fd1dc01ba8d52d0d78437db130c0da8722df4889fcdc",
+        "salt": "cfefc36e58711e5a498900c9c096144f"
+    },
+    {
+        "email": "fatima@gmail.co",
+        "firstname": "fatima",
+        "lastname": "O",
+        "password": "248a282d0e17cd73914ccd5cea65da69138e01fb8cd42e96e2a59ce848a6f0d6",
+        "salt": "f5aa6915b2f0db6b0c46a213e59f3d3b"
+    },
+    {
+        "email": "fatima@yah.co",
+        "firstname": "Fatimah",
+        "lastname": "O",
+        "password": "29f8de37ffa454f1699b4457c7bbb7f51846aa2c017dd04a8ae986dddf73e679",
+        "salt": "e8aff30389264181329e5aff417263b7"
+    },
+    {
+        "email": "fateemah@gmail.com",
+        "firstname": "Fatima",
+        "lastname": "O",
+        "password": "74219f821d74b5a779db435204a2dedb21b7e1f5386ff8723dca3577802f0e2b",
+        "salt": "a4e732901806cc8c31dccfa9c0a0c9ca"
     }
 ]

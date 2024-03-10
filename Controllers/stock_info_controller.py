@@ -88,7 +88,7 @@ class StockController:
         graph = self.model.stock_graph_model.get_graph(self.symbol)
         sentiment_analyser = self.model.sentiment_analyser
         self.view.switchFrame('stockInfo')
-        self.frame.disp_widgets(stock_info, news_info, graph, sentiment_analyser)
+        self.frame.disp_widgets(stock_info, news_info, graph, sentiment_analyser, predicted_price)
         self.updateFollowing()
         self.bind_events()
 

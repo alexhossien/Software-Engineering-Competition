@@ -58,7 +58,7 @@ class loginAuth(viewedModel):  #Model for login authentication
             return False, "Invalid email"
         
         if not self.passwordValid(data["password"]):
-            return False, "Password must contain at least 8 characters, an uppercase letter, a lowercase letter, a number, and a special character"
+            return False, "Password must contain at least 8 characters, an uppercase letter, a lowercase letter, a number"
         
         if data["password"] != data["confirm"]:
             return False, "Passwords do not match"
