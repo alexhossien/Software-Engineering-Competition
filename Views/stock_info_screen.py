@@ -145,8 +145,10 @@ class StockFrame(ctk.CTkScrollableFrame):
             self.footer_label.bind("<1>", lambda e, i=i: webbrowser.open_new(str(news_info.get('urls')[i])))
 
             sentiment_score = sentiment_analyser.get_sentiment(str(news_info.get('urls')[i]))
-            
-            if sentiment_score > 0:
+
+            if sentiment_score == 404:
+                colour = 'gray'
+            elif sentiment_score > 0:
                 colour = 'green'  # Positive sentiment
             elif sentiment_score < 0:
                 colour = 'red'    # Negative sentiment
