@@ -115,7 +115,7 @@ class StockFrame(ctk.CTkScrollableFrame):
 
         for i in range(1,len(news_info.get('titles'))):
             self.newsFrame = ctk.CTkScrollableFrame(master=self.newsScroll, corner_radius=10, 
-                                                   fg_color="#B1B1B1", width=1000, height=130, orientation='horizontal')
+                                                   fg_color="#B1B1B1", width=880, height=150, orientation='horizontal')
             self.newsFrame.grid(row=i, column=0, sticky='nsew', padx=5, pady=5)
 
             self.newsFrame.bind("<1>", lambda e, i=i: webbrowser.open_new(str(news_info.get('urls')[i])))
@@ -131,7 +131,7 @@ class StockFrame(ctk.CTkScrollableFrame):
             self.url_label = ctk.CTkLabel(master=self.newsFrame, text="\n Source:" + 
                                            news_info.get('urls')[i], font=("Open Sans", 10), text_color="blue")
 
-            self.url_label.grid(row=3, column=0, sticky='w', padx=5)
+            self.url_label.grid(row=4, column=0, sticky='w', padx=5)
             self.url_label.bind("<1>", lambda e, i=i: webbrowser.open_new(str(news_info.get('urls')[i])))
             print(news_info.get('sources')[i])
             self.footer_label = ctk.CTkLabel(master=self.newsFrame, text="Published: " 
@@ -155,6 +155,6 @@ class StockFrame(ctk.CTkScrollableFrame):
             else:
                 colour = 'black'  # Neutral sentiment
 
-            label_text = f'{'XX' if sentiment_score == 404 else sentiment_score} ({sentiment_analyser.phrase_generator(sentiment_score)})'
+            label_text = f'{"XX" if sentiment_score == 404 else sentiment_score} ({sentiment_analyser.phrase_generator(sentiment_score)})'
             self.sentiment_label = ctk.CTkLabel(master=self.newsFrame, text=label_text, text_color=colour)
-            self.sentiment_label.grid(row=2, column=0, sticky='w', padx=5, pady=5)
+            self.sentiment_label.grid(row=3, column=0, sticky='w', padx=5, pady=5)
