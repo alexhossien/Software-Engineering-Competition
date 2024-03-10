@@ -18,17 +18,11 @@ class StockFrame(ctk.CTkScrollableFrame):
         self.grid_columnconfigure(1, weight=1)
         self.grid_columnconfigure(2, weight=1)
         self.grid_rowconfigure(0, weight=1)
-        #self.configure(
         self.newsFont = ("Open Sans", 12)
         self.symbol = None
         self.fontTitle = ("Open Sans", 25, "bold")
         self.fontLbl = ("Open Sans", 20)
         self.fontText= ("Open sans", 15)
-        # self.main_frame = ctk.CTkScrollableFrame(self, width=900, height=700, fg_color="#A2A3AA")
-        # self.main_frame.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
-
-        # Create widgets
-        # self.create_widgets()
     
     def disp_followed(self, text):
         """Display followed companies"""
@@ -44,8 +38,6 @@ class StockFrame(ctk.CTkScrollableFrame):
         """remove current widgets and create new ones"""
         for widget in self.winfo_children():
             widget.grid_remove()
-        # self.main_frame = ctk.CTkScrollableFrame(self, width=850, height=650, fg_color="#A2A3AA")
-        # self.main_frame.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
         self.back_button = ctk.CTkButton(master=self, text="Back", fg_color="blue")
         self.back_button.grid(row=0, column=3, sticky='e', padx=5, pady=5)
         # Header
@@ -56,11 +48,6 @@ class StockFrame(ctk.CTkScrollableFrame):
                                          text=f'{comp_data.convTickersToName([self.symbol])[0]} ({self.symbol})',
                                          font=self.fontTitle)
         self.header_label.grid(row=0, column=0, sticky='nsew', padx=5, pady=5)
-
-        # Get stock info from the controller
-        # fig = self.controller.update_stock_data()
-        # stock_info = self.controller.get_stock_info()
-        # news_info = self.controller.get_news_info()
 
         # Price and Change
         self.price_label = ctk.CTkLabel(master = self,

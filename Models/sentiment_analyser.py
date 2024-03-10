@@ -15,15 +15,11 @@ class SentimentAnalyser:
         try:
             nltk.data.find('tokenizers/punkt')  # Check for punkt tokenizer
         except LookupError:
-            #print("Downloading NLTK punkt tokenizer models")
             nltk.download('punkt')
-            #print("Download complete")
         try:
             nltk.data.find('sentiment/vader_lexicon') # Using vader
         except LookupError:
-            #print("Downloading NLTK vader_lexicon")
             nltk.download('vader_lexicon')
-            #print("Download complete")
 
     @staticmethod
     def load_cache():
@@ -46,17 +42,13 @@ class SentimentAnalyser:
         empty_cache = {}  # empty
         with open(SentimentAnalyser.cache_file, "w") as file:
             json.dump(empty_cache, file)
-        #print("Cache cleared.")
 
     @staticmethod
     def process_article(url):
         """Takes the relevant text from the article."""
         # Check if the article is in the cache.
         cache = SentimentAnalyser.load_cache() 
-        
-        # This is unreachable after I refactored.
         if url in cache:
-           #print("URL sentiment already processed.")
             return None  # No need to process the article
 
         # Get article content
@@ -85,7 +77,6 @@ class SentimentAnalyser:
         cache = SentimentAnalyser.load_cache()
 
         if url in cache:
-            #print("Fetching sentiment from file cache")
             return cache[url]
 
         article_text = SentimentAnalyser.process_article(url)

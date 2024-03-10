@@ -33,7 +33,6 @@ class AllComp(ctk.CTkScrollableFrame):
         """Displays all the companies."""
         row = 1
         for compName,ticker in companies.items():
-                print(current_info.get_price(ticker))
                 async with aiohttp.ClientSession() as session:
                     await current_info.update(session, ticker)
                     await current_news.update(session, ticker)

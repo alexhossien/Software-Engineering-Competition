@@ -15,17 +15,6 @@ class StockController:
         self.stock_data = model.stock_data
         self.followedCompanies = self.model.userFollowing.getUserFollowing(self.model.loginAuth.currentUser)
     
-    # def bindCompanyEvents(self):
-    #     """Binds the followOrUnfollow function to the buttons of the companies followed and recommended companies."""
-    #     followWidgets = self.frame.followWidgets
-    #     recWidgets = self.frame.RecWidgets
-    #     for company, widget in followWidgets.items():
-    #         print("company", company)
-    #         widget["Btn"].configure(command=lambda company=company: self.followOrUnfollow(company))
-    #         widget["viewMoreBtn"].configure(command=lambda company=company: asyncio.run(self.viewMoreClicked(company)))
-    #     for company, widget in recWidgets.items():
-    #         widget["Btn"].configure(command=lambda company=company: self.followOrUnfollow(company))
-    #         widget["viewMoreBtn"].configure(command=lambda company=company: asyncio.run(self.viewMoreClicked(company)))
     
     def is_followed(self):
         """Check if the company is followed"""
@@ -42,32 +31,14 @@ class StockController:
             self.frame.disp_followed("Follow")
         self.bind_events()
     
-    # def updateMainScreen(self):
-    #     """Updates the companies followed and recommended companies on the main screen."""
-    #     for widget in self.mainScreen.followWidgets.values():
-    #         widget['label'].grid_forget()
-    #         widget['Btn'].grid_forget()
-    #     for widget in self.mainScreen.RecWidgets.values():
-    #         widget['label'].grid_forget()
-    #         widget['Btn'].grid_forget()
-    #     self.ticks = self.model.userFollowing.getUserFollowing(self.model.loginAuth.currentUser)
-    #     self.recCompanies = self.model.companyData.getRecCompanies(self.ticks)
-    #     asyncio.run(self.mainScreen.placeRecWidgets(self.recCompanies))
-    #     asyncio.run(self.mainScreen.placeWidgets(self.ticks))
-    #     self.bindCompanyEvents()
-    
-    
-    
     
     def followOrUnfollow(self):
         """Follows or unfollows a company based on the button clicked."""
-        #ticker = self.compTickers[compName]
         if self.is_followed():
             confirm = messagebox.askokcancel("Unfollow", f"Are you sure you want to unfollow {self.symbol}?" )
             if confirm:
                 self.model.userFollowing.unfollowCompany(self.symbol)
         else:
-            #ticker = self.compTickers[compName]
             self.model.userFollowing.followCompany(self.symbol)
             messagebox.showinfo("Success", f"You are now following {self.symbol}")
         self.updateFollowing()
@@ -92,7 +63,6 @@ class StockController:
         self.updateFollowing()
         self.bind_events()
 
-        #self.frame.placew()
     
     def get_stock_info(self):
         """Get stock information from cache"""
@@ -124,7 +94,6 @@ class StockController:
         """Set the symbol"""
         self.symbol = symbol
         self.frame.symbol = symbol
-        # self.disp_stock_info()
 
     def bind_events(self):
         self.frame.back_button.configure(command=self.go_back)
@@ -133,7 +102,4 @@ class StockController:
     def go_back(self):
         self.view.switchFrame('mainScreen')
         self.model.userFollowing.triggerMainScreen("updateMainScreen")
-    
-    # async def viewMoreClicked(self, ticker):
-    #     self.set_symbol(ticker)
-    #     await self.disp_stock_info()
+

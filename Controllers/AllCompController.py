@@ -23,7 +23,6 @@ class AllCompController: #defining all view events
     
     def DispCompanies(self):
         """Updates the companies followed and recommended companies on the main screen."""
-        print("jhsdfbjw2")
         self.followedCompanies = self.model.userFollowing.getUserFollowing(self.model.loginAuth.currentUser)
         allCompanies = self.model.companyData.loadCompTick()
         asyncio.run(self.frame.disp_all_companies(allCompanies))
@@ -34,13 +33,11 @@ class AllCompController: #defining all view events
         """Binds the followOrUnfollow function to the buttons of the companies followed and recommended companies."""
         widgets = self.frame.widgets
         for company, widget in widgets.items():
-            print("company", company)
             # widget["Btn"].configure(command=lambda company=company: self.followOrUnfollow(company))
             widget["viewMoreBtn"].configure(command=lambda company=company: asyncio.run(self.viewMoreClicked(company)))
 
         
     async def viewMoreClicked(self, ticker):
-        print(ticker)
         #stockController = self.controller.getStockInfoController()
         stockController = controller(self.view, self.model)
         stockController.set_symbol(ticker)

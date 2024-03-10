@@ -1,11 +1,11 @@
 {
     "AAPL": {
         "price": 170.73,
-        "url": "https://www.kiplinger.com/investing/stocks/where-can-the-magnificent-seven-stocks-go-in-2024"
+        "url": "https://www.benzinga.com/24/03/37577193/apples-now-defunct-cars-design-evolution-shows-it-would-have-wowed-consumers-says-gurman-shame-these"
     },
     "MSFT": {
         "price": 406.22,
-        "url": "https://www.forbes.com/sites/davidphelan/2024/03/10/apple-suddenly-confirms-new-iphone-updates-controversial-surprise/"
+        "url": "https://www.fool.com/investing/2024/03/10/billionaire-bill-gates-dividend-stocks/"
     },
     "IBM": {
         "price": 195.95,
@@ -41,7 +41,7 @@
     },
     "UBER": {
         "price": 78.7,
-        "url": "https://www.kiplinger.com/investing/stocks/where-can-the-magnificent-seven-stocks-go-in-2024"
+        "url": "https://www.ft.com/content/de6ab765-35e9-4146-8527-e82795062173"
     },
     "MCD": {
         "price": 292.55,
@@ -53,11 +53,11 @@
     },
     "TSLA": {
         "price": 175.34,
-        "url": "https://www.business-standard.com/world-news/elon-musk-has-a-giant-charity-but-its-money-stays-close-to-home-124031000717_1.html"
+        "url": "https://www.benzinga.com/24/03/37577193/apples-now-defunct-cars-design-evolution-shows-it-would-have-wowed-consumers-says-gurman-shame-these"
     },
     "NFLX": {
         "price": 604.82,
-        "url": "https://www.forbes.com/sites/monicamercuri/2024/03/10/will-there-be-a-season-2-of-the-gentlemen-on-netflix/"
+        "url": "https://www.businessinsider.com/guides/streaming/where-to-watch-oscars-live-stream-free-online"
     },
     "DIS": {
         "price": 110.32,
@@ -65,7 +65,7 @@
     },
     "WBD": {
         "price": 8.73,
-        "url": "https://www.cnn.com/2024/03/10/business/the-body-shop-shuts-down/index.html"
+        "url": "https://www.cnn.com/2024/03/10/world/woolly-mammoth-science-newsletter-wt-scn/index.html"
     },
     "GOOG": {
         "price": 136.29,
@@ -73,7 +73,7 @@
     },
     "META": {
         "price": 505.95,
-        "url": "https://www.benzinga.com/pressreleases/24/03/g37577159/ftft-deadline-notice-rosen-a-leading-national-firm-encourages-future-fintech-group-inc-investors-t"
+        "url": "https://www.forbes.com/sites/zacharyfolk/2024/03/10/netanyahu-rejects-bidens-criticism-says-most-israelis-support-him/"
     },
     "TTD": {
         "price": 81.59,

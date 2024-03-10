@@ -3,28 +3,23 @@ from tkinter import messagebox
 import customtkinter as ctk
 import asyncio
 from Controllers.stock_info_controller import StockController as controller
-class mainScreenController: #defining all view events
+class mainScreenController: 
     def __init__(self, view, model):
         self.view = view
         self.model = model
-        self.frame = self.view.frameList["mainScreen"]  #This is the view that we are looking at
+        self.frame = self.view.frameList["mainScreen"]  
         self.compTickers =self.model.companyData.loadCompTick()
         self.compFollowedNames = None
         self.recCompanies = None
-
-            # self.frame.placeWidgets(self.companiesFollowedNames)
-
         self.frame.searchVar.trace_add("write", lambda name, index, mode, sv=self.frame.searchVar: self.search(sv.get()))
         self,model.userFollowing.add_event_listener("updateMainScreen", self.updateCompanies)
         self.bindEvents()
-        # self.bindCompanyEvents()
     
     def bindCompanyEvents(self):
         """Binds the followOrUnfollow function to the buttons of the companies followed and recommended companies."""
         followWidgets = self.frame.followWidgets
         recWidgets = self.frame.RecWidgets
         for company, widget in followWidgets.items():
-            print("company", company)
             widget["Btn"].configure(command=lambda company=company: self.followOrUnfollow(company))
             widget["viewMoreBtn"].configure(command=lambda company=company: asyncio.run(self.viewMoreClicked(company)))
         for company, widget in recWidgets.items():
@@ -44,12 +39,9 @@ class mainScreenController: #defining all view events
         self.frame.viewAllBtn.configure(command=lambda: self.view.switchFrame("allComp"))
 
     async def viewMoreClicked(self, ticker):
-        print(ticker)
-        #stockController = self.controller.getStockInfoController()
         stockController = controller(self.view, self.model)
         stockController.set_symbol(ticker)
         await stockController.disp_stock_info()
-        #self.view.switchFrame("stockInfo")
     
    
     def logout(self):
@@ -60,14 +52,12 @@ class mainScreenController: #defining all view events
 
     def followOrUnfollow(self, ticker):
         """Follows or unfollows a company based on the button clicked."""
-        #ticker = self.compTickers[compName]
         self.ticks = self.model.userFollowing.getUserFollowing(self.model.loginAuth.currentUser)
         if ticker in self.ticks:
             confirm = messagebox.askokcancel("Unfollow", f"Are you sure you want to unfollow {ticker}?" )
             if confirm:
                 self.model.userFollowing.unfollowCompany(ticker)
         else:
-            #ticker = self.compTickers[compName]
             self.model.userFollowing.followCompany(ticker)
             messagebox.showinfo("Success", f"You are now following {ticker}")
         self.updateCompanies()
