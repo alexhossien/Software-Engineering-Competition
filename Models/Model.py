@@ -15,13 +15,11 @@ class Model: #Init all models here
     """Main model class"""
     def __init__(self):
         self.loginAuth = loginAuth()
-        # self.regAuth = regAuth()
         self.companyData = CompanyData()
         self.userFollowing = UserFollowing()
         self.current_info_model = CurrentInfo()
         self.stock_graph_model = StockGraph()
         self.current_news_model = CurrentNews()
-        #self.predicted_graph = PredictedGraph()
         self.stock_data = StockData('I1ZPGZT3TBFALW8H')
         self.sentiment_analyser = SentimentAnalyser()
         self.sentiment_analyser.download_nltk_resources()

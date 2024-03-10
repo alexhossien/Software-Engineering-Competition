@@ -54,8 +54,6 @@ class mainScreenFrame(ctk.CTkFrame):
             current_info = CurrentInfo()
             current_news = CurrentNews()
             for ticker in tickers_followed:
-                print("ticker", ticker)
-                print("name", company_data.convTickersToName([ticker]))
                 async with aiohttp.ClientSession() as session:
                     await current_info.update(session, ticker)
                     await current_news.update(session, ticker)

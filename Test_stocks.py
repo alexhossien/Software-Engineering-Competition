@@ -89,7 +89,7 @@ class unitTests(unittest.TestCase):
         self.userFollowing.followCompany('MCD')
         
         recoCompanies = self.company_data.getRecCompanies(compFollowedTkrs)
-        print(recoCompanies) #For manual Testing
+         #For manual Testing
         self.assertFalse(not(recoCompanies))
 
         self.userFollowing.unfollowCompany('TSLA')
@@ -132,8 +132,6 @@ class unitTests(unittest.TestCase):
 
         phrase = sentimentAnalyser.phrase_generator(analysis)
         self.assertIsInstance(phrase, str)
-        print(article)
-        print (phrase)
         sentimentAnalyser.clear_cache()  #prepare for more tests
 
 if __name__ == '__main__':

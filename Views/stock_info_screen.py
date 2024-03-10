@@ -41,8 +41,6 @@ class StockFrame(ctk.CTkScrollableFrame):
         self.back_button = ctk.CTkButton(master=self, text="Back", fg_color="blue")
         self.back_button.grid(row=0, column=3, sticky='e', padx=5, pady=5)
         # Header
-        print('Symbol = ' + str(self.symbol))
-        print('price = ' + str(stock_info['price']))
         comp_data = CompanyData()
         self.header_label = ctk.CTkLabel(master = self, 
                                          text=f'{comp_data.convTickersToName([self.symbol])[0]} ({self.symbol})',
@@ -123,7 +121,6 @@ class StockFrame(ctk.CTkScrollableFrame):
 
             self.url_label.grid(row=4, column=0, sticky='w', padx=5)
             self.url_label.bind("<1>", lambda e, i=i: webbrowser.open_new(str(news_info.get('urls')[i])))
-            print(news_info.get('sources')[i])
             self.footer_label = ctk.CTkLabel(master=self.newsFrame, text="Published: " 
                                                     + news_info.get('times_published')[i][6:8] + '/'
                                                     + news_info.get('times_published')[i][4:6] + '/'
