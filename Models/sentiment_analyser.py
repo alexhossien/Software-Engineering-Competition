@@ -91,7 +91,7 @@ class SentimentAnalyser:
         article_text = SentimentAnalyser.process_article(url)
 
         sia = SentimentIntensityAnalyzer()
-        score = sia.polarity_scores(article_text)['compound']
+        score = sia.polarity_scores(article_text)['compound'] if article_text is not None else 404
         cache[url] = score
         SentimentAnalyser.save_cache(cache)
         return score
@@ -108,5 +108,7 @@ class SentimentAnalyser:
             return "Neutral Perception"
         elif score < 0.55:
             return "Somewhat Positive Perception"
-        else:
+        elif score >= 0.55 and score <= 1:
             return "Highly Positive Perception"
+        else:
+            return "No Sentiment Score Available"
