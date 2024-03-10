@@ -155,6 +155,6 @@ class StockFrame(ctk.CTkScrollableFrame):
             else:
                 colour = 'black'  # Neutral sentiment
 
-            label_text = f'{sentiment_score} ({sentiment_analyser.phrase_generator(sentiment_score)})'
+            label_text = f'{'XX' if sentiment_score == 404 else sentiment_score} ({sentiment_analyser.phrase_generator(sentiment_score)})'
             self.sentiment_label = ctk.CTkLabel(master=self.newsFrame, text=label_text, text_color=colour)
             self.sentiment_label.grid(row=2, column=0, sticky='w', padx=5, pady=5)
