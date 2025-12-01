@@ -2,12 +2,13 @@ from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 import matplotlib.pyplot as plt
 import numpy as np
+import os
 
 from StockData import StockData
 from PredictedGraph import PredictedGraph
 
-# Instantiate the StockData class with your Alpha Vantage API key
-stock_data = StockData(api_key='I1ZPGZT3TBFALW8H')
+# Instantiate the StockData class with your Alpha Vantage API key loaded from environment.
+stock_data = StockData(api_key=os.getenv("ALPHAVANTAGE_API_KEY", "demo"))
 
 # Get historical stock data for a specific symbol (e.g., 'AAPL')
 symbol = 'AAPL'

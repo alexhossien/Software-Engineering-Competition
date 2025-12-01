@@ -1,5 +1,6 @@
 import time
 import asyncio
+import os
 import aiohttp
 import matplotlib.pyplot as plt
 import mplfinance as mpf
@@ -7,9 +8,11 @@ import pandas as pd
 
 from Models.viewedModel import viewedModel
 
+
 class StockGraph(viewedModel):
     """Class for creating graphs for stock prices."""
-    __api_key = 'I1ZPGZT3TBFALW8H'
+    # API key is loaded from environment; defaults to 'demo' for safety in development.
+    __api_key = os.getenv("ALPHAVANTAGE_API_KEY", "demo")
     __cache = {}
     __cache_expiry = 60 * 60 * 24  # chose 1 day for graphs since the daily values are used
 

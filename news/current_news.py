@@ -1,12 +1,12 @@
 import aiohttp
 import asyncio
+import os
 
 
 class current_news:
     """Class for obtaining current news information."""
-    # TODO: Change key to real key in production code
-    # __api_key = 'I1ZPGZT3TBFALW8H'
-    __api_key = 'demo'
+    # API key is loaded from environment; defaults to 'demo' for safety in development.
+    __api_key = os.getenv("ALPHAVANTAGE_API_KEY", "demo")
     __data = {}
 
     async def get_news(self,session, tickers, sort = "LATEST", limit = 10):

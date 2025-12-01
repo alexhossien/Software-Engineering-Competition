@@ -2,6 +2,7 @@
 import json
 import time
 import asyncio
+import os
 import aiohttp
 
 from Models.viewedModel import viewedModel
@@ -9,7 +10,8 @@ from Models.viewedModel import viewedModel
 
 class CurrentNews(viewedModel):
     """Class for obtaining current news information."""
-    __api_key = 'I1ZPGZT3TBFALW8H'
+    # API key is loaded from environment; defaults to 'demo' for safety in development.
+    __api_key = os.getenv("ALPHAVANTAGE_API_KEY", "demo")
     __cache_file = 'news_cache.json'
     __cache = {}
     __cache_expiry = 60 * 15

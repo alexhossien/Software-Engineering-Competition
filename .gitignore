@@ -2,3 +2,38 @@
 Views/__pycache__/MainScreen.cpython-312.pyc
 Views/__pycache__/RootFrame.cpython-312.pyc
 .coverage
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment / secrets files
+.env
+.env.*
+*.env
+*.key
+*.pem
+
+# OS / editor junk
+.DS_Store
+.vscode/
+.idea/
+
+# Project-specific caches and data
+info_cache.json
+news_cache.json
+sentiment_cache.json
+latest_data.json
+
+# Logs and databases
+*.log
+*.sqlite3
+*.db
